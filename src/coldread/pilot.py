@@ -9,12 +9,13 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from coldread.idioms import IDIOMS
-from coldread.prompts import CANDIDATES, PILOT_PROMPT, PROMPTS, copied
+from coldread.prompts import CANDIDATES, COPY_LIMIT, PILOT_PROMPT, PROMPTS, REASONING_CANDIDATES, copied
 from coldread.render import VARIANTS, build_messages
 from coldread.score import ZERO, score_grammar
 
 MAX_ATTEMPTS = 3
 MAX_STDERR = 2000
+ENUMERATION = 8  # this many numbered fields in a row is listing bytes, not finding structure
 GATE1_F1, GATE1_COMPILE, GATE2_TOKENS = 0.20, 0.50, 8000
 
 REPAIR = """\
@@ -44,9 +45,40 @@ def extract_ksy(text: str) -> str:
     return next(iter(tagged + grammars + [body for _, body in blocks]), text).strip() + "\n"
 
 
-def attempt(model, messages: list[dict], manifest: dict, samples: dict[str, Path]) -> dict:
+def extract_final_ksy(text: str) -> str:
+    """For answers with an analysis first: the last block that is tagged as YAML or looks like a grammar.
+    Empty if there is none, so nothing outside a block is ever scored."""
+    blocks = re.findall(r"(?:```|~~~)[ \t]*([\w+-]*)[ \t]*\n(.*?)(?:```|~~~|\Z)", text, re.DOTALL)
+    chosen = [body for tag, body in blocks if tag.lower() in ("yaml", "yml", "ksy")
+              or (not tag and re.search(r"^\s*(meta|seq)\s*:", body, re.MULTILINE))]
+    return chosen[-1].strip() + "\n" if chosen else ""
+
+
+def grammar_of(text: str, prompt: str) -> str:
+    return (extract_final_ksy if prompt in REASONING_CANDIDATES else extract_ksy)(text)
+
+
+def longest_enumeration(ksy: str) -> int:
+    """Most consecutive fields with the same shape and a running number in their names."""
+    best = streak = 0
+    previous = None
+    for name, body in re.findall(r"- id: (\w+)\n((?:(?!\s*- id:).*\n?)*)", ksy):
+        match = re.fullmatch(r"(\D+)(\d+)", name)
+        key = (match.group(1), body.strip()) if match else None
+        streak = streak + 1 if key and key == previous else (1 if key else 0)
+        previous, best = key, max(best, streak)
+    return best
+
+
+def attempt(model, messages: list[dict], manifest: dict, samples: dict[str, Path], prompt: str) -> dict:
     generation = model.generate(messages)
-    result = score_grammar(extract_ksy(generation.text), manifest, samples)
+    ksy = grammar_of(generation.text, prompt)
+    if ksy:
+        result = score_grammar(ksy, manifest, samples)
+    else:
+        result = {"compiled": False, "compiler_stderr": "", "parsed_all": False, "failure": "no_grammar",
+                  "samples": {}, "scores": ZERO}
+    result.update(copied=copied(ksy), enumerated=longest_enumeration(ksy) >= ENUMERATION)
     record = {**asdict(generation), **result, "failure_before_truncation": None}
     if generation.truncated:
         # An unfinished answer scores 0, but whether it compiled and parsed is kept as measured, so
@@ -58,7 +90,7 @@ def attempt(model, messages: list[dict], manifest: dict, samples: dict[str, Path
 def needs_repair(attempts: list[dict]) -> bool:
     """Only a compiler error earns another try (brief 7.3)."""
     last = attempts[-1]
-    return len(attempts) < MAX_ATTEMPTS and not last["compiled"] and last["failure"] != "harness_error"
+    return len(attempts) < MAX_ATTEMPTS and not last["compiled"] and last["failure"] not in ("harness_error", "no_grammar")
 
 
 def crashed() -> dict:
@@ -66,11 +98,11 @@ def crashed() -> dict:
     return {"text": "", "prompt_tokens": None, "generated_tokens": 0, "truncated": False, "seconds": 0.0,
             "compiled": False, "compiler_stderr": "", "parsed_all": False, "failure": "harness_error",
             "samples": {}, "scores": ZERO, "failure_before_truncation": None,
-            "traceback": traceback.format_exc()}
+            "copied": False, "enumerated": False, "traceback": traceback.format_exc()}
 
 
 def run_pilot(model, formats: Path, out: Path, deadline: float = float("inf"),
-              prompt: str = PILOT_PROMPT) -> list[dict]:
+              prompt: str = PILOT_PROMPT, variants: tuple = VARIANTS) -> list[dict]:
     """Every first attempt runs before any repair, so a run cut short still answers Gate 1.
 
     `out` gets one JSON line per attempt as it finishes. No repair starts after `deadline`,
@@ -82,7 +114,7 @@ def run_pilot(model, formats: Path, out: Path, deadline: float = float("inf"),
     for folder in sorted(p for p in formats.iterdir() if p.is_dir()):
         manifest = json.loads((folder / "manifest.json").read_text())
         paths = {p.stem: p for p in sorted((folder / "samples").iterdir())}
-        for variant in VARIANTS:
+        for variant in variants:
             messages = build_messages([p.read_bytes() for p in paths.values()], variant, PROMPTS[prompt])
             runs.append({"format": folder.name, "idiom": manifest["idiom"], "endian": manifest["endian"],
                          "variant": variant, "prompt": prompt, "attempts": [], "repairs_cut_short": False,
@@ -91,7 +123,7 @@ def run_pilot(model, formats: Path, out: Path, deadline: float = float("inf"),
     def step(run: dict) -> None:
         messages, manifest, paths = run["_context"]
         try:
-            record = attempt(model, messages, manifest, paths)
+            record = attempt(model, messages, manifest, paths, run["prompt"])
         except Exception:
             record = crashed()
         run["attempts"].append(record)
@@ -126,15 +158,20 @@ def _summary(attempts: list[dict]) -> dict:
             "truncation_rate": sum(a["truncated"] for a in attempts) / n,
             "truncated_but_compiled": sum(a["truncated"] and a["compiled"] for a in attempts),
             "multi_file_parse_rate": sum(a["parsed_all"] for a in attempts) / n,
+            "copied": sum(a["copied"] for a in attempts),
+            "enumerated": sum(a["enumerated"] for a in attempts),
+            "earned_f1_without_enumerated": sum(0 if a["enumerated"] else a["scores"]["earned"]["f1"]
+                                                for a in attempts) / n,
             "failures": dict(Counter(a["failure"] or "none" for a in attempts))}
 
 
 def summarise(runs: list[dict]) -> dict:
-    """Aggregate and per-idiom results for both variants, plus the two gate measurements."""
+    """Aggregate and per-idiom results per variant, the copying gate, and the two gate measurements."""
+    variants = [v for v in VARIANTS if any(r["variant"] == v for r in runs)]
     # Harness errors score 0 but are our fault, not the model's: any at all makes the run suspect.
     report: dict = {"variants": {}, "harness_errors": sum(a["failure"] == "harness_error"
                                                           for r in runs for a in r["attempts"])}
-    for variant in VARIANTS:
+    for variant in variants:
         chosen = [r for r in runs if r["variant"] == variant]
         tokens = sorted(r["attempts"][0]["prompt_tokens"] for r in chosen
                         if r["attempts"][0]["prompt_tokens"] is not None) or [0]
@@ -147,26 +184,39 @@ def summarise(runs: list[dict]) -> dict:
             "prompt_tokens": {"min": tokens[0], "p95": tokens[-(-95 * len(tokens) // 100) - 1], "max": tokens[-1]},
             "repairs_cut_short": sum(r["repairs_cut_short"] for r in chosen),
         }
-    best = max(VARIANTS, key=lambda v: report["variants"][v]["pass@1"]["earned"]["f1"])
+    best = max(variants, key=lambda v: report["variants"][v]["pass@1"]["earned"]["f1"])
     first = report["variants"][best]["pass@1"]
-    p95 = {v: report["variants"][v]["prompt_tokens"]["p95"] for v in VARIANTS}
+    p95 = {v: report["variants"][v]["prompt_tokens"]["p95"] for v in variants}
     report["gate1"] = {"better_variant": best, "earned_f1": first["earned"]["f1"],
                        "compilation_rate": first["compilation_rate"],
                        "passed": first["earned"]["f1"] >= GATE1_F1 and first["compilation_rate"] >= GATE1_COMPILE}
-    report["gate2"] = {"p95_prompt_tokens": p95, "passed": {v: p95[v] <= GATE2_TOKENS for v in VARIANTS}}
+    report["gate2"] = {"p95_prompt_tokens": p95, "passed": {v: p95[v] <= GATE2_TOKENS for v in variants}}
+    # An arm that copies its prompt measures the prompt, so its F1 is withheld, not reported with a note.
+    rate = sum(r["attempts"][0]["copied"] for r in runs) / len(runs)
+    report["copy_gate"] = {"copied_rate": rate, "limit": COPY_LIMIT, "passed": rate <= COPY_LIMIT}
+    if not report["copy_gate"]["passed"]:
+        report["gate1"].update(earned_f1=None, passed=False, withheld="answers copy the prompt")
+        for v in report["variants"].values():
+            for block in (v, *v["by_idiom"].values()):
+                for stage in ("pass@1", "pass@3"):
+                    for key in ("earned", "all", "earned_f1_without_enumerated"):
+                        block[stage][key] = None
     return report
 
 
-def develop(model, formats: Path, out: Path) -> dict:
+def develop(model, formats: Path, out: Path, candidates: tuple = CANDIDATES,
+            variants: tuple = VARIANTS) -> dict:
     """Compare the candidate prompts on development formats: first attempts only, no repairs."""
     table = {}
-    for prompt in CANDIDATES:
-        runs = run_pilot(model, formats, out / f"dev_{prompt}.jsonl", deadline=float("-inf"), prompt=prompt)
+    for prompt in candidates:
+        runs = run_pilot(model, formats, out / f"dev_{prompt}.jsonl", deadline=float("-inf"), prompt=prompt,
+                         variants=variants)
         summary = summarise(runs)
         table[prompt] = {"harness_errors": summary["harness_errors"], "variants": {}}
         for variant, v in summary["variants"].items():
-            texts = [extract_ksy(r["attempts"][0]["text"]) for r in runs if r["variant"] == variant]
+            texts = [r["attempts"][0]["text"] for r in runs if r["variant"] == variant]
             table[prompt]["variants"][variant] = {
-                **v["pass@1"], "copied_from_prompt": sum(map(copied, texts)), "prompt_tokens": v["prompt_tokens"]}
+                **v["pass@1"], "copied_from_prompt": v["pass@1"]["copied"],
+                "words_before_block": [len(re.split(r"```|~~~", t)[0].split()) for t in texts], "prompt_tokens": v["prompt_tokens"]}
         (out / "dev_summary.json").write_text(json.dumps(table, indent=1) + "\n")
     return table

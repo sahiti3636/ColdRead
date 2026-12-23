@@ -131,9 +131,9 @@ def masks(samples: list[bytes]) -> str:
 
 
 def build_messages(samples: list[bytes], variant: str, guide: tuple = (CHEAT_SHEET, None)) -> list[dict]:
-    """`guide` is the syntax help shown before the samples and after them; see prompts.py."""
-    before, after = guide
+    """`guide` is the syntax help before the samples, the text after them and, optionally, another task text."""
+    before, after, task = (*guide, TASK)[:3]
     dumps = "\n\n".join(f"Sample {i} ({len(data)} bytes)\n{hexdump(data, variant)}"
                         for i, data in enumerate(samples, 1))
-    user = "\n\n".join(filter(None, [TASK, before, dumps, masks(samples), statistics(samples), after]))
+    user = "\n\n".join(filter(None, [task, before, dumps, masks(samples), statistics(samples), after]))
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]

@@ -92,7 +92,7 @@ def dev_formats():
     result = fresh_python("coldread.verify", "/tmp/dev_all", str(coldread.DEV_SEED))
     if result["tree_sha256"] != coldread.DEV_FORMATS_SHA256:
         raise RuntimeError(f"formats differ from the locally verified ones: {result['tree_sha256']}")
-    chosen = coldread.DEV_ROUNDS[0]
+    chosen = coldread.DEV_ROUNDS[report["mode"] == "develop_probe"]  # the probe gets formats no prompt has seen
     for name in chosen:
         shutil.copytree(f"/tmp/dev_all/{name}", f"/tmp/dev_formats/{name}")
     return {**result, "used": chosen}
@@ -110,8 +110,37 @@ def develop():
     return table
 
 
+def develop_probe():
+    from coldread import pilot, prompts
+    from coldread.model import Model
+
+    names = prompts.REASONING_CANDIDATES
+    (OUT.parent / "dev_prompts.json").write_text(json.dumps({n: prompts.PROMPTS[n] for n in names}, indent=1) + "\n")
+    model = Model(find_model(), prompts.PROBE_MAX_NEW_TOKENS)
+    table = pilot.develop(model, Path("/tmp/dev_formats"), OUT.parent, names, ("xxd",))
+    if any(row["harness_errors"] for row in table.values()):
+        raise RuntimeError("some attempts crashed in our own code")
+    return table
+
+
+def probe():
+    """One scored run: the frozen reasoning prompt, `xxd` only."""
+    from coldread.model import Model
+    from coldread.pilot import run_pilot, summarise
+    from coldread.prompts import PROBE_MAX_NEW_TOKENS, PROBE_PROMPT, PROMPTS
+
+    runs = run_pilot(Model(find_model(), PROBE_MAX_NEW_TOKENS), Path("/tmp/formats"),
+                     OUT.parent / "probe_runs.jsonl", STARTED + REPAIR_DEADLINE_S, PROBE_PROMPT, ("xxd",))
+    summary = {"prompt": PROBE_PROMPT, "prompt_text": PROMPTS[PROBE_PROMPT],
+               "max_new_tokens": PROBE_MAX_NEW_TOKENS, **summarise(runs)}
+    (OUT.parent / "probe_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    if summary["harness_errors"]:
+        raise RuntimeError(f"{summary['harness_errors']} attempts crashed in our own code")
+    return summary
+
+
 def acceptance():
-    """Rescore the ground truth and all three baselines, so every run carries its own floor."""
+    """Rescore the ground truth and every baseline, so every run carries its own floor."""
     return fresh_python("coldread.phase3")
 
 
@@ -211,6 +240,8 @@ def main(bundle_sha256: str, mode: str) -> None:
         "full": [install, linux_checks, formats, acceptance, gpus, model_checksums, model_smoke],
         "pilot": [install, linux_checks, formats, acceptance, gpus, model_checksums, pilot],
         "develop": [install, linux_checks, dev_formats, gpus, model_checksums, develop],
+        "develop_probe": [install, linux_checks, dev_formats, gpus, model_checksums, develop_probe],
+        "probe": [install, linux_checks, formats, acceptance, gpus, model_checksums, probe],
     }[mode]
     for func in plan:
         if not step(func.__name__, func):

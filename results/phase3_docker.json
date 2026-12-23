@@ -6,6 +6,7 @@
   "ground_truth_is_1": true,
   "trivial_matches_formula_and_earns_0": true,
   "byte_slicer_earns_0": true,
+  "blind_template_earns_0": true,
   "heavy_loop_is_timeout": true,
   "light_loop_is_stopped": true
  },
@@ -14,8 +15,8 @@
   "sample_00": {
    "status": "oom",
    "mechanism": "MemoryError",
-   "field": "x[2361689]",
-   "seconds": 1.886,
+   "field": "x[2353453]",
+   "seconds": 1.88,
    "detail": ""
   }
  },
@@ -44,6 +45,10 @@
   "enumerated_u1": {
    "all": 0.2858514391487009,
    "earned": 0.26745719305662397
+  },
+  "blind_template": {
+   "all": 0.12058567516106508,
+   "earned": 0.0
   }
  },
  "earned_f1_by_idiom": {
@@ -51,31 +56,36 @@
    "ground_truth": 1.0,
    "trivial": 0.0,
    "byte_slicer": 0.0,
-   "enumerated_u1": 0.0198240993042589
+   "enumerated_u1": 0.0198240993042589,
+   "blind_template": 0.0
   },
   "lp_string": {
    "ground_truth": 1.0,
    "trivial": 0.0,
    "byte_slicer": 0.0,
-   "enumerated_u1": 0.015467665581420442
+   "enumerated_u1": 0.015467665581420442,
+   "blind_template": 0.0
   },
   "count_array": {
    "ground_truth": 1.0,
    "trivial": 0.0,
    "byte_slicer": 0.0,
-   "enumerated_u1": 0.8739549409475393
+   "enumerated_u1": 0.8739549409475393,
+   "blind_template": 0.0
   },
   "tlv_chunks": {
    "ground_truth": 1.0,
    "trivial": 0.0,
    "byte_slicer": 0.0,
-   "enumerated_u1": 0.15387118831007873
+   "enumerated_u1": 0.15387118831007873,
+   "blind_template": 0.0
   },
   "fixed_array": {
    "ground_truth": 1.0,
    "trivial": 0.0,
    "byte_slicer": 0.0,
-   "enumerated_u1": 0.2741680711398222
+   "enumerated_u1": 0.2741680711398222,
+   "blind_template": 0.0
   }
  },
  "formats": [
@@ -131,6 +141,18 @@
      "recall": 0.6666666666666666,
      "f1": 0.0264374420027237
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.16666666666666666,
+     "f1": 0.2
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -185,6 +207,18 @@
      "recall": 0.6666666666666666,
      "f1": 0.027335058510161186
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.16666666666666666,
+     "f1": 0.2
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -233,6 +267,18 @@
      "precision": 0.012217857184437433,
      "recall": 0.4,
      "f1": 0.023619525688393365
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.2,
+     "f1": 0.2222222222222222
     },
     "earned": {
      "precision": 0.0,
@@ -293,6 +339,18 @@
      "recall": 0.6666666666666666,
      "f1": 0.025523896704150707
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.16666666666666666,
+     "f1": 0.2
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -346,6 +404,18 @@
      "precision": 0.008598872894726663,
      "recall": 0.5,
      "f1": 0.016846305104399176
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.2,
+     "f1": 0.2222222222222222
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    }
   },
@@ -401,6 +471,18 @@
      "recall": 0.5,
      "f1": 0.015802252545368004
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.2,
+     "f1": 0.2222222222222222
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -454,6 +536,18 @@
      "precision": 0.006873513407275539,
      "recall": 0.5,
      "f1": 0.013521303123956413
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.2,
+     "f1": 0.2222222222222222
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    }
   },
@@ -509,6 +603,18 @@
      "recall": 0.5,
      "f1": 0.01570080155195817
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.2,
+     "f1": 0.2222222222222222
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -562,6 +668,18 @@
      "precision": 1.0,
      "recall": 1.0,
      "f1": 1.0
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.006475612961462018,
+     "f1": 0.012574286610079954
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    }
   },
@@ -617,6 +735,18 @@
      "recall": 1.0,
      "f1": 1.0
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.006160054910013297,
+     "f1": 0.011977170314196107
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -670,6 +800,18 @@
      "precision": 0.37013278446154696,
      "recall": 1.0,
      "f1": 0.49581976379015713
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.02609998338000489,
+     "f1": 0.04590914461887973
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    }
   },
@@ -725,6 +867,18 @@
      "recall": 1.0,
      "f1": 1.0
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.006451951143391166,
+     "f1": 0.012510582169697441
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -778,6 +932,18 @@
      "precision": 0.090896226279776,
      "recall": 0.6666666666666666,
      "f1": 0.15966193256983147
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.05679488989271598,
+     "f1": 0.08946759259259258
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    }
   },
@@ -833,6 +999,18 @@
      "recall": 0.6666666666666666,
      "f1": 0.14477779665102455
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.05060737317602306,
+     "f1": 0.08222552910052909
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -886,6 +1064,18 @@
      "precision": 0.09121217692809853,
      "recall": 0.6666666666666666,
      "f1": 0.1603501404444839
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.04706284569089447,
+     "f1": 0.07708333333333334
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    }
   },
@@ -941,6 +1131,18 @@
      "recall": 0.6666666666666666,
      "f1": 0.150694883574975
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.04998971319640063,
+     "f1": 0.08148148148148147
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -994,6 +1196,18 @@
      "precision": 0.13678492615108515,
      "recall": 1.0,
      "f1": 0.23613255724236298
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.047619047619047616,
+     "f1": 0.08
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    }
   },
@@ -1049,6 +1263,18 @@
      "recall": 1.0,
      "f1": 0.27281871164337196
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.041666666666666664,
+     "f1": 0.07142857142857142
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -1103,6 +1329,18 @@
      "recall": 1.0,
      "f1": 0.3154432801071112
     }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.037037037037037035,
+     "f1": 0.06451612903225806
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   {
@@ -1156,6 +1394,18 @@
      "precision": 0.1622668458807931,
      "recall": 1.0,
      "f1": 0.27227773556644286
+    }
+   },
+   "blind_template": {
+    "all": {
+     "precision": 0.25,
+     "recall": 0.041666666666666664,
+     "f1": 0.07142857142857142
+    },
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    }
   }

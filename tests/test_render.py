@@ -122,6 +122,17 @@ def test_rerun_prompt_is_frozen():
 
     from coldread.prompts import PILOT_PROMPT, PROMPTS
 
-    before, after = PROMPTS[PILOT_PROMPT]
+    before, after = PROMPTS[PILOT_PROMPT]  # run 2
     assert before is None and hashlib.sha256(after.encode()).hexdigest() == (
         "e37977b06e308cc05a7439cebe004dade755a78b7c46a0072f6413e0969d4438")
+
+
+def test_probe_prompts_differ_from_run_2_only_in_the_reply_instruction():
+    from coldread.prompts import CLOSING, PROMPTS, REASONING_CANDIDATES
+
+    samples = [bytes([i]) * 70 for i in range(8)]
+    old = build_messages(samples, "xxd", PROMPTS["example_after"])[1]["content"]
+    shared = old[old.index("Sample 1"):old.index(CLOSING)]
+    for name in REASONING_CANDIDATES:
+        new = build_messages(samples, "xxd", PROMPTS[name])[1]["content"]
+        assert shared in new and "nothing else" not in new and new.count("Only the code block is graded.") == 2

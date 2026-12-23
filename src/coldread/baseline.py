@@ -1,4 +1,4 @@
-"""Three scripted grammars that understand nothing about a format: the floor for every score.
+"""Four scripted grammars that understand nothing about a format: the floor for every score.
 
 They are rescored with every run and reported beside the model's results.
 """
@@ -17,7 +17,17 @@ BYTE_SLICER = _HEADER.format(id="byte_slicer") + "  - {id: bytes, type: u1, repe
 ENUMERATED_U1 = _HEADER.format(id="enumerated_u1") + "".join(
     f"  - {{id: b{i}, type: u1, if: not _io.eof}}\n" for i in range(MAX_BODY))
 
-BASELINES = {"trivial": TRIVIAL, "byte_slicer": BYTE_SLICER, "enumerated_u1": ENUMERATED_U1}
+# What the model wrote most often in run 2: a familiar header, whatever the bytes say.
+BLIND_TEMPLATE = """meta: {id: blind_template, endian: le}
+seq:
+  - {id: magic, size: 4}
+  - {id: version, type: u1}
+  - {id: flags, type: u1}
+  - {id: data, size-eos: true}
+"""
+
+BASELINES = {"trivial": TRIVIAL, "byte_slicer": BYTE_SLICER, "enumerated_u1": ENUMERATED_U1,
+             "blind_template": BLIND_TEMPLATE}
 
 
 def enumerated_prefix(n: int) -> str:

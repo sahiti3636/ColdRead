@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from coldread.generate import generate_all, tree_hash
-from coldread.pilot import extract_ksy
+from coldread.pilot import extract_ksy, longest_enumeration
 from coldread.score import score_grammar
 
 runs = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
@@ -35,18 +35,6 @@ def add_meta(ksy: str) -> str:
 def drop_type_bytes(ksy: str) -> str:
     """`type: bytes` does not exist in Kaitai; `size` alone already means raw bytes."""
     return re.sub(r"^\s*(?:- )?type: bytes[ \t]*\n", "", ksy, flags=re.MULTILINE)
-
-
-def longest_enumeration(ksy: str) -> int:
-    """Most consecutive fields with the same shape and a running number in their names."""
-    best = streak = 0
-    previous = None
-    for name, body in re.findall(r"- id: (\w+)\n((?:(?!\s*- id:).*\n?)*)", ksy):
-        match = re.fullmatch(r"(\D+)(\d+)", name)
-        key = (match.group(1), body.strip()) if match else None
-        streak = streak + 1 if key and key == previous else (1 if key else 0)
-        previous, best = key, max(best, streak)
-    return best
 
 
 CHEAT_MARKS = ("contents: [0x01, 0x02]", "repeat-expr: a", "if: a > 3", "type: point")

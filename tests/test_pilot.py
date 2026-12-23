@@ -128,3 +128,53 @@ def test_develop_compares_prompts_without_repairs(two_formats, tmp_path):
     assert list(table) == list(CANDIDATES) and len(model.seen) == 4 * len(CANDIDATES)
     assert table["example_after"]["variants"]["xxd"]["copied_from_prompt"] == 2
     assert table["rules_after"]["variants"]["xxd"]["copied_from_prompt"] == 0
+
+
+def test_only_the_final_block_of_a_reasoned_answer_counts():
+    from coldread.pilot import extract_final_ksy
+
+    grammar = "meta:\n  id: b\n"
+    text = f"Analysis\n```\n00 01\n```\nmaybe\n```yaml\nmeta:\n  id: a\n```\nso\n```yaml\n{grammar}```\nDone"
+    assert extract_final_ksy(text) == grammar
+    assert extract_final_ksy(f"Analysis\n```\n{grammar}```") == grammar
+    assert extract_final_ksy("Analysis: meta: seq: but no block") == ""
+    assert extract_final_ksy("```\n00 01\n```") == ""
+    assert extract_final_ksy("x\n```yaml\nmeta:\n  id: b") == grammar  # cut off mid-block
+
+
+@linux_only
+def test_reasoned_answers_are_scored_from_the_block(two_formats, tmp_path):
+    spec = "```yaml\nmeta: {id: x}\nseq: [{id: a, size-eos: true}]\n```"
+    model = Scripted(lambda m: ("just talk" if len(model.seen) == 1 else "Bytes 0-3 are fixed.\n" + spec, False))
+    runs = run_pilot(model, two_formats, tmp_path / "r.jsonl", prompt="reason_free", variants=("xxd",))
+    assert [r["attempts"][0]["failure"] for r in runs] == ["no_grammar", None]
+    assert len(model.seen) == 2  # one layout, and no repair without a compiler error
+    assert "nothing else" not in model.seen[0][1]["content"]
+    assert list(summarise(runs)["variants"]) == ["xxd"]
+
+
+@linux_only
+def test_an_arm_that_copies_its_prompt_gets_no_score(two_formats, tmp_path):
+    from coldread.prompts import EXAMPLE_KSY
+
+    runs = run_pilot(Scripted(lambda m: (EXAMPLE_KSY, False)), two_formats, tmp_path / "r.jsonl")
+    summary = summarise(runs)
+    assert not summary["copy_gate"]["passed"] and summary["gate1"]["earned_f1"] is None
+    assert summary["variants"]["xxd"]["pass@1"]["earned"] is None
+    json.dumps(summary)
+
+
+def test_every_prompt_showing_a_grammar_has_copy_marks():
+    from coldread.prompts import COPY_MARKS, PROMPTS
+
+    for name, guide in PROMPTS.items():
+        shown = "\n".join(filter(None, guide[:2]))
+        if "seq:\n" in shown:
+            assert any(all(m in shown for m in marks) for marks in COPY_MARKS.values()), name
+
+
+def test_enumeration_counts_numbered_runs_only():
+    from coldread.pilot import longest_enumeration
+
+    assert longest_enumeration("".join(f"  - id: f{i}\n    type: u1\n" for i in range(9))) == 9
+    assert longest_enumeration("  - id: magic\n    size: 4\n  - id: x1\n    type: u1\n") == 1

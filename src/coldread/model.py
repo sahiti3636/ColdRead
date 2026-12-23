@@ -13,7 +13,8 @@ from coldread.pilot import Generation
 
 
 class Model:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, max_new_tokens: int = MAX_NEW_TOKENS):
+        self.max_new_tokens = max_new_tokens
         # transformers hands grouped key/value heads straight to PyTorch, but the only efficient
         # kernel a T4 supports rejects them, and the fallback builds a full score matrix (6 GB for
         # a 7,600-token prompt). Expanding the heads first computes the same thing.
@@ -27,7 +28,7 @@ class Model:
         if self.devices != ["cuda:0", "cuda:1"] or self.dtypes != ["torch.float16"]:
             raise RuntimeError(f"model not sharded in fp16: {self.devices} {self.dtypes}")
 
-    def generate(self, messages: list[dict], max_new_tokens: int = MAX_NEW_TOKENS, **kwargs) -> Generation:
+    def generate(self, messages: list[dict], max_new_tokens: int | None = None, **kwargs) -> Generation:
         text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         inputs = self.tokenizer(text, return_tensors="pt").to("cuda:0")
         n_prompt = inputs["input_ids"].shape[1]
@@ -35,7 +36,7 @@ class Model:
         # Only the efficient kernel is allowed, so a silent fallback becomes an error. The model's
         # own config applies a repetition penalty of 1.1 even to greedy decoding; it is turned off.
         with torch.inference_mode(), sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
-            ids = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
+            ids = self.model.generate(**inputs, max_new_tokens=max_new_tokens or self.max_new_tokens, do_sample=False,
                                       temperature=None, top_p=None, top_k=None,
                                       repetition_penalty=1.0, **kwargs)[0, n_prompt:]
         seconds = time.monotonic() - start

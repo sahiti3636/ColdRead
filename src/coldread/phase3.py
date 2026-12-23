@@ -59,6 +59,7 @@ def run() -> dict:
         "ground_truth_is_1": all(r["ground_truth"][k]["f1"] == 1.0 for r in rows for k in ("all", "earned")),
         "trivial_matches_formula_and_earns_0": all(r["trivial_matches_formula"] for r in rows),
         "byte_slicer_earns_0": all(r["byte_slicer"]["earned"]["f1"] == 0 for r in rows),
+        "blind_template_earns_0": all(r["blind_template"]["earned"]["f1"] == 0 for r in rows),
         "heavy_loop_is_timeout": heavy["failure"] == "timeout",
         "light_loop_is_stopped": light["failure"] in ("timeout", "oom"),
     }

@@ -71,7 +71,18 @@ def test_truncated_answer_scores_zero_even_if_it_compiles(two_formats, tmp_path)
     model = Scripted(lambda m: ("```yaml\nmeta: {id: x}\nseq: [{id: a, size-eos: true}]\n", True))
     runs = run_pilot(model, two_formats, tmp_path / "runs.jsonl")
     assert len(model.seen) == 4  # it compiled, so no repair turn
-    assert all(r["attempts"][0]["failure"] == "truncated" and not r["attempts"][0]["compiled"] for r in runs)
+    for a in (r["attempts"][0] for r in runs):
+        assert a["failure"] == "truncated" and a["compiled"] and a["scores"]["all"]["f1"] == 0
+    first = summarise(runs)["variants"]["xxd"]["pass@1"]
+    assert (first["compilation_rate"], first["truncation_rate"], first["truncated_but_compiled"]) == (1, 1, 2)
+
+
+@linux_only
+def test_truncated_and_broken_is_counted_in_both_rates(two_formats, tmp_path):
+    runs = run_pilot(Scripted(lambda m: ("```yaml\nmeta: {id: x", True)), two_formats, tmp_path / "runs.jsonl")
+    first = summarise(runs)["variants"]["xxd"]["pass@1"]
+    assert (first["compilation_rate"], first["truncation_rate"], first["truncated_but_compiled"]) == (0, 1, 0)
+    assert runs[0]["attempts"][0]["failure_before_truncation"] == "compile_error"
 
 
 @linux_only

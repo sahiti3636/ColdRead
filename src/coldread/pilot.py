@@ -41,15 +41,17 @@ def extract_ksy(text: str) -> str:
 def attempt(model, messages: list[dict], manifest: dict, samples: dict[str, Path]) -> dict:
     generation = model.generate(messages)
     result = score_grammar(extract_ksy(generation.text), manifest, samples)
-    record = {**asdict(generation), "ksc_accepted": result["compiled"], **result}
-    if generation.truncated:  # an unfinished answer scores 0 even if its beginning compiles
-        record.update(compiled=False, parsed_all=False, failure="truncated", scores=ZERO)
+    record = {**asdict(generation), **result, "failure_before_truncation": None}
+    if generation.truncated:
+        # An unfinished answer scores 0, but whether it compiled and parsed is kept as measured, so
+        # "writes invalid YAML" stays distinguishable from "ran out of tokens".
+        record.update(failure="truncated", failure_before_truncation=result["failure"], scores=ZERO)
     return record
 
 
 def needs_repair(attempts: list[dict]) -> bool:
     """Only a compiler error earns another try (brief 7.3)."""
-    return len(attempts) < MAX_ATTEMPTS and not attempts[-1]["ksc_accepted"]
+    return len(attempts) < MAX_ATTEMPTS and not attempts[-1]["compiled"]
 
 
 def run_pilot(model, formats: Path, out: Path, deadline: float = float("inf")) -> list[dict]:
@@ -101,6 +103,7 @@ def _summary(attempts: list[dict]) -> dict:
              for kind in ("earned", "all")}
     return {"n": n, **means, "compilation_rate": sum(a["compiled"] for a in attempts) / n,
             "truncation_rate": sum(a["truncated"] for a in attempts) / n,
+            "truncated_but_compiled": sum(a["truncated"] and a["compiled"] for a in attempts),
             "multi_file_parse_rate": sum(a["parsed_all"] for a in attempts) / n,
             "failures": dict(Counter(a["failure"] or "none" for a in attempts))}
 

@@ -1,8 +1,11 @@
-"""Leaf span extraction. Boundary F1 is added in Phase 3."""
+"""Score a grammar: extract its leaf spans in the sandbox and compare them with the ground truth."""
 
 import importlib.util
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from coldread.compile import compile_ksy
 from coldread.sandbox import SandboxResult, run_sandboxed
 
 Span = tuple[int, int]
@@ -71,4 +74,57 @@ def collapse(predicted: list[Span], ambiguous: list[Span]) -> list[Span]:
         else:
             if len(inside) > 1 and position == end:
                 result = sorted([s for s in result if s not in inside] + [(offset, length)])
+    return result
+
+
+def precision_recall_f1(truth: set[Span], predicted: set[Span]) -> dict[str, float]:
+    hits = len(truth & predicted)
+    return {"precision": hits / len(predicted) if predicted else 0.0,
+            "recall": hits / len(truth) if truth else 0.0,
+            "f1": 2 * hits / (len(truth) + len(predicted)) if truth or predicted else 0.0}
+
+
+def score_spans(canonical: list[dict], predicted: list[Span]) -> dict[str, dict[str, float]]:
+    """Boundary scores for one sample, over all leaves and over earned leaves (brief 7.2)."""
+    truth = {(t["offset"], t["length"]) for t in canonical}
+    giveaways = {(t["offset"], t["length"]) for t in canonical if t["is_giveaway"]}
+    ambiguous = [(t["offset"], t["length"]) for t in canonical if t["internally_ambiguous"]]
+    found = set(collapse(sorted(set(predicted)), ambiguous))
+    # A predicted span leaves the earned score only if it matches a giveaway; misses stay in.
+    return {"all": precision_recall_f1(truth, found),
+            "earned": precision_recall_f1(truth - giveaways, found - giveaways)}
+
+
+ZERO = {kind: {"precision": 0.0, "recall": 0.0, "f1": 0.0} for kind in ("all", "earned")}
+
+
+def _mean(scores: list[dict]) -> dict:
+    return {kind: {m: sum(s[kind][m] for s in scores) / len(scores) for m in ZERO[kind]} for kind in ZERO}
+
+
+def score_grammar(ksy: str, manifest: dict, samples: dict[str, Path]) -> dict:
+    """Compile a grammar, parse every sample, and average the scores. Any failure scores 0."""
+    result = {"compiled": False, "compiler_stderr": "", "parsed_all": False, "failure": None,
+              "samples": {}, "scores": ZERO}
+    with tempfile.TemporaryDirectory() as tmp:
+        compiled = compile_ksy(ksy, Path(tmp) / "parser")
+        result["compiled"], result["compiler_stderr"] = compiled.ok, compiled.stderr
+        if not compiled.ok:
+            result["failure"] = "compile_error"
+            return result
+        names = sorted(samples)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            parses = list(pool.map(lambda n: leaf_spans(compiled.module_path, samples[n]), names))
+
+    for name, parse in zip(names, parses):
+        entry = {"status": parse.status, "mechanism": parse.mechanism, "detail": parse.detail[:300]}
+        if parse.status == "ok":
+            entry["scores"] = score_spans(manifest["canonical_spans"][name], [tuple(s) for s in parse.value])
+        result["samples"][name] = entry
+    failures = [p.status for p in parses if p.status != "ok"]
+    if failures:
+        result["failure"] = failures[0]
+    else:
+        result["parsed_all"] = True
+        result["scores"] = _mean([e["scores"] for e in result["samples"].values()])
     return result

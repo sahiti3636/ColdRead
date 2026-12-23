@@ -1,4 +1,4 @@
-"""What the Kaggle kernel does. Phase 0: check the environment, then load and time the model."""
+"""What the Kaggle kernel does: check the environment, verify the formats, load and time the model."""
 
 import hashlib
 import json
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import coldread
 
-OUT = Path("/kaggle/working/phase0_kaggle.json")
+OUT = Path("/kaggle/working/kaggle_report.json")
 report: dict = {"steps": {}}
 
 
@@ -58,18 +58,29 @@ def install():
     return {"java": java.stderr.strip()}
 
 
-def linux_checks():
-    # A fresh interpreter, so newly installed packages are visible.
-    out = Path("/tmp/linux_checks.json")
-    proc = subprocess.run([sys.executable, "-m", "coldread.phase0", str(out)], capture_output=True, text=True,
-                          env={"PATH": "/usr/local/bin:/usr/bin:/bin:/opt/conda/bin",
+def fresh_python(module, *args) -> dict:
+    """Run a package module in a new interpreter, so freshly installed packages are visible."""
+    out = Path(f"/tmp/{module}.json")
+    proc = subprocess.run([sys.executable, "-m", module, *args, str(out)], capture_output=True, text=True,
+                          env={"PATH": "/usr/local/bin:/usr/bin:/bin", "PYTHONHASHSEED": "0",
                                "PYTHONPATH": str(Path(coldread.__file__).parents[1])})
     if not out.exists():
         raise RuntimeError(proc.stderr[-3000:])
     result = json.loads(out.read_text())
     if not result["passed"]:
-        report["linux_checks_failed"] = result
-        raise RuntimeError(f"checks failed: {result['checks']}")
+        report[f"{module}_failed"] = result
+        raise RuntimeError(f"{module} did not pass")
+    return result
+
+
+def linux_checks():
+    return fresh_python("coldread.phase0")
+
+
+def formats():
+    result = fresh_python("coldread.verify", "/tmp/formats")
+    if result["tree_sha256"] != coldread.FORMATS_SHA256:
+        raise RuntimeError(f"formats differ from the locally verified ones: {result['tree_sha256']}")
     return result
 
 
@@ -86,6 +97,11 @@ def gpus():
     }
     if len(names) != 2 or not all("T4" in n for n in names):
         raise RuntimeError(f"expected 2x T4, got {info}")
+    found = (info["torch"], info["transformers"], info["accelerate"], sys.version[:4])
+    pinned = (coldread.TORCH_VERSION, coldread.TRANSFORMERS_VERSION, coldread.ACCELERATE_VERSION,
+              coldread.PYTHON_MINOR)
+    if found != pinned:
+        raise RuntimeError(f"the Kaggle image changed: found {found}, pinned {pinned}")
     return info
 
 
@@ -115,47 +131,29 @@ def model_checksums():
 
 def model_smoke():
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    torch.manual_seed(coldread.SEED)
-    root = find_model()
-    tokenizer = AutoTokenizer.from_pretrained(root)
+    from coldread.model import Model
+
     start = time.monotonic()
-    model = AutoModelForCausalLM.from_pretrained(root, torch_dtype=torch.float16, device_map="auto")
+    model = Model(find_model())
     load_s = time.monotonic() - start
-    devices = sorted({str(p.device) for p in model.parameters()})
-    dtypes = sorted({str(p.dtype) for p in model.parameters()})
-    if devices != ["cuda:0", "cuda:1"] or dtypes != ["torch.float16"]:
-        raise RuntimeError(f"model not sharded in fp16: {devices} {dtypes}")
+    ask = lambda text: [{"role": "user", "content": text}]
 
-    def generate(user_text, **kwargs):
-        text = tokenizer.apply_chat_template([{"role": "user", "content": user_text}],
-                                             tokenize=False, add_generation_prompt=True)
-        inputs = tokenizer(text, return_tensors="pt").to("cuda:0")
-        t0 = time.monotonic()
-        # repetition_penalty is set explicitly: the model's own config changes it even when greedy.
-        ids = model.generate(**inputs, do_sample=False, temperature=None, top_p=None, top_k=None,
-                             repetition_penalty=1.0, **kwargs)
-        seconds = time.monotonic() - t0
-        n_prompt = inputs["input_ids"].shape[1]
-        return n_prompt, ids[0, n_prompt:], seconds
-
-    n, ids, _ = generate("Write a one-line Python function that adds two numbers.", max_new_tokens=80)
-    sanity = tokenizer.decode(ids, skip_special_tokens=True)
+    sanity = model.generate(ask("Write a one-line Python function that adds two numbers."), 80)
 
     # Timing only, on synthetic bytes close to the 8,000-token budget. Not a scored prompt.
     rng = random.Random(coldread.SEED)
-    hexdump = " ".join(f"{rng.randrange(256):02x}" for _ in range(3000))
-    filler = tokenizer(hexdump)["input_ids"][:7900]
-    prompt = "Describe these bytes:\n" + tokenizer.decode(filler)
-    n_long, _, prefill_s = generate(prompt, max_new_tokens=1)
-    _, long_ids, total_s = generate(prompt, max_new_tokens=coldread.MAX_NEW_TOKENS,
-                                    min_new_tokens=coldread.MAX_NEW_TOKENS)
+    hexdump = " ".join(f"{rng.randrange(256):02x}" for _ in range(4000))
+    filler = model.tokenizer(hexdump)["input_ids"][:7900]
+    prompt = ask("Describe these bytes:\n" + model.tokenizer.decode(filler))
+    prefill = model.generate(prompt, 1)
+    full = model.generate(prompt, min_new_tokens=coldread.MAX_NEW_TOKENS)
     return {
-        "load_seconds": round(load_s, 1), "devices": devices, "dtypes": dtypes, "sanity_output": sanity,
-        "long_prompt_tokens": n_long, "prefill_seconds": round(prefill_s, 2),
-        "generated_tokens": len(long_ids), "total_seconds": round(total_s, 2),
-        "decode_tokens_per_s": round((len(long_ids) - 1) / (total_s - prefill_s), 2),
+        "load_seconds": round(load_s, 1), "devices": model.devices, "dtypes": model.dtypes,
+        "sanity": vars(sanity), "long_prompt_tokens": full.prompt_tokens,
+        "prefill_seconds": round(prefill.seconds, 2), "generated_tokens": full.generated_tokens,
+        "total_seconds": round(full.seconds, 2),
+        "decode_tokens_per_s": round((full.generated_tokens - 1) / (full.seconds - prefill.seconds), 2),
         "peak_memory_gb": [round(torch.cuda.max_memory_allocated(i) / 1e9, 2) for i in range(2)],
     }
 
@@ -163,12 +161,14 @@ def model_smoke():
 def main(bundle_sha256: str) -> None:
     report.update(bundle_sha256=bundle_sha256, python=sys.version, seed=coldread.SEED,
                   model=coldread.MODEL_KAGGLE_REF, dtype=coldread.MODEL_DTYPE)
-    step("install", install) and step("linux_checks", linux_checks)
-    if step("gpus", gpus):
-        step("model_checksums", model_checksums) and step("model_smoke", model_smoke)
-    expected = {"install", "linux_checks", "gpus", "model_checksums", "model_smoke"}
+    if step("install", install):
+        step("linux_checks", linux_checks)
+        step("formats", formats)
+    if step("gpus", gpus) and step("model_checksums", model_checksums):
+        step("model_smoke", model_smoke)
+    expected = {"install", "linux_checks", "formats", "gpus", "model_checksums", "model_smoke"}
     report["passed"] = set(report["steps"]) == expected and all(s["ok"] for s in report["steps"].values())
     save()
-    print("PHASE 0 PASSED" if report["passed"] else "PHASE 0 FAILED", flush=True)
+    print("ALL STEPS PASSED" if report["passed"] else "SOME STEPS FAILED", flush=True)
     if not report["passed"]:
         sys.exit(1)

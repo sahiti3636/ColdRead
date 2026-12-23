@@ -7,6 +7,7 @@
   "is_private": true,
   "enable_gpu": true,
   "enable_internet": true,
+  "docker_image_pinning_type": "original",
   "dataset_sources": [],
   "competition_sources": [],
   "kernel_sources": [],

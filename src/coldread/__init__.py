@@ -22,3 +22,11 @@ MODEL_WEIGHTS_SHA256 = {
 }
 MODEL_DTYPE = "float16"
 MAX_NEW_TOKENS = 1024
+
+PYTHON_MINOR = "3.13"  # Kaggle's; Docker matches it
+TORCH_VERSION = "2.11.0+cu130"
+TRANSFORMERS_VERSION = "5.20.2"
+ACCELERATE_VERSION = "1.15.0"
+
+# generate.tree_hash() of the 20 formats verified locally. Kaggle must reproduce it.
+FORMATS_SHA256 = "cb76512a8fa37c983a7873301ba9ab38fe072137f1514d5f7499c5d212a29ed7"

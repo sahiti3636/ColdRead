@@ -1,5 +1,5 @@
 # Local Linux dev loop. PYTHON_VERSION must match Kaggle's minor version (brief 4.8).
-ARG PYTHON_VERSION=3.12
+ARG PYTHON_VERSION=3.13
 FROM python:${PYTHON_VERSION}-slim-bookworm
 
 ARG KSC_URL=https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/0.11/kaitai-struct-compiler_0.11_all.deb

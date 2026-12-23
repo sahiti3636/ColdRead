@@ -1,0 +1,242 @@
+{
+  "steps": {
+    "install": {
+      "ok": true,
+      "result": {
+        "java": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-24.04.4-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-24.04.4-Ubuntu, mixed mode, sharing)"
+      },
+      "seconds": 13.48
+    },
+    "linux_checks": {
+      "ok": true,
+      "result": {
+        "environment": {
+          "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+          "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+          "ksc": "0.11",
+          "kaitaistruct": "0.11"
+        },
+        "checks": {
+          "ksc_version_pinned": true,
+          "runtime_version_pinned": true,
+          "alloc_100mb_allowed": true,
+          "alloc_1gb_is_oom": true,
+          "wall_clock_timeout": true,
+          "cpu_timeout": true,
+          "infinite_loop_grammar_killed": true,
+          "eof_recorded": true,
+          "bounds_recorded": true,
+          "substream_behaviour_known": true
+        },
+        "passed": true,
+        "sandbox": {
+          "baseline_vmsize_kb": {
+            "status": "ok",
+            "mechanism": "returned",
+            "value": 50820,
+            "detail": "",
+            "seconds": 0.1951675339999781
+          },
+          "alloc_100mb": {
+            "status": "ok",
+            "mechanism": "returned",
+            "value": 104857600,
+            "detail": "",
+            "seconds": 0.2848773099999846
+          },
+          "alloc_1gb": {
+            "status": "oom",
+            "mechanism": "MemoryError",
+            "value": null,
+            "detail": "",
+            "seconds": 0.19537342800001056
+          },
+          "spin_wall": {
+            "status": "timeout",
+            "mechanism": "wall_clock",
+            "value": null,
+            "detail": "",
+            "seconds": 3.0124284240000065
+          },
+          "spin_cpu": {
+            "status": "timeout",
+            "mechanism": "SIGXCPU",
+            "value": null,
+            "detail": "",
+            "seconds": 5.179086383999987
+          },
+          "infinite_loop_grammar": {
+            "status": "timeout",
+            "mechanism": "wall_clock",
+            "value": null,
+            "detail": "",
+            "seconds": 3.0181284470000094
+          },
+          "eof_grammar": {
+            "status": "eof",
+            "mechanism": "EndOfStreamError",
+            "value": null,
+            "detail": "requested 2147483647 bytes, but only 3 bytes available",
+            "seconds": 0.15760016300001212
+          },
+          "bounds_grammar": {
+            "status": "bounds",
+            "mechanism": "ValidationNotEqualError",
+            "value": null,
+            "detail": "/seq/0: at pos 4: validation failed: not equal, expected b'\\x01\\x02\\x03\\x04', but got b'abcd'",
+            "seconds": 0.15724648399998387
+          }
+        },
+        "substream": {
+          "conclusion": "relative",
+          "inner_starts": {
+            "sized": 0,
+            "unsized": 10,
+            "items": [
+              0,
+              0
+            ]
+          },
+          "raw": {
+            "root": {
+              "magic": {
+                "start": 0,
+                "end": 4
+              },
+              "sized": {
+                "start": 4,
+                "end": 10
+              },
+              "unsized": {
+                "start": 10,
+                "end": 13
+              },
+              "items": {
+                "start": 13,
+                "arr": [
+                  {
+                    "start": 13,
+                    "end": 17
+                  },
+                  {
+                    "start": 17,
+                    "end": 21
+                  }
+                ],
+                "end": 21
+              }
+            },
+            "sized": {
+              "a": {
+                "start": 0,
+                "end": 1
+              },
+              "b": {
+                "start": 1,
+                "end": 3
+              }
+            },
+            "unsized": {
+              "a": {
+                "start": 10,
+                "end": 11
+              },
+              "b": {
+                "start": 11,
+                "end": 13
+              }
+            },
+            "items": [
+              {
+                "a": {
+                  "start": 0,
+                  "end": 1
+                },
+                "b": {
+                  "start": 1,
+                  "end": 3
+                }
+              },
+              {
+                "a": {
+                  "start": 0,
+                  "end": 1
+                },
+                "b": {
+                  "start": 1,
+                  "end": 3
+                }
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 6.97
+    },
+    "gpus": {
+      "ok": true,
+      "result": {
+        "nvidia_smi": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+        "devices": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.20.2",
+        "accelerate": "1.15.0"
+      },
+      "seconds": 19.48
+    },
+    "model_checksums": {
+      "ok": true,
+      "result": {
+        "path": "/kaggle/input/models/qwen-lm/qwen2.5-coder/transformers/7b-instruct/1",
+        "sha256": {
+          ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+          "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "README.md": "3d641f377f58cb5f8d8d69a8ba51608a4842b0760926cd845fc2eb26ff793154",
+          "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+          "generation_config.json": "82007947410c4184b5506b0118f33f890ee377c5a80e717a02c7c9cad2e498cb",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+          "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+          "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+          "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+          "model.safetensors.index.json": "998a078123ffc97763690de7f2a677eb89168af5eaf8a5e12e6bc24d18e25bdb",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "matches_hf_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "generation_config": {
+          "bos_token_id": 151643,
+          "pad_token_id": 151643,
+          "do_sample": true,
+          "eos_token_id": [
+            151645,
+            151643
+          ],
+          "repetition_penalty": 1.1,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "transformers_version": "4.37.0"
+        }
+      },
+      "seconds": 346.43
+    },
+    "model_smoke": {
+      "ok": false,
+      "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 5.99 GiB. GPU 0 has a total capacity of 14.56 GiB of which 358.81 MiB is free. Including non-PyTorch memory, this process has 14.21 GiB memory in use. Of the allocated memory 13.91 GiB is allocated by PyTorch, and 175.38 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/coldread_pkg/entry.py\", line 29, in step\n    entry = {\"ok\": True, \"result\": func()}\n                                   ~~~~^^\n  File \"/tmp/coldread_pkg/entry.py\", line 151, in model_smoke\n    n_long, _, prefill_s = generate(prompt, max_new_tokens=1)\n                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coldread_pkg/entry.py\", line 137, in generate\n    ids = model.generate(**inputs, do_sample=False, temperature=None, top_p=None, top_k=None,\n                         repetition_penalty=1.0, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 2989, in generate\n    result = decoding_method(\n        self,\n    ...<5 lines>...\n        **model_kwargs,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 3189, in _sample\n    outputs = self._prefill(\n        input_ids,\n    ...<2 lines>...\n        is_first_iteration=not generation_config.is_assistant,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 4300, in _prefill\n    return self(**model_inputs, return_dict=True)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py\", line 192, in new_forward\n    output = module._old_forward(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 943, in wrapper\n    output = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 444, in forward\n    outputs: BaseModelOutputWithPast = self.model(\n                                       ~~~~~~~~~~^\n        input_ids=input_ids,\n        ^^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n    output = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 287, in wrapper\n    outputs = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 380, in forward\n    hidden_states = decoder_layer(\n        hidden_states,\n    ...<5 lines>...\n        **kwargs,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 111, in __call__\n    return super().__call__(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py\", line 192, in new_forward\n    output = module._old_forward(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 274, in forward\n    hidden_states, _ = self.self_attn(\n                       ~~~~~~~~~~~~~~^\n        hidden_states=hidden_states,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py\", line 192, in new_forward\n    output = module._old_forward(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 212, in forward\n    attn_output, attn_weights = attention_interface(\n                                ~~~~~~~~~~~~~~~~~~~^\n        self,\n        ^^^^^\n    ...<7 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 170, in sdpa_attention_forward\n    attn_output = torch.nn.functional.scaled_dot_product_attention(\n        query,\n    ...<6 lines>...\n        **sdpa_kwargs,\n    )\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.99 GiB. GPU 0 has a total capacity of 14.56 GiB of which 358.81 MiB is free. Including non-PyTorch memory, this process has 14.21 GiB memory in use. Of the allocated memory 13.91 GiB is allocated by PyTorch, and 175.38 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
+      "seconds": 24.06
+    }
+  },
+  "bundle_sha256": "f2778635ed91b27879ceb4a57c570bd69b57a0c8d86b92b17007d699c047f824",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "seed": 20261223,
+  "model": "qwen-lm/qwen2.5-coder/transformers/7b-instruct/1",
+  "dtype": "float16",
+  "passed": false
+}

@@ -1,6 +1,6 @@
 {
   "environment": {
-    "python": "3.12.16 (main, Dec 19 2026, 03:11:14) [GCC 12.2.0]",
+    "python": "3.13.18 (main, Dec 19 2026, 03:11:56) [GCC 12.2.0]",
     "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.36",
     "ksc": "0.11",
     "kaitaistruct": "0.11"
@@ -22,58 +22,58 @@
     "baseline_vmsize_kb": {
       "status": "ok",
       "mechanism": "returned",
-      "value": 36276,
+      "value": 36524,
       "detail": "",
-      "seconds": 0.04634575000000041
+      "seconds": 0.11434895899992625
     },
     "alloc_100mb": {
       "status": "ok",
       "mechanism": "returned",
       "value": 104857600,
       "detail": "",
-      "seconds": 0.04447066700004143
+      "seconds": 0.17405145899999752
     },
     "alloc_1gb": {
       "status": "oom",
       "mechanism": "MemoryError",
       "value": null,
       "detail": "",
-      "seconds": 0.03622708300008526
+      "seconds": 0.15120879100004458
     },
     "spin_wall": {
       "status": "timeout",
       "mechanism": "wall_clock",
       "value": null,
       "detail": "",
-      "seconds": 3.010093293000068
+      "seconds": 3.002166584999941
     },
     "spin_cpu": {
       "status": "timeout",
       "mechanism": "SIGXCPU",
       "value": null,
       "detail": "",
-      "seconds": 5.007192793999934
+      "seconds": 5.1653682950000075
     },
     "infinite_loop_grammar": {
       "status": "oom",
       "mechanism": "MemoryError",
       "value": null,
       "detail": "",
-      "seconds": 2.206895208999981
+      "seconds": 2.6576208339999994
     },
     "eof_grammar": {
       "status": "eof",
       "mechanism": "EndOfStreamError",
       "value": null,
       "detail": "requested 2147483647 bytes, but only 3 bytes available",
-      "seconds": 0.0453295419999904
+      "seconds": 0.050635416999966765
     },
     "bounds_grammar": {
       "status": "bounds",
       "mechanism": "ValidationNotEqualError",
       "value": null,
       "detail": "/seq/0: at pos 4: validation failed: not equal, expected b'\\x01\\x02\\x03\\x04', but got b'abcd'",
-      "seconds": 0.036183000000050924
+      "seconds": 0.03815812499999538
     }
   },
   "substream": {

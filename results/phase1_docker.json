@@ -1,0 +1,356 @@
+{
+ "python": "3.12.16 (main, Dec 19 2026, 03:11:14) [GCC 12.2.0]",
+ "tree_sha256": "cb76512a8fa37c983a7873301ba9ab38fe072137f1514d5f7499c5d212a29ed7",
+ "passed_formats": 20,
+ "total_formats": 20,
+ "passed": true,
+ "resampling": {
+  "fixed_header": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  },
+  "lp_string": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  },
+  "count_array": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  },
+  "tlv_chunks": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  },
+  "fixed_array": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  }
+ },
+ "formats": [
+  {
+   "format": "fmt_0001",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "format": "fmt_0002",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "format": "fmt_0003",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0004",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "format": "fmt_0005",
+   "idiom": "lp_string",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0006",
+   "idiom": "lp_string",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0007",
+   "idiom": "lp_string",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0008",
+   "idiom": "lp_string",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0009",
+   "idiom": "count_array",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    73,
+    55,
+    49,
+    145,
+    118,
+    253,
+    253,
+    124
+   ]
+  },
+  {
+   "format": "fmt_0010",
+   "idiom": "count_array",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    88,
+    304,
+    193,
+    160,
+    109,
+    184,
+    169,
+    295
+   ]
+  },
+  {
+   "format": "fmt_0011",
+   "idiom": "count_array",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    133,
+    259,
+    64,
+    94,
+    100,
+    112,
+    232,
+    130
+   ]
+  },
+  {
+   "format": "fmt_0012",
+   "idiom": "count_array",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    31,
+    64,
+    22,
+    40,
+    31,
+    193,
+    34,
+    100
+   ]
+  },
+  {
+   "format": "fmt_0013",
+   "idiom": "tlv_chunks",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    9,
+    24,
+    21,
+    12,
+    33,
+    21,
+    21,
+    45
+   ]
+  },
+  {
+   "format": "fmt_0014",
+   "idiom": "tlv_chunks",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    39,
+    27,
+    18,
+    18,
+    21,
+    9,
+    15,
+    42
+   ]
+  },
+  {
+   "format": "fmt_0015",
+   "idiom": "tlv_chunks",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    36,
+    18,
+    21,
+    39,
+    21,
+    21,
+    18,
+    6
+   ]
+  },
+  {
+   "format": "fmt_0016",
+   "idiom": "tlv_chunks",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    21,
+    18,
+    18,
+    30,
+    24,
+    39,
+    9,
+    12
+   ]
+  },
+  {
+   "format": "fmt_0017",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ]
+  },
+  {
+   "format": "fmt_0018",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+   ]
+  },
+  {
+   "format": "fmt_0019",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ]
+  },
+  {
+   "format": "fmt_0020",
+   "idiom": "fixed_array",
+   "endian": "le",
+   "problems": [],
+   "earned_leaves_per_sample": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  }
+ ]
+}

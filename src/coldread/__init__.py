@@ -2,6 +2,12 @@
 
 SEED = 20261223
 
+# Prompt development uses formats from this seed only. Each round gets its own ten: one little-endian and
+# one big-endian format per idiom.
+DEV_SEED = 777001
+DEV_FORMATS_SHA256 = "b23d92257c34420c4347dd07adc61111e58b448e2115fb99f5deaa657c3ac6fd"
+DEV_ROUNDS = tuple([f"fmt_{4 * idiom + i:04d}" for idiom in range(5) for i in pair] for pair in ((1, 2), (3, 4)))
+
 KSC_VERSION = "0.11"
 KSC_DEB_URL = (
     "https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/"

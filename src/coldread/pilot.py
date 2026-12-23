@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from coldread.idioms import IDIOMS
+from coldread.prompts import CANDIDATES, PILOT_PROMPT, PROMPTS, copied
 from coldread.render import VARIANTS, build_messages
 from coldread.score import ZERO, score_grammar
 
@@ -68,7 +69,8 @@ def crashed() -> dict:
             "traceback": traceback.format_exc()}
 
 
-def run_pilot(model, formats: Path, out: Path, deadline: float = float("inf")) -> list[dict]:
+def run_pilot(model, formats: Path, out: Path, deadline: float = float("inf"),
+              prompt: str = PILOT_PROMPT) -> list[dict]:
     """Every first attempt runs before any repair, so a run cut short still answers Gate 1.
 
     `out` gets one JSON line per attempt as it finishes. No repair starts after `deadline`,
@@ -81,9 +83,9 @@ def run_pilot(model, formats: Path, out: Path, deadline: float = float("inf")) -
         manifest = json.loads((folder / "manifest.json").read_text())
         paths = {p.stem: p for p in sorted((folder / "samples").iterdir())}
         for variant in VARIANTS:
-            messages = build_messages([p.read_bytes() for p in paths.values()], variant)
+            messages = build_messages([p.read_bytes() for p in paths.values()], variant, PROMPTS[prompt])
             runs.append({"format": folder.name, "idiom": manifest["idiom"], "endian": manifest["endian"],
-                         "variant": variant, "attempts": [], "repairs_cut_short": False,
+                         "variant": variant, "prompt": prompt, "attempts": [], "repairs_cut_short": False,
                          "_context": (messages, manifest, paths)})
 
     def step(run: dict) -> None:
@@ -93,10 +95,10 @@ def run_pilot(model, formats: Path, out: Path, deadline: float = float("inf")) -
         except Exception:
             record = crashed()
         run["attempts"].append(record)
-        key = {k: run[k] for k in ("format", "idiom", "endian", "variant")}
+        key = {k: run[k] for k in ("format", "idiom", "endian", "variant", "prompt")}
         with out.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps({**key, "attempt": len(run["attempts"]), **record}) + "\n")
-        print(key["format"], key["variant"], f"attempt {len(run['attempts'])}:", record["failure"] or "parsed",
+        print(key["prompt"], key["format"], key["variant"], f"attempt {len(run['attempts'])}:", record["failure"] or "parsed",
               f"earned F1 {record['scores']['earned']['f1']:.3f}", f"{record['seconds']:.0f}s", flush=True)
         if needs_repair(run["attempts"]):
             run["_context"] = (messages + [
@@ -153,3 +155,18 @@ def summarise(runs: list[dict]) -> dict:
                        "passed": first["earned"]["f1"] >= GATE1_F1 and first["compilation_rate"] >= GATE1_COMPILE}
     report["gate2"] = {"p95_prompt_tokens": p95, "passed": {v: p95[v] <= GATE2_TOKENS for v in VARIANTS}}
     return report
+
+
+def develop(model, formats: Path, out: Path) -> dict:
+    """Compare the candidate prompts on development formats: first attempts only, no repairs."""
+    table = {}
+    for prompt in CANDIDATES:
+        runs = run_pilot(model, formats, out / f"dev_{prompt}.jsonl", deadline=float("-inf"), prompt=prompt)
+        summary = summarise(runs)
+        table[prompt] = {"harness_errors": summary["harness_errors"], "variants": {}}
+        for variant, v in summary["variants"].items():
+            texts = [extract_ksy(r["attempts"][0]["text"]) for r in runs if r["variant"] == variant]
+            table[prompt]["variants"][variant] = {
+                **v["pass@1"], "copied_from_prompt": sum(map(copied, texts)), "prompt_tokens": v["prompt_tokens"]}
+        (out / "dev_summary.json").write_text(json.dumps(table, indent=1) + "\n")
+    return table

@@ -1,0 +1,635 @@
+{
+ "python": "3.13.18 (main, Dec 19 2026, 03:11:56) [GCC 12.2.0]",
+ "seed": 777001,
+ "tree_sha256": "b23d92257c34420c4347dd07adc61111e58b448e2115fb99f5deaa657c3ac6fd",
+ "passed_formats": 20,
+ "total_formats": 20,
+ "passed": true,
+ "resampling": {
+  "fixed_header": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  },
+  "lp_string": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  },
+  "count_array": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  },
+  "tlv_chunks": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  },
+  "fixed_array": {
+   "attempts": 4,
+   "discarded_formats": 0,
+   "violations": {}
+  }
+ },
+ "formats": [
+  {
+   "format": "fmt_0001",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "payload_size": {
+     "anchored": "blob_length",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0002",
+   "idiom": "fixed_header",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "payload_size": {
+     "anchored": "blob_length",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
+   "earned_leaves_per_sample": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "format": "fmt_0003",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0004",
+   "idiom": "fixed_header",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0005",
+   "idiom": "lp_string",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "name_len": {
+     "anchored": "string_length",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0006",
+   "idiom": "lp_string",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "name_len": {
+     "anchored": "string_length",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0007",
+   "idiom": "lp_string",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "name_len": {
+     "anchored": "string_length",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0008",
+   "idiom": "lp_string",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "name_len": {
+     "anchored": "string_length",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "format": "fmt_0009",
+   "idiom": "count_array",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "num_records": {
+     "anchored": "record_count",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    220,
+    232,
+    67,
+    133,
+    91,
+    64,
+    130,
+    118
+   ]
+  },
+  {
+   "format": "fmt_0010",
+   "idiom": "count_array",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "num_records": {
+     "anchored": "record_count",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    34,
+    58,
+    64,
+    67,
+    217,
+    58,
+    172,
+    16
+   ]
+  },
+  {
+   "format": "fmt_0011",
+   "idiom": "count_array",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "num_records": {
+     "anchored": "record_count",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    43,
+    43,
+    325,
+    22,
+    13,
+    55,
+    25,
+    31
+   ]
+  },
+  {
+   "format": "fmt_0012",
+   "idiom": "count_array",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "num_records": {
+     "anchored": "record_count",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    28,
+    13,
+    55,
+    112,
+    22,
+    19,
+    127,
+    31
+   ]
+  },
+  {
+   "format": "fmt_0013",
+   "idiom": "tlv_chunks",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "len": {
+     "anchored": "chunk_payload_length",
+     "width": 1,
+     "checked": 58,
+     "correct": 58,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    18,
+    15,
+    42,
+    12,
+    9,
+    12,
+    15,
+    51
+   ]
+  },
+  {
+   "format": "fmt_0014",
+   "idiom": "tlv_chunks",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "len": {
+     "anchored": "chunk_payload_length",
+     "width": 1,
+     "checked": 73,
+     "correct": 73,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    24,
+    21,
+    51,
+    12,
+    15,
+    51,
+    30,
+    15
+   ]
+  },
+  {
+   "format": "fmt_0015",
+   "idiom": "tlv_chunks",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "len": {
+     "anchored": "chunk_payload_length",
+     "width": 1,
+     "checked": 76,
+     "correct": 76,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    27,
+    45,
+    21,
+    63,
+    15,
+    9,
+    24,
+    24
+   ]
+  },
+  {
+   "format": "fmt_0016",
+   "idiom": "tlv_chunks",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "len": {
+     "anchored": "chunk_payload_length",
+     "width": 1,
+     "checked": 61,
+     "correct": 61,
+     "wrong_order_would_fail": 0
+    }
+   },
+   "earned_leaves_per_sample": [
+    15,
+    42,
+    36,
+    21,
+    15,
+    33,
+    9,
+    12
+   ]
+  },
+  {
+   "format": "fmt_0017",
+   "idiom": "fixed_array",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
+   "earned_leaves_per_sample": [
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+   ]
+  },
+  {
+   "format": "fmt_0018",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
+   "earned_leaves_per_sample": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ]
+  },
+  {
+   "format": "fmt_0019",
+   "idiom": "fixed_array",
+   "endian": "le",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
+   "earned_leaves_per_sample": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "format": "fmt_0020",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
+   "earned_leaves_per_sample": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ]
+  }
+ ]
+}

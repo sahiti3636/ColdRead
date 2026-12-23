@@ -3,6 +3,7 @@
 import hashlib
 import json
 import random
+import shutil
 import subprocess
 import sys
 import time
@@ -86,6 +87,29 @@ def formats():
     return result
 
 
+def dev_formats():
+    """Formats for prompt development, from another seed. The scored formats are not generated at all."""
+    result = fresh_python("coldread.verify", "/tmp/dev_all", str(coldread.DEV_SEED))
+    if result["tree_sha256"] != coldread.DEV_FORMATS_SHA256:
+        raise RuntimeError(f"formats differ from the locally verified ones: {result['tree_sha256']}")
+    chosen = coldread.DEV_ROUNDS[0]
+    for name in chosen:
+        shutil.copytree(f"/tmp/dev_all/{name}", f"/tmp/dev_formats/{name}")
+    return {**result, "used": chosen}
+
+
+def develop():
+    from coldread import pilot, prompts
+    from coldread.model import Model
+
+    (OUT.parent / "dev_prompts.json").write_text(json.dumps(
+        {name: prompts.PROMPTS[name] for name in prompts.CANDIDATES}, indent=1) + "\n")
+    table = pilot.develop(Model(find_model()), Path("/tmp/dev_formats"), OUT.parent)
+    if any(row["harness_errors"] for row in table.values()):
+        raise RuntimeError("some attempts crashed in our own code")
+    return table
+
+
 def acceptance():
     """Rescore the ground truth and all three baselines, so every run carries its own floor."""
     return fresh_python("coldread.phase3")
@@ -94,10 +118,11 @@ def acceptance():
 def pilot():
     from coldread.model import Model
     from coldread.pilot import run_pilot, summarise
+    from coldread.prompts import PILOT_PROMPT, PROMPTS
 
     runs = run_pilot(Model(find_model()), Path("/tmp/formats"), OUT.parent / "pilot_runs.jsonl",
                      deadline=STARTED + REPAIR_DEADLINE_S)
-    summary = summarise(runs)
+    summary = {"prompt": PILOT_PROMPT, "prompt_text": PROMPTS[PILOT_PROMPT], **summarise(runs)}
     (OUT.parent / "pilot_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     if summary["harness_errors"]:
         raise RuntimeError(f"{summary['harness_errors']} attempts crashed in our own code")
@@ -185,6 +210,7 @@ def main(bundle_sha256: str, mode: str) -> None:
         "formats": [install, linux_checks, formats, acceptance],
         "full": [install, linux_checks, formats, acceptance, gpus, model_checksums, model_smoke],
         "pilot": [install, linux_checks, formats, acceptance, gpus, model_checksums, pilot],
+        "develop": [install, linux_checks, dev_formats, gpus, model_checksums, develop],
     }[mode]
     for func in plan:
         if not step(func.__name__, func):

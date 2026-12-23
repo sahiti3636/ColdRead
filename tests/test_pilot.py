@@ -116,3 +116,15 @@ def test_one_crash_does_not_end_the_run(two_formats, tmp_path):
     assert summarise(runs)["harness_errors"] == 1
     with pytest.raises(FileExistsError):
         run_pilot(Scripted(answer), two_formats, tmp_path / "runs.jsonl")
+
+
+@linux_only
+def test_develop_compares_prompts_without_repairs(two_formats, tmp_path):
+    from coldread.pilot import develop
+    from coldread.prompts import CANDIDATES, EXAMPLE_KSY
+
+    model = Scripted(lambda m: (EXAMPLE_KSY if "buoy_log" in m[1]["content"] else "nonsense", False))
+    table = develop(model, two_formats, tmp_path)
+    assert list(table) == list(CANDIDATES) and len(model.seen) == 4 * len(CANDIDATES)
+    assert table["example_after"]["variants"]["xxd"]["copied_from_prompt"] == 2
+    assert table["rules_after"]["variants"]["xxd"]["copied_from_prompt"] == 0

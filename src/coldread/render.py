@@ -130,8 +130,10 @@ def masks(samples: list[bytes]) -> str:
         f"{run_length_encode(variance_mask(samples, True), True)}")
 
 
-def build_messages(samples: list[bytes], variant: str) -> list[dict]:
+def build_messages(samples: list[bytes], variant: str, guide: tuple = (CHEAT_SHEET, None)) -> list[dict]:
+    """`guide` is the syntax help shown before the samples and after them; see prompts.py."""
+    before, after = guide
     dumps = "\n\n".join(f"Sample {i} ({len(data)} bytes)\n{hexdump(data, variant)}"
                         for i, data in enumerate(samples, 1))
-    user = "\n\n".join([TASK, CHEAT_SHEET, dumps, masks(samples), statistics(samples)])
+    user = "\n\n".join(filter(None, [TASK, before, dumps, masks(samples), statistics(samples), after]))
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]

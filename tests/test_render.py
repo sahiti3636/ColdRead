@@ -77,3 +77,41 @@ def test_cheat_sheet_is_valid_yaml_that_compiles(tmp_path):
         pytest.skip("needs ksc")
     result = compile_ksy(CHEAT_SHEET.split("\n", 1)[1], tmp_path / "out")
     assert result.ok, result.stderr
+
+
+def test_original_prompt_is_unchanged():
+    """Run 1's prompt must stay reproducible: this is the hash of what version 4 sent."""
+    import hashlib
+
+    samples = [bytes([i]) * 70 for i in range(8)]
+    text = build_messages(samples, "xxd")[1]["content"]
+    assert hashlib.sha256(text.encode()).hexdigest() == "69de9c4b164ba5e85f46492d80a8bcb04a674a2ccfc286f5196eab5d7bff1203"
+
+
+def test_worked_example_parses_its_own_bytes(tmp_path):
+    import shutil
+    import sys
+
+    from coldread.compile import KSC, compile_ksy
+    from coldread.prompts import EXAMPLE_BYTES, EXAMPLE_KSY, copied
+    from coldread.score import leaves
+
+    assert copied(EXAMPLE_KSY) and not copied("meta:\n  id: x\nseq:\n  - id: magic\n    size: 4\n")
+    if not shutil.which(KSC) or sys.platform != "linux":
+        pytest.skip("needs ksc on Linux")
+    compiled = compile_ksy(EXAMPLE_KSY, tmp_path / "out")
+    assert compiled.ok, compiled.stderr
+    (tmp_path / "x.bin").write_bytes(EXAMPLE_BYTES)
+    parsed = leaves(compiled.module_path, tmp_path / "x.bin")
+    assert [tuple(s) for s in parsed.value] == [
+        (0, 2, 2022), (2, 1, 11), (3, 1, 30), (4, 2, 0x14d2), (6, 2, 0xf3a8 - 65536), (8, 2, None)]
+
+
+def test_guide_goes_where_it_is_meant_to():
+    from coldread.prompts import CANDIDATES, PROMPTS
+
+    samples = [bytes([i]) * 70 for i in range(8)]
+    for name in CANDIDATES:
+        text = build_messages(samples, "xxd", PROMPTS[name])[1]["content"]
+        assert (text.index("How to write a .ksy") > text.index("Sample 8")) == name.endswith("_after")
+        assert "if: a > 3" not in text and "None" not in text

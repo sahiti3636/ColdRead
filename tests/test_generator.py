@@ -133,3 +133,14 @@ def test_self_check_catches_a_consistent_byte_order_bug(tmp_path, monkeypatch):
     for number in (1, 2, 5, 6):
         problems = check_format(tmp_path / f"fmt_{number:04d}")["problems"]
         assert problems and all("parser=" in p for p in problems), problems
+
+
+def test_development_formats_are_pinned_and_disjoint_from_the_scored_ones(tmp_path):
+    from coldread import DEV_FORMATS_SHA256, DEV_SEED
+
+    generate_all(tmp_path / "scored")
+    generate_all(tmp_path / "dev", DEV_SEED)
+    assert tree_hash(tmp_path / "dev") == DEV_FORMATS_SHA256
+    scored, dev = ({p.read_bytes() for p in (tmp_path / d).rglob("*.bin")} for d in ("scored", "dev"))
+    assert len(scored) == len(dev) == 160 and not scored & dev
+    assert not {b[:4] for b in scored} & {b[:4] for b in dev}  # not even a magic in common

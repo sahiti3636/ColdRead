@@ -1,0 +1,241 @@
+{
+ "rules_before": {
+  "harness_errors": 0,
+  "variants": {
+   "xxd": {
+    "n": 10,
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "all": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "compilation_rate": 0.0,
+    "truncation_rate": 0.5,
+    "truncated_but_compiled": 0,
+    "multi_file_parse_rate": 0.0,
+    "failures": {
+     "compile_error": 5,
+     "truncated": 5
+    },
+    "copied_from_prompt": 0,
+    "prompt_tokens": {
+     "min": 5548,
+     "p95": 6651,
+     "max": 6651
+    }
+   },
+   "compact": {
+    "n": 10,
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "all": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "compilation_rate": 0.0,
+    "truncation_rate": 0.2,
+    "truncated_but_compiled": 0,
+    "multi_file_parse_rate": 0.0,
+    "failures": {
+     "compile_error": 8,
+     "truncated": 2
+    },
+    "copied_from_prompt": 0,
+    "prompt_tokens": {
+     "min": 4459,
+     "p95": 5414,
+     "max": 5414
+    }
+   }
+  }
+ },
+ "rules_after": {
+  "harness_errors": 0,
+  "variants": {
+   "xxd": {
+    "n": 10,
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "all": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "compilation_rate": 0.0,
+    "truncation_rate": 0.4,
+    "truncated_but_compiled": 0,
+    "multi_file_parse_rate": 0.0,
+    "failures": {
+     "truncated": 4,
+     "compile_error": 6
+    },
+    "copied_from_prompt": 0,
+    "prompt_tokens": {
+     "min": 5579,
+     "p95": 6682,
+     "max": 6682
+    }
+   },
+   "compact": {
+    "n": 10,
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "all": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "compilation_rate": 0.0,
+    "truncation_rate": 0.4,
+    "truncated_but_compiled": 0,
+    "multi_file_parse_rate": 0.0,
+    "failures": {
+     "compile_error": 6,
+     "truncated": 4
+    },
+    "copied_from_prompt": 0,
+    "prompt_tokens": {
+     "min": 4490,
+     "p95": 5445,
+     "max": 5445
+    }
+   }
+  }
+ },
+ "example_before": {
+  "harness_errors": 0,
+  "variants": {
+   "xxd": {
+    "n": 10,
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "all": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "compilation_rate": 0.0,
+    "truncation_rate": 0.3,
+    "truncated_but_compiled": 0,
+    "multi_file_parse_rate": 0.0,
+    "failures": {
+     "truncated": 3,
+     "compile_error": 7
+    },
+    "copied_from_prompt": 0,
+    "prompt_tokens": {
+     "min": 5764,
+     "p95": 6867,
+     "max": 6867
+    }
+   },
+   "compact": {
+    "n": 10,
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "all": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "compilation_rate": 0.0,
+    "truncation_rate": 0.0,
+    "truncated_but_compiled": 0,
+    "multi_file_parse_rate": 0.0,
+    "failures": {
+     "compile_error": 10
+    },
+    "copied_from_prompt": 0,
+    "prompt_tokens": {
+     "min": 4675,
+     "p95": 5630,
+     "max": 5630
+    }
+   }
+  }
+ },
+ "example_after": {
+  "harness_errors": 0,
+  "variants": {
+   "xxd": {
+    "n": 10,
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "all": {
+     "precision": 0.21666666666666665,
+     "recall": 0.10774187891280011,
+     "f1": 0.1358066037083967
+    },
+    "compilation_rate": 0.7,
+    "truncation_rate": 0.2,
+    "truncated_but_compiled": 1,
+    "multi_file_parse_rate": 0.5,
+    "failures": {
+     "none": 5,
+     "compile_error": 2,
+     "truncated": 2,
+     "eof": 1
+    },
+    "copied_from_prompt": 0,
+    "prompt_tokens": {
+     "min": 5795,
+     "p95": 6898,
+     "max": 6898
+    }
+   },
+   "compact": {
+    "n": 10,
+    "earned": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "all": {
+     "precision": 0.075,
+     "recall": 0.06000000000000001,
+     "f1": 0.06666666666666667
+    },
+    "compilation_rate": 0.7,
+    "truncation_rate": 0.2,
+    "truncated_but_compiled": 1,
+    "multi_file_parse_rate": 0.3,
+    "failures": {
+     "none": 3,
+     "compile_error": 2,
+     "eof": 3,
+     "truncated": 2
+    },
+    "copied_from_prompt": 0,
+    "prompt_tokens": {
+     "min": 4706,
+     "p95": 5661,
+     "max": 5661
+    }
+   }
+  }
+ }
+}

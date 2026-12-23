@@ -115,3 +115,13 @@ def test_guide_goes_where_it_is_meant_to():
         text = build_messages(samples, "xxd", PROMPTS[name])[1]["content"]
         assert (text.index("How to write a .ksy") > text.index("Sample 8")) == name.endswith("_after")
         assert "if: a > 3" not in text and "None" not in text
+
+
+def test_rerun_prompt_is_frozen():
+    import hashlib
+
+    from coldread.prompts import PILOT_PROMPT, PROMPTS
+
+    before, after = PROMPTS[PILOT_PROMPT]
+    assert before is None and hashlib.sha256(after.encode()).hexdigest() == (
+        "e37977b06e308cc05a7439cebe004dade755a78b7c46a0072f6413e0969d4438")

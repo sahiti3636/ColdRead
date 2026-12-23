@@ -70,8 +70,8 @@ PROMPTS = {
 }
 CANDIDATES = ("rules_before", "rules_after", "example_before", "example_after")
 
-# The prompt the scored run uses. Frozen, with its text recorded, before that run is pushed.
-PILOT_PROMPT = "original"
+# The prompt the scored rerun uses, chosen by the rule in results/rerun_notes.md. Frozen; do not edit.
+PILOT_PROMPT = "example_after"
 
 # Text that can only come from the prompt. Three or more in one answer counts as copying it.
 COPY_MARKS = {

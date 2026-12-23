@@ -37,3 +37,21 @@ caused compile errors or copying. After that, the best candidate is used whateve
 - Push cap raised by Sahiti to 9. Five are used, so 4 remain: at most 3 for development, 1 for the scored run.
 - GPU quota on 2026-12-23 before starting: 28.21 of 30 hours left, resetting 2026-12-26 00:00 UTC. Read with
   `kaggle quota` from CLI 2.2.6 in a temporary environment, because the pinned 2.0.0 has no such command.
+
+## Development round 1 (kernel version 5): result
+Twenty first attempts per prompt, both layouts together.
+
+| Prompt | Compile | Copied | Truncated | Parse all 8 | Mean earned F1 |
+|---|---|---|---|---|---|
+| rules_before | 0 | 0 | 7 | 0 | 0 |
+| rules_after | 0 | 0 | 8 | 0 | 0 |
+| example_before | 0 | 0 | 3 | 0 | 0 |
+| **example_after** | **14** | 0 | 4 | 8 | 0 |
+
+- `example_after` wins on step 2 of the rule, with no near-tie. It compiles in more than half its answers, so there is
+  no second round. Prompt text is in `frozen_prompt.md`.
+- All 60 answers to the other three still put `id` at the top level. Only an example placed next to the point where
+  the answer starts fixed that.
+- No `example_after` answer contains even one of the ten tell-tale strings from the worked example.
+- Known before the scored run: every development answer had earned F1 0. This was not used in the choice, and no
+  further prompt changes were made because of it.

@@ -98,7 +98,7 @@ CANDIDATES = ("rules_before", "rules_after", "example_before", "example_after")
 PILOT_PROMPT = "example_after"
 
 REASONING_CANDIDATES = ("reason_free", "reason_bytewise", "reason_brief", "reason_free_meta")
-PROBE_PROMPT = None  # chosen by the rule in results/probe_notes.md, then frozen
+PROBE_PROMPT = "reason_free_meta"  # chosen by the rule in results/probe_notes.md. Frozen; do not edit.
 PROBE_MAX_NEW_TOKENS = 3072
 
 # Text that can only come from the prompt. Three or more in one answer counts as copying it.

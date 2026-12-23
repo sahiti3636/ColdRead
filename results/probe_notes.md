@@ -62,3 +62,25 @@ taken from each retrieved example.
 
 ## Budget
 7 of 9 pushes used. This takes the last two: one development, one scored. GPU quota before starting: 26.29 of 30 hours.
+
+## Development (kernel version 7): result
+Ten first attempts per wording, `xxd`.
+
+| Wording | Compile | Truncated | Copied | 50+ words of analysis | Earned F1 |
+|---|---|---|---|---|---|
+| reason_free | 0 | 1 | 0 | 10 | 0 |
+| reason_bytewise | 0 | 2 | 0 | 10 | 0 |
+| reason_brief | 0 | 0 | 0 | 10 | 0 |
+| **reason_free_meta** | **3** | 2 | 0 | 10 | 0 |
+
+- `reason_free_meta` wins on step 2 with no near-tie. Text in `frozen_probe_prompt.md`.
+- **It is a weaker instrument than run 2's prompt**, which compiled 14 of 20 in development. With an analysis between
+  the worked example and the grammar, `id` drifts back out of `meta:`, and `type: bytes` returns.
+- To see whether that hides structure, the known syntax mistakes were fixed by script and all 40 answers rescored
+  (`scripts/diagnose_probe.py`, `probe_dev_diagnostics.json`). 22 then compile and 4 parse all samples, but earned F1
+  is still **0 for all 40**. No analysis links any field to the size of the file.
+
+## Added before the scored run
+The same scripted fix will be applied to the scored answers and reported as a diagnostic. The decision uses F1 as
+written. If F1 as written is < 0.05 but at least 0.05 after the fix, the result is labelled **"limited by syntax"** and
+goes to Sahiti before LoRA starts.

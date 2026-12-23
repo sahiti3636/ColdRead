@@ -136,3 +136,13 @@ def test_probe_prompts_differ_from_run_2_only_in_the_reply_instruction():
     for name in REASONING_CANDIDATES:
         new = build_messages(samples, "xxd", PROMPTS[name])[1]["content"]
         assert shared in new and "nothing else" not in new and new.count("Only the code block is graded.") == 2
+
+
+def test_probe_prompt_is_frozen():
+    import hashlib
+
+    from coldread.prompts import PROBE_PROMPT, PROMPTS
+
+    before, after, task = PROMPTS[PROBE_PROMPT]
+    assert before is None and hashlib.sha256((task + after).encode()).hexdigest() == (
+        "8beecc2732aa815bdb43673fbf4ef8f2714a36c7c378c4939bf41a2e5deb446b")

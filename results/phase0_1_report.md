@@ -39,3 +39,10 @@ One full-length answer took 120 s, so 40 first attempts take at most about 80 mi
   and all `lp_string` formats big-endian. It has since been balanced at 2 and 2 per idiom, which changes the
   hash to `3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f`. The new set passes 20/20
   locally; it still has to be reproduced on Kaggle.
+- The self-check now also compares every anchored field's value with the structure it describes. Spans alone
+  cannot reveal a byte order that is wrong in both the data and the `.ksy`.
+- The variance mask shows only constant/varying, so it does not surface the "small value set" signal behind
+  boundary condition 3 (brief 4.6). Example: position 23 of `fmt_0017` reads as plain varying although it
+  takes only two values across the 8 samples. The model can still count distinct values in the hexdump, so
+  this is not unfair. If models systematically miss condition-3 boundaries, record this as the likely cause
+  rather than concluding that they cannot identify record ends.

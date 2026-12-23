@@ -17,7 +17,8 @@ from coldread.generate import generate_all, tree_hash
 from coldread.render import VARIANTS, build_messages, masks, variance_mask
 
 LIMIT = 8000
-REVIEW = {"fmt_0001": "fixed_header", "fmt_0005": "lp_string", "fmt_0017": "fixed_array"}
+REVIEW = {"fmt_0001": "fixed_header", "fmt_0005": "lp_string", "fmt_0017": "fixed_array",
+          "fmt_0002": "fixed_header", "fmt_0004": "fixed_header"}  # the last two are big-endian
 
 
 def chatml(messages: list[dict]) -> str:
@@ -37,6 +38,14 @@ def aligned_table(samples: list[bytes], from_end: bool, width: int) -> str:
     rows = ["offset  " + " ".join(f"{o:>3}" for o in offsets)]
     rows += [f"sample{i} " + " ".join(f" {s[o]:02x}" for o in offsets) for i, s in enumerate(samples, 1)]
     rows.append("mask    " + " ".join("  V" if f else "  c" for f in flags))
+    return "\n".join(rows)
+
+
+def length_table(samples: list[bytes]) -> str:
+    rows = ["sample  bytes 4-5  as LE  as BE  actual file size"]
+    for i, s in enumerate(samples, 1):
+        le, be = (int.from_bytes(s[4:6], order) for order in ("little", "big"))
+        rows.append(f"{i:>6}  {s[4:6].hex(' '):>9}  {le:>5}  {be:>5}  {len(s):>16}")
     return "\n".join(rows)
 
 
@@ -61,7 +70,9 @@ def main() -> None:
             for v in VARIANTS}}
         if folder.name in REVIEW:
             assert idiom == REVIEW[folder.name]
-            review += [f"## {folder.name} ({idiom})", "", "From the start:", "```",
+            endian = json.loads((folder / "idioms.json").read_text())["endian"]
+            review += [f"## {folder.name} ({idiom}, {endian.upper()})", "", "File length field:", "```",
+                       length_table(samples), "```", "From the start:", "```",
                        aligned_table(samples, False, 24), "```", "From the end:", "```",
                        aligned_table(samples, True, 16), "```", "What the model sees:", "```",
                        masks(samples).split("\n", 1)[1], "```", ""]

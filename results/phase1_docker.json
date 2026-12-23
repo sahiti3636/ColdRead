@@ -37,6 +37,15 @@
    "idiom": "fixed_header",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
    "earned_leaves_per_sample": [
     3,
     3,
@@ -53,6 +62,22 @@
    "idiom": "fixed_header",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "payload_size": {
+     "anchored": "blob_length",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
    "earned_leaves_per_sample": [
     3,
     3,
@@ -69,6 +94,22 @@
    "idiom": "fixed_header",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "payload_size": {
+     "anchored": "blob_length",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
    "earned_leaves_per_sample": [
     2,
     2,
@@ -85,6 +126,22 @@
    "idiom": "fixed_header",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "payload_size": {
+     "anchored": "blob_length",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
    "earned_leaves_per_sample": [
     3,
     3,
@@ -101,6 +158,22 @@
    "idiom": "lp_string",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "name_len": {
+     "anchored": "string_length",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     2,
     2,
@@ -117,6 +190,22 @@
    "idiom": "lp_string",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "name_len": {
+     "anchored": "string_length",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     2,
     2,
@@ -133,6 +222,22 @@
    "idiom": "lp_string",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "name_len": {
+     "anchored": "string_length",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     2,
     2,
@@ -149,6 +254,22 @@
    "idiom": "lp_string",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "name_len": {
+     "anchored": "string_length",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     2,
     2,
@@ -165,6 +286,22 @@
    "idiom": "count_array",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "num_records": {
+     "anchored": "record_count",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     97,
     271,
@@ -181,6 +318,22 @@
    "idiom": "count_array",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "num_records": {
+     "anchored": "record_count",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     88,
     304,
@@ -197,6 +350,22 @@
    "idiom": "count_array",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "num_records": {
+     "anchored": "record_count",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     34,
     13,
@@ -213,6 +382,22 @@
    "idiom": "count_array",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "num_records": {
+     "anchored": "record_count",
+     "width": 1,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     73,
     139,
@@ -229,6 +414,22 @@
    "idiom": "tlv_chunks",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "len": {
+     "anchored": "chunk_payload_length",
+     "width": 1,
+     "checked": 58,
+     "correct": 58,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     12,
     42,
@@ -245,6 +446,22 @@
    "idiom": "tlv_chunks",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "len": {
+     "anchored": "chunk_payload_length",
+     "width": 1,
+     "checked": 58,
+     "correct": 58,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     18,
     12,
@@ -261,6 +478,22 @@
    "idiom": "tlv_chunks",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "len": {
+     "anchored": "chunk_payload_length",
+     "width": 1,
+     "checked": 63,
+     "correct": 63,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     24,
     9,
@@ -277,6 +510,22 @@
    "idiom": "tlv_chunks",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    },
+    "len": {
+     "anchored": "chunk_payload_length",
+     "width": 1,
+     "checked": 57,
+     "correct": 57,
+     "wrong_order_would_fail": 0
+    }
+   },
    "earned_leaves_per_sample": [
     21,
     18,
@@ -293,6 +542,15 @@
    "idiom": "fixed_array",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
    "earned_leaves_per_sample": [
     18,
     18,
@@ -309,6 +567,15 @@
    "idiom": "fixed_array",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
    "earned_leaves_per_sample": [
     21,
     21,
@@ -325,6 +592,15 @@
    "idiom": "fixed_array",
    "endian": "le",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
    "earned_leaves_per_sample": [
     24,
     24,
@@ -341,6 +617,15 @@
    "idiom": "fixed_array",
    "endian": "be",
    "problems": [],
+   "anchored_values": {
+    "file_len": {
+     "anchored": "file_size",
+     "width": 2,
+     "checked": 8,
+     "correct": 8,
+     "wrong_order_would_fail": 8
+    }
+   },
    "earned_leaves_per_sample": [
     21,
     21,

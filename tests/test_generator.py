@@ -119,3 +119,17 @@ def test_formats_match_the_pinned_hash(tmp_path):
 
     generate_all(tmp_path)
     assert tree_hash(tmp_path) == FORMATS_SHA256
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="sandbox needs Linux")
+def test_self_check_catches_a_consistent_byte_order_bug(tmp_path, monkeypatch):
+    """Integers written in the opposite order to the .ksy and manifest leave every span intact."""
+    from coldread.idioms import Structure
+    from coldread.verify import check_format
+
+    monkeypatch.setattr(Structure, "pack", lambda self, value, width: value.to_bytes(
+        width, "big" if self.endian == "le" else "little"))
+    generate_all(tmp_path)
+    for number in (1, 2, 5, 6):
+        problems = check_format(tmp_path / f"fmt_{number:04d}")["problems"]
+        assert problems and all("parser=" in p for p in problems), problems

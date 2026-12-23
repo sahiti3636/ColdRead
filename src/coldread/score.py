@@ -16,7 +16,7 @@ def _walk(obj, base: int, out: list) -> None:
             # A sized sub-type gets its own stream, whose positions restart at 0.
             _walk(value, base if value._io is obj._io else base + start, out)
         elif end > start:
-            out.append([base + start, end - start])
+            out.append([base + start, end - start, value if type(value) is int else None])
 
     for name, where in obj._debug.items():
         value = getattr(obj, name)
@@ -27,7 +27,7 @@ def _walk(obj, base: int, out: list) -> None:
             visit(value, where["start"], where["end"])
 
 
-def _leaf_spans_in_child(module_path: str, sample_path: str) -> list:
+def _leaves_in_child(module_path: str, sample_path: str) -> list:
     """Runs inside the sandbox only."""
     from kaitaistruct import KaitaiStruct
 
@@ -40,12 +40,21 @@ def _leaf_spans_in_child(module_path: str, sample_path: str) -> list:
     obj._read()
     out: list = []
     _walk(obj, 0, out)
-    return sorted(out)
+    return sorted(out, key=lambda leaf: leaf[:2])
+
+
+def leaves(module_path: Path, sample_path: Path) -> SandboxResult:
+    """Parse a sample in the sandbox. On success `value` is a list of [offset, length, integer value
+    as the parser read it, or None], in file order."""
+    return run_sandboxed(Path(__file__).resolve(), "_leaves_in_child", str(module_path), str(sample_path))
 
 
 def leaf_spans(module_path: Path, sample_path: Path) -> SandboxResult:
-    """Parse a sample in the sandbox; on success `value` is a sorted list of [offset, length]."""
-    return run_sandboxed(Path(__file__).resolve(), "_leaf_spans_in_child", str(module_path), str(sample_path))
+    """Like `leaves`, but `value` is just the [offset, length] pairs."""
+    result = leaves(module_path, sample_path)
+    if result.status == "ok":
+        result.value = [leaf[:2] for leaf in result.value]
+    return result
 
 
 def collapse(predicted: list[Span], ambiguous: list[Span]) -> list[Span]:

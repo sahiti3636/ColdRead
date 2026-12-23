@@ -158,15 +158,17 @@ def model_smoke():
     }
 
 
-def main(bundle_sha256: str) -> None:
-    report.update(bundle_sha256=bundle_sha256, python=sys.version, seed=coldread.SEED,
+def main(bundle_sha256: str, mode: str) -> None:
+    report.update(mode=mode, bundle_sha256=bundle_sha256, python=sys.version, seed=coldread.SEED,
                   model=coldread.MODEL_KAGGLE_REF, dtype=coldread.MODEL_DTYPE)
     if step("install", install):
         step("linux_checks", linux_checks)
         step("formats", formats)
-    if step("gpus", gpus) and step("model_checksums", model_checksums):
+    if mode == "full" and step("gpus", gpus) and step("model_checksums", model_checksums):
         step("model_smoke", model_smoke)
-    expected = {"install", "linux_checks", "formats", "gpus", "model_checksums", "model_smoke"}
+    expected = {"install", "linux_checks", "formats"}
+    if mode == "full":
+        expected |= {"gpus", "model_checksums", "model_smoke"}
     report["passed"] = set(report["steps"]) == expected and all(s["ok"] for s in report["steps"].values())
     save()
     print("ALL STEPS PASSED" if report["passed"] else "SOME STEPS FAILED", flush=True)

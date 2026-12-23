@@ -4,6 +4,7 @@ import base64
 import gzip
 import hashlib
 import io
+import sys
 import tarfile
 from pathlib import Path
 
@@ -28,7 +29,7 @@ sys.path.insert(0, DEST)
 
 import entry
 
-entry.main(bundle_sha256=BLOB_SHA256)
+entry.main(bundle_sha256=BLOB_SHA256, mode="{mode}")
 '''
 
 
@@ -55,10 +56,11 @@ def build_blob() -> bytes:
 
 
 def main() -> None:
+    mode = sys.argv[1] if len(sys.argv) > 1 else "full"
     blob = build_blob()
     sha = hashlib.sha256(blob).hexdigest()
-    OUTPUT.write_text(STUB.format(sha=sha, blob=base64.b64encode(blob).decode()))
-    print(f"bundle sha256: {sha}")
+    OUTPUT.write_text(STUB.format(sha=sha, mode=mode, blob=base64.b64encode(blob).decode()))
+    print(f"bundle sha256: {sha} (mode: {mode})")
     print(f"{OUTPUT.relative_to(ROOT)}: {OUTPUT.stat().st_size} bytes")
 
 

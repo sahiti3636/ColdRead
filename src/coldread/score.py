@@ -14,8 +14,11 @@ Span = tuple[int, int]
 def _walk(obj, base: int, out: list) -> None:
     from kaitaistruct import KaitaiStruct
 
-    def visit(value, start: int, end: int) -> None:
-        if isinstance(value, KaitaiStruct):
+    def visit(name: str, value, start: int, end: int) -> None:
+        # `process` (zlib and so on) can change the length, and then positions inside the decoded
+        # buffer mean nothing in the file. Such a field counts as one opaque leaf.
+        decoded = hasattr(obj, f"_raw__raw_{name}")
+        if isinstance(value, KaitaiStruct) and not (decoded and value._io.size() != end - start):
             # A sized sub-type gets its own stream, whose positions restart at 0.
             _walk(value, base if value._io is obj._io else base + start, out)
         elif end > start:
@@ -32,9 +35,9 @@ def _walk(obj, base: int, out: list) -> None:
                     out.append([base + start, end - start, None])
                 continue
             for item, item_where in zip(value, where["arr"]):
-                visit(item, item_where["start"], item_where["end"])
+                visit(name, item, item_where["start"], item_where["end"])
         else:
-            visit(value, where["start"], where["end"])
+            visit(name, value, where["start"], where["end"])
 
 
 _root = None  # the object being parsed, so a failure can be located afterwards

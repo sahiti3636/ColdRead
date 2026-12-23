@@ -5,6 +5,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from statistics import mean
 
 import tokenizers
 
@@ -31,7 +32,7 @@ def score(folder):
 
 with ThreadPoolExecutor(max_workers=2) as pool:
     rows = list(pool.map(score, sorted(root.iterdir())))
-by_idiom = {i: sum(f for k, f in rows if k == i) / 4 for i, _ in rows}
+by_idiom = {i: mean(f for k, f in rows if k == i) for i, _ in rows}
 print(json.dumps({"full_enumeration_tokens": count(ENUMERATED_U1), "limit": MAX_NEW_TOKENS,
                   "fields_that_fit": fits, "mean_earned_f1": sum(f for _, f in rows) / len(rows),
                   "by_idiom": by_idiom}, indent=1))

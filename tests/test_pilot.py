@@ -16,6 +16,12 @@ def test_extract_ksy():
     assert extract_ksy("Sure:\n```yaml\nmeta: 1\n```\nDone\n```\nother\n```") == "meta: 1\n"
     assert extract_ksy("```\nmeta: 1\n") == "meta: 1\n"  # cut off before the closing fence
     assert extract_ksy("meta: 1") == "meta: 1\n"
+    scratch = "Let me analyze:\n```\n00 01 02\n```\nSo:\n"
+    assert extract_ksy(scratch + "```yaml\nmeta:\n  id: foo\n```") == "meta:\n  id: foo\n"
+    assert extract_ksy(scratch + "```\nmeta:\n  id: foo\n```") == "meta:\n  id: foo\n"
+    assert extract_ksy("~~~yaml\nmeta: 1\n~~~") == "meta: 1\n"
+    assert extract_ksy("```yaml meta: {id: a}```") == "meta: {id: a}\n"
+    assert extract_ksy("```python\nx = 1\n```") == "x = 1\n"
 
 
 class Scripted:
@@ -91,3 +97,22 @@ def test_no_repairs_after_the_deadline(two_formats, tmp_path):
     runs = run_pilot(model, two_formats, tmp_path / "runs.jsonl", deadline=time.monotonic())
     assert len(model.seen) == 4 and all(r["repairs_cut_short"] for r in runs)
     json.dumps(summarise(runs))
+
+
+@linux_only
+def test_one_crash_does_not_end_the_run(two_formats, tmp_path):
+    calls = []
+
+    def answer(messages):
+        calls.append(1)
+        if len(calls) == 2:
+            raise RuntimeError("no kernel available")
+        return "```yaml\nmeta: {id: x}\nseq: [{id: a, size-eos: true}]\n```", False
+
+    runs = run_pilot(Scripted(answer), two_formats, tmp_path / "runs.jsonl")
+    failures = [r["attempts"][0]["failure"] for r in runs]
+    assert failures == [None, "harness_error", None, None] and len(calls) == 4
+    assert "no kernel available" in runs[1]["attempts"][0]["traceback"]
+    assert summarise(runs)["harness_errors"] == 1
+    with pytest.raises(FileExistsError):
+        run_pilot(Scripted(answer), two_formats, tmp_path / "runs.jsonl")

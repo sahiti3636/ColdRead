@@ -100,3 +100,21 @@ types: {rec: {seq: [{id: n, type: u1}, {id: body, size: n}]}}
     (tmp_path / "s.bin").write_bytes(bytes([9, 1, 0, 200, 0]))
     result = leaves(compile_ksy(ksy, tmp_path / "p").module_path, tmp_path / "s.bin")
     assert (result.status, result.where) == ("eof", "recs[1]/body") and result.seconds > 0
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="sandbox needs Linux")
+def test_decoded_buffers_do_not_leak_offsets(tmp_path):
+    import zlib
+
+    packed = zlib.compress(bytes(50))
+    body = "types: {t: {seq: [{id: x, size: 1}, {id: y, size-eos: true}]}}\n"
+    for name, process, data, expected in [
+        ("z", "zlib", packed, [[0, 1], [1, len(packed)]]),  # length changes: one opaque leaf
+        ("x", "xor(1)", bytes(9), [[0, 1], [1, 1], [2, 8]]),  # length kept: positions still hold
+    ]:
+        ksy = (f"meta: {{id: g}}\nseq: [{{id: h, size: 1}}, {{id: a, size: {len(data)}, "
+               f"process: {process}, type: t}}]\n{body}")
+        compiled = compile_ksy(ksy, tmp_path / name)
+        assert compiled.ok, compiled.stderr
+        (tmp_path / "s.bin").write_bytes(b"\0" + data)
+        assert leaf_spans(compiled.module_path, tmp_path / "s.bin").value == expected

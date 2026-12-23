@@ -8,11 +8,13 @@ cd "$(dirname "$0")/.."
 python3 scripts/bundle.py "${KERNEL_MODE:-full}" | tee /dev/stderr > results/last_bundle.txt
 [[ "${1:-}" == "--no-push" ]] && exit 0
 
-out=$(kaggle kernels push -p kernel/ --accelerator NvidiaTeslaT4 --timeout "${KERNEL_TIMEOUT_S:-3600}" 2>&1) || true
+timeout_s="${KERNEL_TIMEOUT_S:-3600}"
+out=$(kaggle kernels push -p kernel/ --accelerator NvidiaTeslaT4 --timeout "$timeout_s" 2>&1) || true
 echo "$out"
 {
   echo "## $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   cat results/last_bundle.txt
+  echo "timeout: ${timeout_s} s"
   echo "$out"
   echo
 } >> results/kernel_pushes.md

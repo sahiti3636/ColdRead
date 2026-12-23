@@ -99,6 +99,8 @@ def pilot():
                      deadline=STARTED + REPAIR_DEADLINE_S)
     summary = summarise(runs)
     (OUT.parent / "pilot_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    if summary["harness_errors"]:
+        raise RuntimeError(f"{summary['harness_errors']} attempts crashed in our own code")
     return summary
 
 

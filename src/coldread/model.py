@@ -42,4 +42,4 @@ class Model:
         stop = self.model.generation_config.eos_token_id
         stop = set(stop if isinstance(stop, list) else [stop])
         return Generation(self.tokenizer.decode(ids, skip_special_tokens=True), n_prompt, len(ids),
-                          int(ids[-1]) not in stop, seconds)
+                          bool(len(ids)) and int(ids[-1]) not in stop, seconds)

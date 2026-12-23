@@ -24,6 +24,7 @@ Kernel version 3 successfully pushed.  Please check progress at https://www.kagg
 
 ## 2026-12-23T06:40:59Z
 bundle sha256: a91e68af56896f30f39f0e675edb5fbff1747ab04be5bde7bc30d89b368c0c2e (mode: pilot)
+timeout: 18000 s (added by hand; the script did not log it at the time)
 kernel/run_pilot.py: 33144 bytes
 Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.0), please consider upgrading to the latest version (2.2.6)
 Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/sahitipotini/coldread-pilot

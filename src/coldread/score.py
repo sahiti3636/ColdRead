@@ -24,14 +24,43 @@ def _walk(obj, base: int, out: list) -> None:
     for name, where in obj._debug.items():
         value = getattr(obj, name)
         if "arr" in where:
+            # A repeated unit one byte wide (a bare u1, or a record holding only one) says "some bytes"
+            # and nothing more, exactly like `size: N`, so it is one leaf rather than N.
+            if where["arr"] and all(w["end"] - w["start"] <= 1 for w in where["arr"]):
+                start, end = where["arr"][0]["start"], where["arr"][-1]["end"]
+                if end > start:
+                    out.append([base + start, end - start, None])
+                continue
             for item, item_where in zip(value, where["arr"]):
                 visit(item, item_where["start"], item_where["end"])
         else:
             visit(value, where["start"], where["end"])
 
 
+_root = None  # the object being parsed, so a failure can be located afterwards
+
+
+def describe_failure() -> str:
+    """Path of the field being read when parsing stopped. Called by the sandbox child."""
+    from kaitaistruct import KaitaiStruct
+
+    path, obj = [], _root
+    while isinstance(obj, KaitaiStruct):
+        name = next((n for n, w in obj._debug.items() if "end" not in w), None)
+        if name is None:
+            break
+        obj, items = getattr(obj, name, None), obj._debug[name].get("arr")
+        if items:
+            path.append(f"{name}[{len(items) - 1}]")
+            obj = obj[len(items) - 1] if isinstance(obj, list) and len(obj) == len(items) else None
+        else:
+            path.append(name)
+    return "/".join(path)
+
+
 def _leaves_in_child(module_path: str, sample_path: str) -> list:
     """Runs inside the sandbox only."""
+    global _root
     from kaitaistruct import KaitaiStruct
 
     spec = importlib.util.spec_from_file_location("generated_parser", module_path)
@@ -39,7 +68,7 @@ def _leaves_in_child(module_path: str, sample_path: str) -> list:
     spec.loader.exec_module(module)
     root = next(v for v in vars(module).values()
                 if isinstance(v, type) and issubclass(v, KaitaiStruct) and v.__module__ == module.__name__)
-    obj = root.from_file(sample_path)
+    obj = _root = root.from_file(sample_path)
     obj._read()
     out: list = []
     _walk(obj, 0, out)
@@ -117,7 +146,8 @@ def score_grammar(ksy: str, manifest: dict, samples: dict[str, Path]) -> dict:
             parses = list(pool.map(lambda n: leaf_spans(compiled.module_path, samples[n]), names))
 
     for name, parse in zip(names, parses):
-        entry = {"status": parse.status, "mechanism": parse.mechanism, "detail": parse.detail[:300]}
+        entry = {"status": parse.status, "mechanism": parse.mechanism, "field": parse.where,
+                 "seconds": round(parse.seconds, 3), "detail": parse.detail[:300]}
         if parse.status == "ok":
             entry["scores"] = score_spans(manifest["canonical_spans"][name], [tuple(s) for s in parse.value])
         result["samples"][name] = entry

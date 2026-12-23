@@ -1,7 +1,6 @@
 """Load the pinned model across two T4s and generate greedily."""
 
 import time
-from dataclasses import dataclass
 from pathlib import Path
 
 import torch
@@ -10,15 +9,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers.integrations import sdpa_attention
 
 from coldread import MAX_NEW_TOKENS, SEED
-
-
-@dataclass
-class Generation:
-    text: str
-    prompt_tokens: int
-    generated_tokens: int
-    truncated: bool
-    seconds: float
+from coldread.pilot import Generation
 
 
 class Model:

@@ -58,11 +58,12 @@ def run() -> dict:
         "everything_parsed": all(r["all_parsed"] for r in rows),
         "ground_truth_is_1": all(r["ground_truth"][k]["f1"] == 1.0 for r in rows for k in ("all", "earned")),
         "trivial_matches_formula_and_earns_0": all(r["trivial_matches_formula"] for r in rows),
+        "byte_slicer_earns_0": all(r["byte_slicer"]["earned"]["f1"] == 0 for r in rows),
         "heavy_loop_is_timeout": heavy["failure"] == "timeout",
         "light_loop_is_stopped": light["failure"] in ("timeout", "oom"),
     }
     return {"python": sys.version, "formats_sha256": tree_hash(root), "checks": checks,
-            "passed": all(checks.values()), "light_loop": light["failure"], "heavy_loop": heavy["failure"],
+            "passed": all(checks.values()), "light_loop": light["samples"], "heavy_loop": heavy["samples"],
             "mean_f1": {n: {k: mean(n, k) for k in ("all", "earned")} for n in names},
             "earned_f1_by_idiom": {i: {n: mean(n, "earned", i) for n in names} for i in IDIOMS},
             "formats": rows}

@@ -5,12 +5,29 @@
   "everything_parsed": true,
   "ground_truth_is_1": true,
   "trivial_matches_formula_and_earns_0": true,
+  "byte_slicer_earns_0": true,
   "heavy_loop_is_timeout": true,
   "light_loop_is_stopped": true
  },
  "passed": true,
- "light_loop": "oom",
- "heavy_loop": "timeout",
+ "light_loop": {
+  "sample_00": {
+   "status": "oom",
+   "mechanism": "MemoryError",
+   "field": "x[2361689]",
+   "seconds": 1.886,
+   "detail": ""
+  }
+ },
+ "heavy_loop": {
+  "sample_00": {
+   "status": "timeout",
+   "mechanism": "wall_clock",
+   "field": "",
+   "seconds": 3.016,
+   "detail": ""
+  }
+ },
  "mean_f1": {
   "ground_truth": {
    "all": 1.0,
@@ -20,11 +37,11 @@
    "all": 0.26460672807482066,
    "earned": 0.0
   },
-  "all_bytes": {
-   "all": 0.256889858841877,
-   "earned": 0.2598482816411494
+  "byte_slicer": {
+   "all": 0.26460672807482066,
+   "earned": 0.0
   },
-  "header_then_bytes": {
+  "enumerated_u1": {
    "all": 0.2858514391487009,
    "earned": 0.26745719305662397
   }
@@ -33,32 +50,32 @@
   "fixed_header": {
    "ground_truth": 1.0,
    "trivial": 0.0,
-   "all_bytes": 0.01895521929039898,
-   "header_then_bytes": 0.0198240993042589
+   "byte_slicer": 0.0,
+   "enumerated_u1": 0.0198240993042589
   },
   "lp_string": {
    "ground_truth": 1.0,
    "trivial": 0.0,
-   "all_bytes": 0.014657736269638691,
-   "header_then_bytes": 0.015467665581420442
+   "byte_slicer": 0.0,
+   "enumerated_u1": 0.015467665581420442
   },
   "count_array": {
    "ground_truth": 1.0,
    "trivial": 0.0,
-   "all_bytes": 0.8554872872910779,
-   "header_then_bytes": 0.8739549409475393
+   "byte_slicer": 0.0,
+   "enumerated_u1": 0.8739549409475393
   },
   "tlv_chunks": {
    "ground_truth": 1.0,
    "trivial": 0.0,
-   "all_bytes": 0.14789624489557843,
-   "header_then_bytes": 0.15387118831007873
+   "byte_slicer": 0.0,
+   "enumerated_u1": 0.15387118831007873
   },
   "fixed_array": {
    "ground_truth": 1.0,
    "trivial": 0.0,
-   "all_bytes": 0.2622449204590532,
-   "header_then_bytes": 0.2741680711398222
+   "byte_slicer": 0.0,
+   "enumerated_u1": 0.2741680711398222
   }
  },
  "formats": [
@@ -91,19 +108,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.012929371336467346,
+     "precision": 0.6666666666666666,
      "recall": 0.3333333333333333,
-     "f1": 0.02477900545528393
+     "f1": 0.4444444444444444
     },
     "earned": {
-     "precision": 0.012929371336467346,
-     "recall": 0.6666666666666666,
-     "f1": 0.02530654802490484
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.026636579772661872,
      "recall": 0.6666666666666666,
@@ -145,19 +162,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.013352342970498959,
+     "precision": 0.6666666666666666,
      "recall": 0.3333333333333333,
-     "f1": 0.02553564230352054
+     "f1": 0.4444444444444444
     },
     "earned": {
-     "precision": 0.013352342970498959,
-     "recall": 0.6666666666666666,
-     "f1": 0.02610570008860133
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.027552625806433164,
      "recall": 0.6666666666666666,
@@ -199,11 +216,11 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.0,
-     "recall": 0.0,
-     "f1": 0.0
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "f1": 0.5
     },
     "earned": {
      "precision": 0.0,
@@ -211,7 +228,7 @@
      "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.012217857184437433,
      "recall": 0.4,
@@ -253,19 +270,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.012475858768316892,
+     "precision": 0.6666666666666666,
      "recall": 0.3333333333333333,
-     "f1": 0.02389221878315583
+     "f1": 0.4444444444444444
     },
     "earned": {
-     "precision": 0.012475858768316892,
-     "recall": 0.6666666666666666,
-     "f1": 0.024408629048089752
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.0257215509784464,
      "recall": 0.6666666666666666,
@@ -307,19 +324,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.008094065829145965,
-     "recall": 0.2,
-     "f1": 0.015439659034759053
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "f1": 0.5
     },
     "earned": {
-     "precision": 0.008094065829145965,
-     "recall": 0.5,
-     "f1": 0.01587947942916171
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.025269457656598764,
      "recall": 0.6,
@@ -361,19 +378,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.0076224937258644225,
-     "recall": 0.2,
-     "f1": 0.014606451638661996
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "f1": 0.5
     },
     "earned": {
-     "precision": 0.0076224937258644225,
-     "recall": 0.5,
-     "f1": 0.014982307888792816
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.023703378818052002,
      "recall": 0.6,
@@ -415,19 +432,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.006547086526785366,
-     "recall": 0.2,
-     "f1": 0.012601244906748514
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "f1": 0.5
     },
     "earned": {
-     "precision": 0.006547086526785366,
-     "recall": 0.5,
-     "f1": 0.012891846082534367
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.02028195468593462,
      "recall": 0.6,
@@ -469,19 +486,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.007570460741414645,
-     "recall": 0.2,
-     "f1": 0.0145004421537887
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "f1": 0.5
     },
     "earned": {
-     "precision": 0.007570460741414645,
-     "recall": 0.5,
-     "f1": 0.014877311678065866
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.023551202327937257,
      "recall": 0.6,
@@ -523,19 +540,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.9622771401697602,
-     "recall": 0.9870487740770759,
-     "f1": 0.9744806235716236
+     "precision": 0.6666666666666666,
+     "recall": 0.012951225922924036,
+     "f1": 0.025332480350383685
     },
     "earned": {
-     "precision": 0.9622771401697602,
-     "recall": 1.0,
-     "f1": 0.9807179951222298
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 1.0,
      "recall": 1.0,
@@ -577,19 +594,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.9640684890574117,
-     "recall": 0.9876798901799734,
-     "f1": 0.9757082217719057
+     "precision": 0.6666666666666666,
+     "recall": 0.012320109820026594,
+     "f1": 0.02412172006176416
     },
     "earned": {
-     "precision": 0.9640684890574117,
-     "recall": 1.0,
-     "f1": 0.9816515600055488
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 1.0,
      "recall": 1.0,
@@ -631,19 +648,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.3503682653971464,
-     "recall": 0.9217000498599853,
-     "f1": 0.47073202528521485
+     "precision": 0.6666666666666666,
+     "recall": 0.05219996676000978,
+     "f1": 0.09460231466178386
     },
     "earned": {
-     "precision": 0.3503682653971464,
-     "recall": 1.0,
-     "f1": 0.47878386315059823
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.3783439190461312,
      "recall": 0.9739000166199951,
@@ -685,19 +702,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.9624682534909077,
-     "recall": 0.9870960977132177,
-     "f1": 0.9745927094715208
+     "precision": 0.6666666666666666,
+     "recall": 0.012903902286782332,
+     "f1": 0.025212484582184978
     },
     "earned": {
-     "precision": 0.9624682534909077,
-     "recall": 1.0,
-     "f1": 0.9807957308859349
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 1.0,
      "recall": 1.0,
@@ -739,19 +756,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.08612145028680793,
-     "recall": 0.590940146809712,
-     "f1": 0.15000413904936566
+     "precision": 0.6666666666666666,
+     "recall": 0.11358977978543196,
+     "f1": 0.18878589943836596
     },
     "earned": {
-     "precision": 0.08612145028680793,
-     "recall": 0.6666666666666666,
-     "f1": 0.15227901433498392
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.10704660018589462,
      "recall": 0.704529926595144,
@@ -793,19 +810,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.07818940881432102,
-     "recall": 0.5991901690986359,
-     "f1": 0.13815995929889152
+     "precision": 0.6666666666666666,
+     "recall": 0.10121474635204612,
+     "f1": 0.17240763077884505
     },
     "earned": {
-     "precision": 0.07818940881432102,
-     "recall": 0.6666666666666666,
-     "f1": 0.13974835672874455
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.09371233922851392,
      "recall": 0.7004049154506821,
@@ -847,19 +864,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.08739724317832807,
-     "recall": 0.603916205745474,
-     "f1": 0.15257154535498574
+     "precision": 0.6666666666666666,
+     "recall": 0.09412569138178895,
+     "f1": 0.1613165915132579
     },
     "earned": {
-     "precision": 0.08739724317832807,
-     "recall": 0.6666666666666666,
-     "f1": 0.1544275557548749
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.10422656583330392,
      "recall": 0.698041897127263,
@@ -901,19 +918,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.08155973616958992,
-     "recall": 0.6000137157381324,
-     "f1": 0.14338234710618533
+     "precision": 0.6666666666666666,
+     "recall": 0.09997942639280126,
+     "f1": 0.170725810480198
     },
     "earned": {
-     "precision": 0.08155973616958992,
-     "recall": 0.6666666666666666,
-     "f1": 0.14513005276371035
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.0980552314624936,
      "recall": 0.6999931421309338,
@@ -955,19 +972,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.12984372239095615,
-     "recall": 0.8571428571428571,
-     "f1": 0.22132534714570917
+     "precision": 0.6666666666666666,
+     "recall": 0.09523809523809523,
+     "f1": 0.16666666666666666
     },
     "earned": {
-     "precision": 0.12984372239095615,
-     "recall": 1.0,
-     "f1": 0.2260300160718079
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.14931112337818656,
      "recall": 0.9523809523809523,
@@ -1009,19 +1026,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.15387036088884642,
-     "recall": 0.875,
-     "f1": 0.2557460266990445
+     "precision": 0.6666666666666666,
+     "recall": 0.08333333333333333,
+     "f1": 0.14814814814814814
     },
     "earned": {
-     "precision": 0.15387036088884642,
-     "recall": 1.0,
-     "f1": 0.26117069828559275
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.17459863069787124,
      "recall": 0.9583333333333334,
@@ -1063,19 +1080,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.18465154677865742,
-     "recall": 0.8888888888888888,
-     "f1": 0.2945714285714286
+     "precision": 0.6666666666666666,
+     "recall": 0.07407407407407407,
+     "f1": 0.13333333333333333
     },
     "earned": {
-     "precision": 0.18465154677865742,
-     "recall": 1.0,
-     "f1": 0.3011774521605422
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.20816301233745485,
      "recall": 0.9629629629629629,
@@ -1117,19 +1134,19 @@
      "f1": 0.0
     }
    },
-   "all_bytes": {
+   "byte_slicer": {
     "all": {
-     "precision": 0.15369274932713287,
-     "recall": 0.875,
-     "f1": 0.25516813923574616
+     "precision": 0.6666666666666666,
+     "recall": 0.08333333333333333,
+     "f1": 0.14814814814814814
     },
     "earned": {
-     "precision": 0.15369274932713287,
-     "recall": 1.0,
-     "f1": 0.2606015153182698
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
     }
    },
-   "header_then_bytes": {
+   "enumerated_u1": {
     "all": {
      "precision": 0.17445901321215884,
      "recall": 0.9583333333333334,

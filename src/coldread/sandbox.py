@@ -28,6 +28,7 @@ class SandboxResult:
     mechanism: str  # what was actually observed, e.g. "wall_clock" or "MemoryError"
     value: Any = None
     detail: str = ""
+    where: str = ""  # the field being parsed at the point of failure, when the child could say
     seconds: float = 0.0
 
 
@@ -77,6 +78,13 @@ def _classify(exc: BaseException) -> str:
     return "other"
 
 
+def _locate() -> str:
+    try:
+        return sys.modules["sandbox_target"].describe_failure()
+    except Exception:  # best effort: most targets cannot say, and memory may be exhausted
+        return ""
+
+
 def _child() -> None:
     import resource
 
@@ -92,6 +100,7 @@ def _child() -> None:
     try:
         spec = importlib.util.spec_from_file_location("sandbox_target", job["target"])
         module = importlib.util.module_from_spec(spec)
+        sys.modules["sandbox_target"] = module
         sys.path.insert(0, str(Path(job["target"]).parent))
         spec.loader.exec_module(module)
         value = getattr(module, job["func"])(*job["args"])
@@ -99,11 +108,11 @@ def _child() -> None:
         text = json.dumps(report)
     except BaseException as exc:
         reserve = None  # noqa: F841
-        failure = (_classify(exc), type(exc).__name__, str(exc)[:2000])
+        failure = (_classify(exc), type(exc).__name__, str(exc)[:2000], _locate())
         text = None
     # Outside the handler the traceback is gone, and with it whatever the parser had allocated.
     if text is None:
-        text = json.dumps(dict(zip(("status", "mechanism", "detail"), failure)))
+        text = json.dumps(dict(zip(("status", "mechanism", "detail", "where"), failure)))
     Path(job["result"]).write_text(text)
 
 

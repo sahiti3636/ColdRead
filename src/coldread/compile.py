@@ -50,5 +50,7 @@ def compile_ksy(ksy_text: str, out_dir: Path) -> CompileResult:
 
     modules = sorted(out_dir.glob("*.py"))
     if proc.returncode != 0 or len(modules) != 1:
-        return CompileResult(False, (proc.stderr or proc.stdout).strip())
+        # Repair prompts quote this, so it must not contain a random temporary path.
+        message = (proc.stderr or proc.stdout).replace(str(ksy_path), "grammar.ksy").replace(str(out_dir), ".")
+        return CompileResult(False, message.strip())
     return CompileResult(True, proc.stderr.strip(), modules[0])

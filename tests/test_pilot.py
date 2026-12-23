@@ -1,0 +1,82 @@
+"""Drive the pilot with scripted stand-ins for the model."""
+
+import json
+import sys
+import time
+
+import pytest
+
+from coldread.generate import generate_all
+from coldread.pilot import Generation, extract_ksy, run_pilot, summarise
+
+linux_only = pytest.mark.skipif(sys.platform != "linux", reason="sandbox needs Linux")
+
+
+def test_extract_ksy():
+    assert extract_ksy("Sure:\n```yaml\nmeta: 1\n```\nDone\n```\nother\n```") == "meta: 1\n"
+    assert extract_ksy("```\nmeta: 1\n") == "meta: 1\n"  # cut off before the closing fence
+    assert extract_ksy("meta: 1") == "meta: 1\n"
+
+
+class Scripted:
+    """Answers from a list, one per call, recording what it was asked."""
+
+    def __init__(self, answer):
+        self.answer, self.seen = answer, []
+
+    def generate(self, messages):
+        self.seen.append(messages)
+        text, truncated = self.answer(messages)
+        return Generation(text, 100 + len(self.seen), 10, truncated, 0.0)
+
+
+@pytest.fixture
+def two_formats(tmp_path):
+    import shutil
+
+    generate_all(tmp_path / "all")
+    for name in ("fmt_0004", "fmt_0017"):
+        shutil.copytree(tmp_path / "all" / name, tmp_path / "formats" / name)
+    return tmp_path / "formats"
+
+
+@linux_only
+def test_broken_then_repaired(two_formats, tmp_path):
+    truth = {(f / "samples/sample_00.bin").read_bytes()[:4].hex(" "): (f / "spec.ksy").read_text()
+             for f in two_formats.iterdir()}
+
+    def answer(messages):
+        if len(messages) == 2:
+            return "```yaml\nmeta: {id: x}\nseq: [{id: a, type: nope}]\n```", False
+        prompt = messages[1]["content"]
+        spec = next(s for magic, s in truth.items()
+                    if f"\n{magic} " in prompt or f": {magic[:2]}{magic[3:5]} {magic[6:8]}{magic[9:]} " in prompt)
+        return f"```yaml\n{spec}```", False
+
+    model = Scripted(answer)
+    runs = run_pilot(model, two_formats, tmp_path / "runs.jsonl")
+    assert [len(m) for m in model.seen] == [2] * 4 + [4] * 4  # all first attempts, then repairs
+    repair = model.seen[-1][-1]["content"]
+    assert "nope" in repair and "/tmp" not in repair
+    summary = summarise(runs)
+    for v in summary["variants"].values():
+        assert v["pass@1"]["earned"]["f1"] == 0 and v["pass@1"]["failures"] == {"compile_error": 2}
+        assert v["pass@3"]["earned"]["f1"] == 1.0 and v["pass@3"]["multi_file_parse_rate"] == 1.0
+    assert not summary["gate1"]["passed"]
+    assert len((tmp_path / "runs.jsonl").read_text().splitlines()) == 8
+
+
+@linux_only
+def test_truncated_answer_scores_zero_even_if_it_compiles(two_formats, tmp_path):
+    model = Scripted(lambda m: ("```yaml\nmeta: {id: x}\nseq: [{id: a, size-eos: true}]\n", True))
+    runs = run_pilot(model, two_formats, tmp_path / "runs.jsonl")
+    assert len(model.seen) == 4  # it compiled, so no repair turn
+    assert all(r["attempts"][0]["failure"] == "truncated" and not r["attempts"][0]["compiled"] for r in runs)
+
+
+@linux_only
+def test_no_repairs_after_the_deadline(two_formats, tmp_path):
+    model = Scripted(lambda m: ("nonsense", False))
+    runs = run_pilot(model, two_formats, tmp_path / "runs.jsonl", deadline=time.monotonic())
+    assert len(model.seen) == 4 and all(r["repairs_cut_short"] for r in runs)
+    json.dumps(summarise(runs))

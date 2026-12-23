@@ -1,0 +1,13 @@
+{
+ "full_enumeration_tokens": 8603,
+ "limit": 1024,
+ "fields_that_fit": 69,
+ "mean_earned_f1": 0.2599987547102075,
+ "by_idiom": {
+  "fixed_header": 0.04206885146495411,
+  "lp_string": 0.02788816230717639,
+  "count_array": 0.6247718692508434,
+  "tlv_chunks": 0.140458357415175,
+  "fixed_array": 0.46480653311288855
+ }
+}

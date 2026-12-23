@@ -2,7 +2,8 @@ import sys
 
 import pytest
 
-from coldread.score import score_grammar, score_spans
+from coldread.compile import compile_ksy
+from coldread.score import leaf_spans, leaves, score_grammar, score_spans
 
 
 def leaf(offset, length, giveaway=False, ambiguous=False):
@@ -67,3 +68,35 @@ def test_one_failing_sample_zeroes_the_whole_grammar(tmp_path):
     assert both["failure"] == "eof" and not both["parsed_all"] and both["scores"]["earned"]["f1"] == 0.0
     broken = score_grammar("not: a grammar", manifest, {"long": tmp_path / "long.bin"})
     assert broken["failure"] == "compile_error" and broken["compiler_stderr"]
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="sandbox needs Linux")
+@pytest.mark.parametrize("body, expected", [
+    ("[{id: a, type: u1, repeat: expr, repeat-expr: 6}]", [[0, 6]]),
+    ("[{id: a, size: 6}]", [[0, 6]]),
+    ("[{id: a, type: one, repeat: eos}]\ntypes: {one: {seq: [{id: x, type: u1}]}}", [[0, 6]]),
+    ("[{id: a, type: w, repeat: eos}]\ntypes: {w: {seq: [{id: o, type: one}]}, one: {seq: [{id: x, type: u1}]}}",
+     [[0, 6]]),
+    ("[{id: a, type: two, repeat: eos}]\ntypes: {two: {seq: [{id: x, type: u1}, {id: y, type: u1}]}}",
+     [[i, 1] for i in range(6)]),
+    ("[{id: a, type: u2le, repeat: eos}]", [[0, 2], [2, 2], [4, 2]]),
+    ("[{id: a, type: r, repeat: eos}]\ntypes: {r: {seq: [{id: x, type: u1, repeat: expr, repeat-expr: 3}]}}",
+     [[0, 3], [3, 3]]),
+])
+def test_only_repeats_wider_than_a_byte_claim_structure(tmp_path, body, expected):
+    compiled = compile_ksy(f"meta: {{id: g}}\nseq: {body}\n", tmp_path / "p")
+    assert compiled.ok, compiled.stderr
+    (tmp_path / "s.bin").write_bytes(bytes(6))
+    assert leaf_spans(compiled.module_path, tmp_path / "s.bin").value == expected
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="sandbox needs Linux")
+def test_failures_name_the_field_and_time(tmp_path):
+    ksy = """
+meta: {id: g, endian: le}
+seq: [{id: head, type: u1}, {id: recs, type: rec, repeat: expr, repeat-expr: 3}]
+types: {rec: {seq: [{id: n, type: u1}, {id: body, size: n}]}}
+"""
+    (tmp_path / "s.bin").write_bytes(bytes([9, 1, 0, 200, 0]))
+    result = leaves(compile_ksy(ksy, tmp_path / "p").module_path, tmp_path / "s.bin")
+    assert (result.status, result.where) == ("eof", "recs[1]/body") and result.seconds > 0

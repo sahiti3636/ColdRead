@@ -1,4 +1,4 @@
-"""What the Kaggle kernel does: check the environment, verify the formats, load and time the model."""
+"""What the Kaggle kernel does: check the environment and formats, then time the model or run the pilot."""
 
 import hashlib
 import json
@@ -14,6 +14,8 @@ from pathlib import Path
 import coldread
 
 OUT = Path("/kaggle/working/kaggle_report.json")
+STARTED = time.monotonic()
+REPAIR_DEADLINE_S = 225 * 60  # leaves room to finish inside the 240-minute poll budget
 report: dict = {"steps": {}}
 
 
@@ -82,6 +84,22 @@ def formats():
     if result["tree_sha256"] != coldread.FORMATS_SHA256:
         raise RuntimeError(f"formats differ from the locally verified ones: {result['tree_sha256']}")
     return result
+
+
+def acceptance():
+    """Rescore the ground truth and all three baselines, so every run carries its own floor."""
+    return fresh_python("coldread.phase3")
+
+
+def pilot():
+    from coldread.model import Model
+    from coldread.pilot import run_pilot, summarise
+
+    runs = run_pilot(Model(find_model()), Path("/tmp/formats"), OUT.parent / "pilot_runs.jsonl",
+                     deadline=STARTED + REPAIR_DEADLINE_S)
+    summary = summarise(runs)
+    (OUT.parent / "pilot_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    return summary
 
 
 def gpus():
@@ -161,14 +179,15 @@ def model_smoke():
 def main(bundle_sha256: str, mode: str) -> None:
     report.update(mode=mode, bundle_sha256=bundle_sha256, python=sys.version, seed=coldread.SEED,
                   model=coldread.MODEL_KAGGLE_REF, dtype=coldread.MODEL_DTYPE)
-    if step("install", install):
-        step("linux_checks", linux_checks)
-        step("formats", formats)
-    if mode == "full" and step("gpus", gpus) and step("model_checksums", model_checksums):
-        step("model_smoke", model_smoke)
-    expected = {"install", "linux_checks", "formats"}
-    if mode == "full":
-        expected |= {"gpus", "model_checksums", "model_smoke"}
+    plan = {
+        "formats": [install, linux_checks, formats, acceptance],
+        "full": [install, linux_checks, formats, acceptance, gpus, model_checksums, model_smoke],
+        "pilot": [install, linux_checks, formats, acceptance, gpus, model_checksums, pilot],
+    }[mode]
+    for func in plan:
+        if not step(func.__name__, func):
+            break  # each step relies on the ones before it
+    expected = {func.__name__ for func in plan}
     report["passed"] = set(report["steps"]) == expected and all(s["ok"] for s in report["steps"].values())
     save()
     print("ALL STEPS PASSED" if report["passed"] else "SOME STEPS FAILED", flush=True)

@@ -111,7 +111,7 @@ types:
     sample = tmp_path / "s.bin"
     sample.write_bytes(bytes(13))
     result = leaf_spans(compile_ksy(ksy, tmp_path / "p").module_path, sample)
-    assert result.value == [[0, 3], [3, 1], [4, 2], [11, 1], [12, 1]]
+    assert result.value == [[0, 3], [3, 1], [4, 2], [11, 2]]  # the bare u1 repeat is one raw block
 
 
 def test_formats_match_the_pinned_hash(tmp_path):

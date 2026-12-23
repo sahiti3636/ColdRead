@@ -216,9 +216,9 @@ IDIOMS = {
 }
 
 
-def design(rng: Random, idiom: str) -> Structure:
+def design(rng: Random, idiom: str, endian: str) -> Structure:
     s = Structure(
-        idiom=idiom, endian=rng.choice(["le", "be"]),
+        idiom=idiom, endian=endian,
         magic="".join(rng.choice(LETTERS) for _ in range(MAGIC_LEN)).encode(),
         fields=[FieldDef("magic", "magic", "bytes", is_giveaway=True),
                 FieldDef("file_len", "file_len", "u2", anchored="file_size", is_giveaway=True)],

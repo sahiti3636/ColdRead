@@ -35,5 +35,7 @@ One full-length answer took 120 s, so 40 first attempts take at most about 80 mi
 - Kaitai checks remaining bytes before reading, so an oversized length is recorded as `eof`, not `oom`.
 - The model's own config sets a repetition penalty of 1.1 even for greedy decoding. It is set to 1.0 here.
 - Length and count fields are treated as anchored. Otherwise a length would merge with its payload.
-- Byte order is sampled per format, and by chance all `fixed_header` formats are little-endian and all
-  `lp_string` formats are big-endian.
+- Byte order was sampled per format in this run, and by chance all `fixed_header` formats were little-endian
+  and all `lp_string` formats big-endian. It has since been balanced at 2 and 2 per idiom, which changes the
+  hash to `3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f`. The new set passes 20/20
+  locally; it still has to be reproduced on Kaggle.

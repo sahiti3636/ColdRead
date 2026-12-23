@@ -1,0 +1,144 @@
+{
+ "python": "3.13.18 (main, Dec 19 2026, 03:11:56) [GCC 12.2.0]",
+ "tokenizers": "0.23.1",
+ "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+ "formats_sha256": "3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f",
+ "limit": 8000,
+ "p95_method": "nearest rank over 20 prompts",
+ "summary": {
+  "xxd": {
+   "min": 5628,
+   "p95": 7173,
+   "max": 7755,
+   "within_limit": true
+  },
+  "compact": {
+   "min": 4531,
+   "p95": 6320,
+   "max": 6333,
+   "within_limit": true
+  }
+ },
+ "per_format": {
+  "fmt_0001": {
+   "idiom": "fixed_header",
+   "bytes": 1512,
+   "xxd": 6232,
+   "compact": 4996
+  },
+  "fmt_0002": {
+   "idiom": "fixed_header",
+   "bytes": 1423,
+   "xxd": 6004,
+   "compact": 4828
+  },
+  "fmt_0003": {
+   "idiom": "fixed_header",
+   "bytes": 1574,
+   "xxd": 6469,
+   "compact": 5180
+  },
+  "fmt_0004": {
+   "idiom": "fixed_header",
+   "bytes": 1547,
+   "xxd": 6423,
+   "compact": 5121
+  },
+  "fmt_0005": {
+   "idiom": "lp_string",
+   "bytes": 1369,
+   "xxd": 6025,
+   "compact": 4819
+  },
+  "fmt_0006": {
+   "idiom": "lp_string",
+   "bytes": 1262,
+   "xxd": 5628,
+   "compact": 4531
+  },
+  "fmt_0007": {
+   "idiom": "lp_string",
+   "bytes": 1517,
+   "xxd": 6750,
+   "compact": 5372
+  },
+  "fmt_0008": {
+   "idiom": "lp_string",
+   "bytes": 1323,
+   "xxd": 5978,
+   "compact": 4789
+  },
+  "fmt_0009": {
+   "idiom": "count_array",
+   "bytes": 1544,
+   "xxd": 7064,
+   "compact": 5965
+  },
+  "fmt_0010": {
+   "idiom": "count_array",
+   "bytes": 1550,
+   "xxd": 7173,
+   "compact": 6320
+  },
+  "fmt_0011": {
+   "idiom": "count_array",
+   "bytes": 1548,
+   "xxd": 6529,
+   "compact": 5226
+  },
+  "fmt_0012": {
+   "idiom": "count_array",
+   "bytes": 1586,
+   "xxd": 7755,
+   "compact": 6333
+  },
+  "fmt_0013": {
+   "idiom": "tlv_chunks",
+   "bytes": 1366,
+   "xxd": 5724,
+   "compact": 4636
+  },
+  "fmt_0014": {
+   "idiom": "tlv_chunks",
+   "bytes": 1466,
+   "xxd": 6059,
+   "compact": 4895
+  },
+  "fmt_0015": {
+   "idiom": "tlv_chunks",
+   "bytes": 1448,
+   "xxd": 6004,
+   "compact": 4823
+  },
+  "fmt_0016": {
+   "idiom": "tlv_chunks",
+   "bytes": 1408,
+   "xxd": 5892,
+   "compact": 4763
+  },
+  "fmt_0017": {
+   "idiom": "fixed_array",
+   "bytes": 1334,
+   "xxd": 5775,
+   "compact": 4623
+  },
+  "fmt_0018": {
+   "idiom": "fixed_array",
+   "bytes": 1351,
+   "xxd": 5762,
+   "compact": 4678
+  },
+  "fmt_0019": {
+   "idiom": "fixed_array",
+   "bytes": 1403,
+   "xxd": 5979,
+   "compact": 4828
+  },
+  "fmt_0020": {
+   "idiom": "fixed_array",
+   "bytes": 1372,
+   "xxd": 5901,
+   "compact": 4700
+  }
+ }
+}

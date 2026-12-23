@@ -41,10 +41,11 @@ def test_hash_sees_a_single_changed_sample_byte(tmp_path):
 @pytest.mark.parametrize("seed", range(5))
 def test_invariants_hold_for_other_seeds(tmp_path, seed):
     generate_all(tmp_path, seed=seed)
-    idioms = []
+    idioms, designs = [], []
     for folder in sorted(tmp_path.iterdir()):
         manifest = json.loads((folder / "manifest.json").read_text())
         idioms.append(manifest["idiom"])
+        designs.append((manifest["idiom"], manifest["endian"]))
         order = "little" if manifest["endian"] == "le" else "big"
         files = {p.stem: p.read_bytes() for p in (folder / "samples").iterdir()}
         sizes = sorted(map(len, files.values()))
@@ -58,6 +59,7 @@ def test_invariants_hold_for_other_seeds(tmp_path, seed):
                 assert all(int.from_bytes(d[4:6], order) == len(d) for d in files.values())
         assert not any(f["id"] == "blob" for f in manifest["fields"] if manifest["idiom"] == "tlv_chunks")
     assert all(idioms.count(i) == 4 for i in set(idioms)) and len(idioms) == 20
+    assert all(designs.count(d) == 2 for d in set(designs)) and len(set(designs)) == 10
 
 
 def test_two_free_integers_merge():

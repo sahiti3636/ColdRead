@@ -12,6 +12,6 @@ RUN apt-get update \
  && (dpkg -i /tmp/ksc.deb || apt-get install -y -f) \
  && rm -rf /tmp/ksc.deb /var/lib/apt/lists/*
 
-RUN pip install --no-cache-dir kaitaistruct==0.11 pytest==8.4.2
+RUN pip install --no-cache-dir kaitaistruct==0.11 pytest==8.4.2 tokenizers==0.23.1
 ENV PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/work/src
 WORKDIR /work

@@ -51,9 +51,9 @@ def violation(s: Structure, samples: list[list[Piece]], analysis: dict) -> str |
     return None
 
 
-def generate_format(rng: Random, idiom: str, log: dict) -> tuple[Structure, list[list[Piece]], dict]:
+def generate_format(rng: Random, idiom: str, endian: str, log: dict) -> tuple[Structure, list[list[Piece]], dict]:
     while True:
-        s = design(rng, idiom)
+        s = design(rng, idiom, endian)
         for _ in range(MAX_ATTEMPTS):
             samples = _sample_set(rng, s)
             analysis = analyse(s.fields, samples, s.endian)
@@ -111,17 +111,19 @@ def generate_all(out: Path, seed: int = SEED) -> dict:
     log = {idiom: {"attempts": 0, "discarded_formats": 0, "violations": {}} for idiom in IDIOMS}
     number = 0
     for idiom in IDIOMS:
-        for _ in range(FORMATS_PER_IDIOM):
+        for i in range(FORMATS_PER_IDIOM):
             number += 1
             format_id = f"fmt_{number:04d}"
-            s, samples, analysis = generate_format(Random(f"{seed}:{format_id}"), idiom, log[idiom])
+            # Balanced within each idiom, so idiom and byte order are never confounded.
+            endian = ("le", "be")[i % 2]
+            s, samples, analysis = generate_format(Random(f"{seed}:{format_id}"), idiom, endian, log[idiom])
             folder = out / format_id
             (folder / "samples").mkdir(parents=True)
             (folder / "spec.ksy").write_text(to_ksy(s, format_id), encoding="utf-8")
             _dump(folder / "manifest.json", _manifest(format_id, s, samples, analysis))
             _dump(folder / "idioms.json", {"idioms": [idiom], "has_blob": s.has_blob, "endian": s.endian})
-            for i, pieces in enumerate(samples):
-                (folder / "samples" / f"sample_{i:02d}.bin").write_bytes(b"".join(d for _, d in pieces))
+            for n, pieces in enumerate(samples):
+                (folder / "samples" / f"sample_{n:02d}.bin").write_bytes(b"".join(d for _, d in pieces))
     return log
 
 

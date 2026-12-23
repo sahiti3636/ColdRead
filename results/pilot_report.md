@@ -1,83 +1,126 @@
 # Cold Read pilot report
 
-Run: [Kaggle kernel version 4](https://www.kaggle.com/code/sahitipotini/coldread-pilot), 2026-12-23. 40 runs, 120
-attempts, no harness crashes. Raw data: `kaggle_v4/`. Diagnostics: `pilot_diagnostics.json`.
+Question: can Qwen2.5-Coder-7B-Instruct, prompted only, recover the structure of a binary format it has never seen?
+
+**Answer: no, not in this setup.** Two scored runs on the same 20 formats, both on 2026-12-23. Run 1's prompt was
+flawed, so it was repeated once with a repaired prompt. The second run also scored near zero, and that is the finding.
 
 ## Decision
 
-| Gate | Requirement | Measured | Result |
+| Gate | Requirement | Run 1 (original prompt) | Run 2 (repaired prompt) |
 |---|---|---|---|
-| 1. Signal | earned F1 >= 0.20 and compile rate >= 50%, pass@1, better variant | F1 **0.000**, compile rate **0%** (both variants) | **Fail** |
-| 2. Budget | p95 prompt <= 8,000 tokens | `xxd` **7,173**, `compact` **6,320** | **Pass** |
+| 1. Signal | earned F1 >= 0.20 (pass@1, better layout) | 0.000 | **0.025** |
+| | and compile rate >= 50% | 0% | **70%** |
+| | Result | **Fail** | **Fail** |
+| 2. Budget | p95 prompt <= 8,000 tokens | `xxd` 7,173, `compact` 6,320 | `xxd` 7,462, `compact` 6,609 |
+| | Result | **Pass** | **Pass** |
 
-Gate 1 falls in the "about 0: stop and report" band. **It should not be read as "a 7B model cannot recover
-structure".** The model mostly failed before structure came into it, and the prompt contributed to that.
+- Run 2 is below 0.05, so it falls in the brief's "about 0: stop and report" band.
+- It was agreed before run 2 that a second near-zero result means prompt-only has failed. There will be no third prompt.
+- Gate 2 is judged at p95. One run 2 prompt was over the limit: `fmt_0012` in `xxd`, at 8,044 tokens.
 
-## Results by idiom, mean earned F1
+## Both runs side by side
+First attempts, 20 per layout.
 
-| Idiom | Enumerated-`u1` floor | `xxd` pass@1 | `compact` pass@1 | pass@3, both |
+| | Run 1 `xxd` | Run 1 `compact` | Run 2 `xxd` | Run 2 `compact` |
 |---|---|---|---|---|
-| fixed_header | 0.020 | 0 | 0 | 0 |
+| Compile | 0/20 | 0/20 | 14/20 | 10/20 |
+| Parse all 8 samples | 0/20 | 0/20 | 8/20 | 5/20 |
+| Truncated | 1/20 | 7/20 | 5/20 | 4/20 |
+| Copied from the prompt (3+ tell-tale strings) | 22 of 40, both layouts | | 0 | 0 |
+| Earned precision / recall | 0 / 0 | 0 / 0 | 0.025 / 0.025 | 0.010 / 0.025 |
+| **Earned F1, pass@1** | **0** | **0** | **0.025** | **0.014** |
+| Earned F1, pass@3 | 0 | 0 | 0.025 | 0.014 |
+| All-leaf F1, pass@1 (context only) | 0 | 0 | 0.153 | 0.062 |
+
+Compile and truncation rates are separate: 4 of run 2's 9 truncated answers also compiled. No attempt in either run
+crashed in our own code.
+
+### Earned F1 by idiom, pass@1
+
+| Idiom | Enumerated-`u1` floor | Run 1, both layouts | Run 2 `xxd` | Run 2 `compact` |
+|---|---|---|---|---|
+| fixed_header | 0.020 | 0 | 0.125 | 0.071 |
 | lp_string | 0.015 | 0 | 0 | 0 |
 | tlv_chunks | 0.154 | 0 | 0 | 0 |
 | fixed_array | 0.274 | 0 | 0 | 0 |
 | count_array | 0.874 | 0 | 0 | 0 |
+| **Mean** | **0.267** | **0** | **0.025** | **0.014** |
 
-The trivial and byte-slicer baselines earn 0 on every idiom. Precision, recall and all-leaf F1 are also 0
-throughout, because no grammar compiled.
+The trivial and byte-slicer baselines earn 0. A script that calls every byte its own field scores ten times higher than
+the model on average.
 
-| First attempts | `xxd` | `compact` |
-|---|---|---|
-| Compile rate | 0/20 | 0/20 |
-| Truncation rate | 1/20 | 7/20 |
-| Truncated but compiled | 0 | 0 |
-| All 8 samples parsed | 0/20 | 0/20 |
+## Run 1: the prompt was part of the failure
+- **Copying:** 22 of 40 first answers contained at least three of the cheat sheet's four most distinctive invented
+  lines, such as `if: a > 3`. The cheat sheet was written as one realistic grammar, so it could be mistaken for a
+  template.
+- **Syntax:** all 40 left out the `meta:` wrapper, and none of the 80 repair answers fixed it.
+- **Repaired by script (a diagnostic, not a score):** 27 of 40 compiled, none parsed its own files, and 20 of the 27
+  stopped on the cheat sheet's made-up `01 02` bytes.
 
-With every score at zero, the run cannot say which rendering is better. `compact` led to more runaway answers.
+So run 1 measured the prompt as much as the model, and could not answer the question.
 
-## What went wrong
+## What was changed for run 2
+Only the syntax guide and its position. Task text, dumps, masks, statistics, repair prompt, model, decoding, formats,
+metric and thresholds were the same.
 
-1. **Every answer left out the `meta:` wrapper.** All 40 first attempts put `id:` at the top level, which `ksc`
-   rejects. The prompt's cheat sheet shows `meta:` correctly.
-2. **Many answers copied the cheat sheet.** 22 of 40 contain at least three of its four most distinctive lines,
-   such as `contents: [0x01, 0x02]` and `if: a > 3`, which have nothing to do with the files. The cheat sheet was
-   written as one realistic grammar, so it could be mistaken for a template. That is a flaw in the prompt.
-3. **Eight answers listed numbered fields until they hit the token limit** (`unknown1`, `unknown2`, ...). These
-   are the same eight that were truncated. This is the enumeration behaviour predicted in `phase3_report.md`.
-4. **Repairs never helped.** All 80 repair answers still had the misplaced keys. In 19 of 40 runs the second
-   and third attempts were identical.
+- Four prompts were compared on 10 formats from a different seed, which share no sample or magic with the scored ones.
+  The scored formats were not generated in that kernel. The selection rule was committed first and ignored earned F1.
+- Three prompts compiled 0 of 20 answers each, all with run 1's `meta:` mistake. The fourth, rules in sentences plus a
+  worked example placed after the data, compiled 14 of 20 and was not copied.
+- Its text was committed before the scored run: `frozen_prompt.md`. Full record: `rerun_notes.md`.
+- **Caveat:** run 2's prompt contains one fixed, unrelated solved example, so it is slightly more than pure prompt-only.
+  That makes the task easier, not harder.
 
-### Is it only syntax? No.
-A diagnostic, not a score: the misplaced keys were moved under `meta:` and the non-existent `type: bytes` was
-removed by script, then first attempts were rescored.
+## Run 2: valid grammars, almost no structure
+With copying gone and most `xxd` grammars compiling, the failure is no longer mainly syntax.
 
-| First attempts | As written | `meta:` added | Also without `type: bytes` |
-|---|---|---|---|
-| Compile, `xxd` / `compact` | 0 / 0 | 11 / 4 | 16 / 11 |
-| Parse all 8 samples | 0 / 0 | 0 / 0 | 0 / 0 |
-| Mean earned F1 | 0 / 0 | 0 / 0 | 0 / 0 |
+1. **Answers follow a template.** 32 of 40 begin with `magic` then `version`. No format here has a version straight
+   after the magic: those bytes are always the file length. The two commonest answers are `magic, version, flags, data`
+   (8) and `magic, version, data` (7).
+2. **Byte order is not inferred.** All 40 answers say little-endian. Half the formats are big-endian.
+3. **All the earned credit comes from one field in one format:** `payload_size` in `fmt_0003`.
+   - `xxd` found its position but called it `flags` and did not use it.
+   - `compact` called it `length` and used it to size the data that follows. This is the only sign of real structure in
+     the 40 answers. One case cannot be told apart from luck.
+4. **A blind template does nearly as well overall.** `magic`, `u1`, `u1`, rest of file, written without looking past the
+   first four bytes, gets all-leaf F1 0.121. The model gets 0.153 (`xxd`) and 0.062 (`compact`). Both are mostly
+   credit for giveaway fields.
+5. **Repairs rarely helped.** 1 of 16 failed grammars was fixed, and 27 of 31 repair answers were identical to the one
+   before. The better compiler message did not change the model's mind.
+6. **Truncation hides nothing.** The 9 truncated answers list numbered fields until the token limit. Scored as if the
+   limit did not exist, all 9 still get 0, because none parses all the samples.
 
-So 27 of 40 compile once repaired, but none parses its own files. Most stop on a fixed-bytes check, typically the
-`[0x01, 0x02]` copied from the cheat sheet. Fixing syntax alone would not have passed Gate 1.
+## Which rendering is better? Still open
+Run 2 leans towards `xxd` on compiling (14 against 10) and parsing (8 against 5). But all earned credit in both layouts
+comes from the same field of the same format, so there is **no evidence about which layout helps a model find
+structure**. Run 1 scored zero in both. Passing Gate 2 shows only that both
+layouts fit in context.
 
-## What this pilot does and does not show
-- **Shown:** with this prompt, this model produces no usable grammar, and its answers are often copied from the
-  prompt instead of derived from the bytes.
-- **Not shown:** whether the model can recover structure when the prompt does not offer something to copy.
+## What this does and does not show
+- **Shown:** with a working prompt, this model can usually write a valid grammar in the `xxd` layout, but it fills in
+  a familiar-looking header instead of reading the bytes.
+- **Not shown:** that all 7B models, or larger ones, would fail. This is one model, one final prompt, greedy decoding
+  and 4 formats per idiom.
+- **Not tested:** letting the model reason before answering. Both prompts asked for the grammar and nothing else.
 
-## Suggested next step (not started)
-Repeat the pilot **once**, with a redesigned prompt and everything else fixed:
-- Replace the cheat sheet with a short worked example: a few bytes of an unrelated format and its full grammar,
-  plus syntax rules stated in prose, including "start with `meta:`".
-- Develop the prompt only on formats from a **different seed**, so the 20 scored formats are never tuned on.
-- Keep the same model, thresholds, metric and scored formats, and report both runs side by side.
-- If the second run is also near zero, treat the prompt-only design as failed.
+## For the redesign (not started, a decision for Sahiti)
+- **Prompt-only is a floor near zero** for this model. In the full study it would tell little apart on its own.
+- **Any prompt used by another arm should be checked for copying.** Few-shot and RAG arms put whole grammars in the
+  prompt, which is what caused the copying in run 1.
+- **Add a blind-template baseline** beside the enumerated-`u1` one. Together they cover both ways the model guesses.
+- **Open question:** whether the full study should allow reasoning before the grammar.
 
-## Checks promised in `pilot_notes.md`
-- Rescoring all first attempts with the corrected extractor changed nothing: 0 of 40 compile.
-- Marking the two `flags` spans ambiguous cannot change a score, because no grammar parsed.
-- No answer used `instances` or `process`.
-- Prompt token counts match the local counts in `phase2_tokens.json` for all 40 prompts.
+## Checks
+- Kaggle regenerated the same 20 formats in both runs, and in run 2 rescored the ground truth (1.0) and the baselines
+  before the model ran.
+- The prompt text recorded by the run 2 kernel matches the frozen text.
+- Run 1 was rescored with a corrected answer extractor: nothing changed.
+- Marking the two `flags` spans ambiguous, as promised in `pilot_notes.md`, changes no score in either run.
+- No answer in either run used `instances` or `process`.
+- Raw data: `kaggle_v4/` (run 1), `kaggle_v5/` (development), `kaggle_v6/` (run 2). Diagnostics:
+  `pilot_diagnostics.json`, `rerun_diagnostics.json`.
+- Pushes: 7 of the 9 allowed, counting one rejected attempt.
 
 ## Known limits of the metric
 - **Enumerated bytes:** Boundary F1 cannot separate enumerated `u1` fields from correct structure on record idioms.
@@ -97,5 +140,5 @@ Repeat the pilot **once**, with a redesigned prompt and everything else fixed:
 Qwen2.5-Coder-7B-Instruct, `qwen-lm/qwen2.5-coder/transformers/7b-instruct/1`, weights matching HF revision
 `c03e6d358207e414f1eca0bb1891e29f1db0e242`; float16 on 2x T4; greedy decoding; seed 20261223; 1,024 new tokens.
 Python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, accelerate 1.15.0, `ksc` 0.11, `kaitaistruct` 0.11,
-Kaggle CLI 2.0.0. Formats hash `3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f`. The pilot
-step took 86 minutes.
+Kaggle CLI 2.0.0. Same setup and formats for both runs. Formats hash `3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f`. The pilot
+step took 86 minutes in run 1 and 53 in run 2.

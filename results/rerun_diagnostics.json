@@ -1,0 +1,379 @@
+{
+ "formats_sha256": "3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f",
+ "first_attempts_with_earned_credit": [
+  {
+   "format": "fmt_0003",
+   "variant": "xxd",
+   "earned": 0.5
+  },
+  {
+   "format": "fmt_0003",
+   "variant": "compact",
+   "earned": 0.2857142857142857
+  }
+ ],
+ "blind_template": {
+  "mean_earned_f1": 0.0,
+  "mean_all_f1": 0.12058567516106508,
+  "per_format": [
+   {
+    "format": "fmt_0001",
+    "idiom": "fixed_header",
+    "earned": 0.0,
+    "all": 0.2
+   },
+   {
+    "format": "fmt_0002",
+    "idiom": "fixed_header",
+    "earned": 0.0,
+    "all": 0.2
+   },
+   {
+    "format": "fmt_0003",
+    "idiom": "fixed_header",
+    "earned": 0.0,
+    "all": 0.2222222222222222
+   },
+   {
+    "format": "fmt_0004",
+    "idiom": "fixed_header",
+    "earned": 0.0,
+    "all": 0.2
+   },
+   {
+    "format": "fmt_0005",
+    "idiom": "lp_string",
+    "earned": 0.0,
+    "all": 0.2222222222222222
+   },
+   {
+    "format": "fmt_0006",
+    "idiom": "lp_string",
+    "earned": 0.0,
+    "all": 0.2222222222222222
+   },
+   {
+    "format": "fmt_0007",
+    "idiom": "lp_string",
+    "earned": 0.0,
+    "all": 0.2222222222222222
+   },
+   {
+    "format": "fmt_0008",
+    "idiom": "lp_string",
+    "earned": 0.0,
+    "all": 0.2222222222222222
+   },
+   {
+    "format": "fmt_0009",
+    "idiom": "count_array",
+    "earned": 0.0,
+    "all": 0.012574286610079954
+   },
+   {
+    "format": "fmt_0010",
+    "idiom": "count_array",
+    "earned": 0.0,
+    "all": 0.011977170314196107
+   },
+   {
+    "format": "fmt_0011",
+    "idiom": "count_array",
+    "earned": 0.0,
+    "all": 0.04590914461887973
+   },
+   {
+    "format": "fmt_0012",
+    "idiom": "count_array",
+    "earned": 0.0,
+    "all": 0.012510582169697441
+   },
+   {
+    "format": "fmt_0013",
+    "idiom": "tlv_chunks",
+    "earned": 0.0,
+    "all": 0.08946759259259258
+   },
+   {
+    "format": "fmt_0014",
+    "idiom": "tlv_chunks",
+    "earned": 0.0,
+    "all": 0.08222552910052909
+   },
+   {
+    "format": "fmt_0015",
+    "idiom": "tlv_chunks",
+    "earned": 0.0,
+    "all": 0.07708333333333334
+   },
+   {
+    "format": "fmt_0016",
+    "idiom": "tlv_chunks",
+    "earned": 0.0,
+    "all": 0.08148148148148147
+   },
+   {
+    "format": "fmt_0017",
+    "idiom": "fixed_array",
+    "earned": 0.0,
+    "all": 0.08
+   },
+   {
+    "format": "fmt_0018",
+    "idiom": "fixed_array",
+    "earned": 0.0,
+    "all": 0.07142857142857142
+   },
+   {
+    "format": "fmt_0019",
+    "idiom": "fixed_array",
+    "earned": 0.0,
+    "all": 0.06451612903225806
+   },
+   {
+    "format": "fmt_0020",
+    "idiom": "fixed_array",
+    "earned": 0.0,
+    "all": 0.07142857142857142
+   }
+  ]
+ },
+ "truncated_rescored": [
+  {
+   "format": "fmt_0009",
+   "idiom": "count_array",
+   "variant": "xxd",
+   "compiled": true,
+   "failure": "eof",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  },
+  {
+   "format": "fmt_0011",
+   "idiom": "count_array",
+   "variant": "xxd",
+   "compiled": true,
+   "failure": "eof",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  },
+  {
+   "format": "fmt_0011",
+   "idiom": "count_array",
+   "variant": "compact",
+   "compiled": true,
+   "failure": "eof",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  },
+  {
+   "format": "fmt_0012",
+   "idiom": "count_array",
+   "variant": "compact",
+   "compiled": false,
+   "failure": "compile_error",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  },
+  {
+   "format": "fmt_0014",
+   "idiom": "tlv_chunks",
+   "variant": "xxd",
+   "compiled": true,
+   "failure": "eof",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  },
+  {
+   "format": "fmt_0016",
+   "idiom": "tlv_chunks",
+   "variant": "xxd",
+   "compiled": false,
+   "failure": "compile_error",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  },
+  {
+   "format": "fmt_0018",
+   "idiom": "fixed_array",
+   "variant": "compact",
+   "compiled": false,
+   "failure": "compile_error",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  },
+  {
+   "format": "fmt_0019",
+   "idiom": "fixed_array",
+   "variant": "compact",
+   "compiled": false,
+   "failure": "compile_error",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  },
+  {
+   "format": "fmt_0020",
+   "idiom": "fixed_array",
+   "variant": "xxd",
+   "compiled": false,
+   "failure": "compile_error",
+   "parsed_all": false,
+   "earned": 0.0,
+   "all": 0.0
+  }
+ ],
+ "endian_stated": {
+  "le": {
+   "le": 20
+  },
+  "be": {
+   "le": 20
+  }
+ },
+ "top_level_fields": [
+  [
+   [
+    "magic",
+    "version",
+    "flags",
+    "data"
+   ],
+   8
+  ],
+  [
+   [
+    "magic",
+    "version",
+    "data"
+   ],
+   7
+  ],
+  [
+   [
+    "magic",
+    "version",
+    "header",
+    "data"
+   ],
+   6
+  ],
+  [
+   [
+    "header",
+    "data"
+   ],
+   3
+  ],
+  [
+   [
+    "magic",
+    "version",
+    "flags",
+    "length",
+    "data",
+    "checksum"
+   ],
+   2
+  ],
+  [
+   [
+    "magic",
+    "field1",
+    "field2",
+    "field3",
+    "field4",
+    "field5",
+    "field6",
+    "field7",
+    "field8",
+    "field9",
+    "field10",
+    "field11",
+    "field12",
+    "field13",
+    "field14",
+    "field15",
+    "field16",
+    "field17",
+    "field18",
+    "field19",
+    "field20",
+    "field21",
+    "field22",
+    "field23",
+    "field24",
+    "field25",
+    "field26",
+    "field27",
+    "field28",
+    "field29",
+    "field30",
+    "field31",
+    "field32",
+    "field33",
+    "field34",
+    "field35",
+    "field36",
+    "field37",
+    "field38",
+    "field39",
+    "field40",
+    "field41",
+    "field42",
+    "field43",
+    "field44",
+    "field45",
+    "field46",
+    "field47",
+    "field48",
+    "field49",
+    "field50",
+    "field51",
+    "field52",
+    "field53",
+    "field54",
+    "field55",
+    "field56",
+    "field57",
+    "field58",
+    "field59",
+    "field60",
+    "field61",
+    "field62",
+    "field63",
+    "field64",
+    "field65",
+    "field66",
+    "field67",
+    "field68",
+    "field69",
+    "field70"
+   ],
+   2
+  ]
+ ],
+ "answers_with_any_example_text": 0,
+ "type_bytes_error": {
+  "xxd": 2,
+  "compact": 4
+ },
+ "runs_repaired_to_compiling": 1,
+ "runs_with_repairs": 16,
+ "repairs_identical_to_previous": 27,
+ "repair_answers": 31,
+ "prompts_over_8000_tokens": [
+  [
+   "fmt_0012",
+   "xxd",
+   8044
+  ]
+ ]
+}

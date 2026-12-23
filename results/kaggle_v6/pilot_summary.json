@@ -1,0 +1,583 @@
+{
+ "prompt": "example_after",
+ "prompt_text": [
+  null,
+  "How to write a .ksy grammar (Kaitai Struct, a YAML format):\n- The only top-level keys are `meta`, `seq` and, when needed, `types`.\n- `meta` comes first. Nested inside it are `id`, a lowercase name for the format, and `endian`, either le or be. Neither is ever a top-level key.\n- `seq` lists the fields in file order. Each list item begins with `id`, a unique lowercase name.\n- For an integer, set `type` to u1, u2, u4 or u8 (unsigned) or s1, s2, s4 or s8 (signed). The digit is the size in bytes.\n- For raw bytes, set `size` and leave `type` out. There is no type named bytes.\n- For text, set `type` to str and also set `size` and `encoding`.\n- For bytes that are the same in every file, set `contents` to those bytes, copied from the samples.\n- `size` takes a number, the name of an earlier field, or arithmetic on earlier fields.\n- To take all bytes left in the file, set `size-eos` to true instead of giving `size`.\n- To repeat a field a known number of times, set `repeat` to expr and `repeat-expr` to a number or an earlier field's name. To repeat it until the end of the file, set `repeat` to eos.\n- To group several fields into a record, define the record under `types`: its name, and nested inside that its own `seq`. Then use that name as a field's `type`.\n\nExample of the notation, for a different and unrelated format. A 10-byte file holds\n07 e6 0b 1e 14 d2 f3 a8 f5 fa\nwhich is the year 2022, the month 11, the day 30, a latitude, a longitude and two fixed closing bytes. Its grammar is:\nmeta:\n  id: buoy_log\n  endian: be\nseq:\n  - id: year\n    type: u2\n  - id: month\n    type: u1\n  - id: day\n    type: u1\n  - id: position\n    type: coordinates\n  - id: end_mark\n    contents: [0xf5, 0xfa]\ntypes:\n  coordinates:\n    seq:\n      - id: latitude\n        type: s2\n      - id: longitude\n        type: s2\nNothing in this example applies to the samples: their fields, sizes and byte order must come from their own bytes.\n\nNow write the grammar for the 8 samples above. Reply with one complete .ksy grammar in a single ```yaml code block and nothing else."
+ ],
+ "variants": {
+  "xxd": {
+   "pass@1": {
+    "n": 20,
+    "earned": {
+     "precision": 0.025,
+     "recall": 0.025,
+     "f1": 0.025
+    },
+    "all": {
+     "precision": 0.20416666666666666,
+     "recall": 0.12617307782796913,
+     "f1": 0.15305298081929247
+    },
+    "compilation_rate": 0.7,
+    "truncation_rate": 0.25,
+    "truncated_but_compiled": 3,
+    "multi_file_parse_rate": 0.4,
+    "failures": {
+     "none": 8,
+     "eof": 3,
+     "truncated": 5,
+     "compile_error": 4
+    }
+   },
+   "pass@3": {
+    "n": 20,
+    "earned": {
+     "precision": 0.025,
+     "recall": 0.025,
+     "f1": 0.025
+    },
+    "all": {
+     "precision": 0.2208333333333333,
+     "recall": 0.12852622011251386,
+     "f1": 0.15708589560712394
+    },
+    "compilation_rate": 0.75,
+    "truncation_rate": 0.25,
+    "truncated_but_compiled": 3,
+    "multi_file_parse_rate": 0.45,
+    "failures": {
+     "none": 9,
+     "eof": 3,
+     "truncated": 5,
+     "compile_error": 3
+    }
+   },
+   "by_idiom": {
+    "fixed_header": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.125,
+       "recall": 0.125,
+       "f1": 0.125
+      },
+      "all": {
+       "precision": 0.4375,
+       "recall": 0.31666666666666665,
+       "f1": 0.3666666666666667
+      },
+      "compilation_rate": 1.0,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.75,
+      "failures": {
+       "none": 3,
+       "eof": 1
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.125,
+       "recall": 0.125,
+       "f1": 0.125
+      },
+      "all": {
+       "precision": 0.4375,
+       "recall": 0.31666666666666665,
+       "f1": 0.3666666666666667
+      },
+      "compilation_rate": 1.0,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.75,
+      "failures": {
+       "none": 3,
+       "eof": 1
+      }
+     }
+    },
+    "lp_string": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.5,
+       "recall": 0.30000000000000004,
+       "f1": 0.375
+      },
+      "compilation_rate": 1.0,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 1.0,
+      "failures": {
+       "none": 4
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.5,
+       "recall": 0.30000000000000004,
+       "f1": 0.375
+      },
+      "compilation_rate": 1.0,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 1.0,
+      "failures": {
+       "none": 4
+      }
+     }
+    },
+    "count_array": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.5,
+      "truncated_but_compiled": 2,
+      "multi_file_parse_rate": 0.0,
+      "failures": {
+       "truncated": 2,
+       "compile_error": 2
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.5,
+      "truncated_but_compiled": 2,
+      "multi_file_parse_rate": 0.0,
+      "failures": {
+       "truncated": 2,
+       "compile_error": 2
+      }
+     }
+    },
+    "tlv_chunks": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.08333333333333333,
+       "recall": 0.014198722473178995,
+       "f1": 0.023598237429795745
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.5,
+      "truncated_but_compiled": 1,
+      "multi_file_parse_rate": 0.25,
+      "failures": {
+       "none": 1,
+       "truncated": 2,
+       "compile_error": 1
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.16666666666666666,
+       "recall": 0.02596443389590261,
+       "f1": 0.04376281136895298
+      },
+      "compilation_rate": 0.75,
+      "truncation_rate": 0.5,
+      "truncated_but_compiled": 1,
+      "multi_file_parse_rate": 0.5,
+      "failures": {
+       "none": 2,
+       "truncated": 2
+      }
+     }
+    },
+    "fixed_array": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.25,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.0,
+      "failures": {
+       "compile_error": 1,
+       "eof": 2,
+       "truncated": 1
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.25,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.0,
+      "failures": {
+       "compile_error": 1,
+       "eof": 2,
+       "truncated": 1
+      }
+     }
+    }
+   },
+   "prompt_tokens": {
+    "min": 5917,
+    "p95": 7462,
+    "max": 8044
+   },
+   "repairs_cut_short": 0
+  },
+  "compact": {
+   "pass@1": {
+    "n": 20,
+    "earned": {
+     "precision": 0.01,
+     "recall": 0.025,
+     "f1": 0.014285714285714285
+    },
+    "all": {
+     "precision": 0.09166666666666666,
+     "recall": 0.05469929794048299,
+     "f1": 0.06209385521885522
+    },
+    "compilation_rate": 0.5,
+    "truncation_rate": 0.2,
+    "truncated_but_compiled": 1,
+    "multi_file_parse_rate": 0.25,
+    "failures": {
+     "none": 5,
+     "eof": 4,
+     "compile_error": 7,
+     "truncated": 4
+    }
+   },
+   "pass@3": {
+    "n": 20,
+    "earned": {
+     "precision": 0.01,
+     "recall": 0.025,
+     "f1": 0.014285714285714285
+    },
+    "all": {
+     "precision": 0.09166666666666666,
+     "recall": 0.05469929794048299,
+     "f1": 0.06209385521885522
+    },
+    "compilation_rate": 0.5,
+    "truncation_rate": 0.2,
+    "truncated_but_compiled": 1,
+    "multi_file_parse_rate": 0.25,
+    "failures": {
+     "none": 5,
+     "eof": 4,
+     "compile_error": 7,
+     "truncated": 4
+    }
+   },
+   "by_idiom": {
+    "fixed_header": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.05,
+       "recall": 0.125,
+       "f1": 0.07142857142857142
+      },
+      "all": {
+       "precision": 0.20833333333333331,
+       "recall": 0.18333333333333335,
+       "f1": 0.19090909090909092
+      },
+      "compilation_rate": 1.0,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.5,
+      "failures": {
+       "none": 2,
+       "eof": 2
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.05,
+       "recall": 0.125,
+       "f1": 0.07142857142857142
+      },
+      "all": {
+       "precision": 0.20833333333333331,
+       "recall": 0.18333333333333335,
+       "f1": 0.19090909090909092
+      },
+      "compilation_rate": 1.0,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.5,
+      "failures": {
+       "none": 2,
+       "eof": 2
+      }
+     }
+    },
+    "lp_string": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0625,
+       "recall": 0.05,
+       "f1": 0.05555555555555555
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.25,
+      "failures": {
+       "eof": 1,
+       "compile_error": 2,
+       "none": 1
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0625,
+       "recall": 0.05,
+       "f1": 0.05555555555555555
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.25,
+      "failures": {
+       "eof": 1,
+       "compile_error": 2,
+       "none": 1
+      }
+     }
+    },
+    "count_array": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.5,
+      "truncated_but_compiled": 1,
+      "multi_file_parse_rate": 0.0,
+      "failures": {
+       "compile_error": 1,
+       "eof": 1,
+       "truncated": 2
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.5,
+      "truncated_but_compiled": 1,
+      "multi_file_parse_rate": 0.0,
+      "failures": {
+       "compile_error": 1,
+       "eof": 1,
+       "truncated": 2
+      }
+     }
+    },
+    "tlv_chunks": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.1875,
+       "recall": 0.040163156369081604,
+       "f1": 0.06400462962962963
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.5,
+      "failures": {
+       "none": 2,
+       "compile_error": 2
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.1875,
+       "recall": 0.040163156369081604,
+       "f1": 0.06400462962962963
+      },
+      "compilation_rate": 0.5,
+      "truncation_rate": 0.0,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.5,
+      "failures": {
+       "none": 2,
+       "compile_error": 2
+      }
+     }
+    },
+    "fixed_array": {
+     "pass@1": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "compilation_rate": 0.0,
+      "truncation_rate": 0.5,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.0,
+      "failures": {
+       "compile_error": 2,
+       "truncated": 2
+      }
+     },
+     "pass@3": {
+      "n": 4,
+      "earned": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "all": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "compilation_rate": 0.0,
+      "truncation_rate": 0.5,
+      "truncated_but_compiled": 0,
+      "multi_file_parse_rate": 0.0,
+      "failures": {
+       "compile_error": 2,
+       "truncated": 2
+      }
+     }
+    }
+   },
+   "prompt_tokens": {
+    "min": 4820,
+    "p95": 6609,
+    "max": 6622
+   },
+   "repairs_cut_short": 0
+  }
+ },
+ "harness_errors": 0,
+ "gate1": {
+  "better_variant": "xxd",
+  "earned_f1": 0.025,
+  "compilation_rate": 0.7,
+  "passed": false
+ },
+ "gate2": {
+  "p95_prompt_tokens": {
+   "xxd": 7462,
+   "compact": 6609
+  },
+  "passed": {
+   "xxd": true,
+   "compact": true
+  }
+ }
+}

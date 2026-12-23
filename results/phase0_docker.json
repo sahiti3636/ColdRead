@@ -1,0 +1,162 @@
+{
+  "environment": {
+    "python": "3.12.16 (main, Dec 19 2026, 03:11:14) [GCC 12.2.0]",
+    "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.36",
+    "ksc": "0.11",
+    "kaitaistruct": "0.11"
+  },
+  "checks": {
+    "ksc_version_pinned": true,
+    "runtime_version_pinned": true,
+    "alloc_100mb_allowed": true,
+    "alloc_1gb_is_oom": true,
+    "wall_clock_timeout": true,
+    "cpu_timeout": true,
+    "infinite_loop_grammar_killed": true,
+    "eof_recorded": true,
+    "bounds_recorded": true,
+    "substream_behaviour_known": true
+  },
+  "passed": true,
+  "sandbox": {
+    "baseline_vmsize_kb": {
+      "status": "ok",
+      "mechanism": "returned",
+      "value": 36276,
+      "detail": "",
+      "seconds": 0.04634575000000041
+    },
+    "alloc_100mb": {
+      "status": "ok",
+      "mechanism": "returned",
+      "value": 104857600,
+      "detail": "",
+      "seconds": 0.04447066700004143
+    },
+    "alloc_1gb": {
+      "status": "oom",
+      "mechanism": "MemoryError",
+      "value": null,
+      "detail": "",
+      "seconds": 0.03622708300008526
+    },
+    "spin_wall": {
+      "status": "timeout",
+      "mechanism": "wall_clock",
+      "value": null,
+      "detail": "",
+      "seconds": 3.010093293000068
+    },
+    "spin_cpu": {
+      "status": "timeout",
+      "mechanism": "SIGXCPU",
+      "value": null,
+      "detail": "",
+      "seconds": 5.007192793999934
+    },
+    "infinite_loop_grammar": {
+      "status": "oom",
+      "mechanism": "MemoryError",
+      "value": null,
+      "detail": "",
+      "seconds": 2.206895208999981
+    },
+    "eof_grammar": {
+      "status": "eof",
+      "mechanism": "EndOfStreamError",
+      "value": null,
+      "detail": "requested 2147483647 bytes, but only 3 bytes available",
+      "seconds": 0.0453295419999904
+    },
+    "bounds_grammar": {
+      "status": "bounds",
+      "mechanism": "ValidationNotEqualError",
+      "value": null,
+      "detail": "/seq/0: at pos 4: validation failed: not equal, expected b'\\x01\\x02\\x03\\x04', but got b'abcd'",
+      "seconds": 0.036183000000050924
+    }
+  },
+  "substream": {
+    "conclusion": "relative",
+    "inner_starts": {
+      "sized": 0,
+      "unsized": 10,
+      "items": [
+        0,
+        0
+      ]
+    },
+    "raw": {
+      "root": {
+        "magic": {
+          "start": 0,
+          "end": 4
+        },
+        "sized": {
+          "start": 4,
+          "end": 10
+        },
+        "unsized": {
+          "start": 10,
+          "end": 13
+        },
+        "items": {
+          "start": 13,
+          "arr": [
+            {
+              "start": 13,
+              "end": 17
+            },
+            {
+              "start": 17,
+              "end": 21
+            }
+          ],
+          "end": 21
+        }
+      },
+      "sized": {
+        "a": {
+          "start": 0,
+          "end": 1
+        },
+        "b": {
+          "start": 1,
+          "end": 3
+        }
+      },
+      "unsized": {
+        "a": {
+          "start": 10,
+          "end": 11
+        },
+        "b": {
+          "start": 11,
+          "end": 13
+        }
+      },
+      "items": [
+        {
+          "a": {
+            "start": 0,
+            "end": 1
+          },
+          "b": {
+            "start": 1,
+            "end": 3
+          }
+        },
+        {
+          "a": {
+            "start": 0,
+            "end": 1
+          },
+          "b": {
+            "start": 1,
+            "end": 3
+          }
+        }
+      ]
+    }
+  }
+}

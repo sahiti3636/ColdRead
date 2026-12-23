@@ -1,0 +1,385 @@
+{
+ "summary": {
+  "formats_sha256": "3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f",
+  "reason_free_meta": {
+   "answers": 20,
+   "compile_after_fix": 11,
+   "parse_all_after_fix": 4,
+   "failures_after_fix": {
+    "eof": 6,
+    "compile_error": 9,
+    "bounds": 1,
+    "none": 4
+   },
+   "earned_f1_after_fix": 0.048,
+   "all_f1_after_fix": 0.09012987012987013,
+   "analysis_links_length_to_file_size": 0,
+   "endian_right": 10,
+   "endian_stated": {
+    "le": 20
+   }
+  }
+ },
+ "rows": [
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0001",
+   "idiom": "fixed_header",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "eof",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": "eof",
+    "stderr": "/tmp/tmppz82qk2a/parser/grammar.ksy: /seq/2/id:\n\twarning: use `len_data` instead of `length`, given that it's only used as a byte size of `data` (see https://doc.kaitai.io/ksy_style_guide.html#attr-id)",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0002",
+   "idiom": "fixed_header",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": "eof",
+    "stderr": "",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0003",
+   "idiom": "fixed_header",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "truncated",
+   "truncated": true,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "rejected: 586 lines exceeds 500",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0004",
+   "idiom": "fixed_header",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "bounds",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": "bounds",
+    "stderr": "",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0005",
+   "idiom": "lp_string",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "grammar.ksy: /seq/2:\n\terror: 'size', 'size-eos' or 'terminator' must be specified",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0006",
+   "idiom": "lp_string",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": null,
+    "stderr": "",
+    "earned": 0.0,
+    "all": 0.2857142857142857
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0007",
+   "idiom": "lp_string",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": null,
+    "stderr": "",
+    "earned": 0.0,
+    "all": 0.2857142857142857
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0008",
+   "idiom": "lp_string",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": null,
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": null,
+    "stderr": "",
+    "earned": 0.0,
+    "all": 0.2857142857142857
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0009",
+   "idiom": "count_array",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "grammar.ksy: /seq/1:\n\terror: 'size', 'size-eos' or 'terminator' must be specified",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0010",
+   "idiom": "count_array",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "eof",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": "eof",
+    "stderr": "",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0011",
+   "idiom": "count_array",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "truncated",
+   "truncated": true,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "grammar.ksy:302:1:\n\terror: expected ',' or ']', but got <stream end>",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0012",
+   "idiom": "count_array",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "grammar.ksy: /types/fields/repeat:\n\terror: unknown key found, expected: doc, doc-ref, enums, instances, meta, params, seq, to-string, types",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0013",
+   "idiom": "tlv_chunks",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": "eof",
+    "stderr": "",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0014",
+   "idiom": "tlv_chunks",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "grammar.ksy: /seq/0/contents:\n\terror: unknown key found, expected: consume, doc, doc-ref, encoding, eos-error, id, if, include, pad-right, repeat, size, size-eos, terminator, type, valid",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0015",
+   "idiom": "tlv_chunks",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "grammar.ksy: /seq/2/size:\n\terror: unable to access 'eos' in unknown_binary_format context",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0016",
+   "idiom": "tlv_chunks",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "grammar.ksy: /seq/1/size:\n\terror: unable to access 'eos' in unknown_binary_format context",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0017",
+   "idiom": "fixed_array",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": "eof",
+    "stderr": "",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0018",
+   "idiom": "fixed_array",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": "eof",
+    "stderr": "/tmp/tmpw6i6k2vw/parser/grammar.ksy: /seq/1/id:\n\twarning: use `len_data` instead of `length`, given that it's only used as a byte size of `data` (see https://doc.kaitai.io/ksy_style_guide.html#attr-id)",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0019",
+   "idiom": "fixed_array",
+   "variant": "xxd",
+   "endian": "le",
+   "as_written": null,
+   "truncated": false,
+   "fixed": {
+    "compiled": true,
+    "failure": null,
+    "stderr": "",
+    "earned": 0.96,
+    "all": 0.9454545454545454
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  },
+  {
+   "prompt": "reason_free_meta",
+   "format": "fmt_0020",
+   "idiom": "fixed_array",
+   "variant": "xxd",
+   "endian": "be",
+   "as_written": "compile_error",
+   "truncated": false,
+   "fixed": {
+    "compiled": false,
+    "failure": "compile_error",
+    "stderr": "grammar.ksy: /seq/0/contents:\n\terror: unknown key found, expected: consume, doc, doc-ref, encoding, eos-error, id, if, include, pad-right, repeat, size, size-eos, terminator, type, valid",
+    "earned": 0.0,
+    "all": 0.0
+   },
+   "analysis_links_length_to_file_size": false,
+   "stated_endian": "le"
+  }
+ ]
+}

@@ -1,2 +1,2 @@
-bundle sha256: 549987928e19149c846b68e9ae3689b8a0a4980d12b6deb462decb7f39df6a32 (mode: develop_probe)
-kernel/run_pilot.py: 39864 bytes
+bundle sha256: df4fbb9146db3d6c15088e1b642de4229a76d48afcd3c33b0c67e486de75798f (mode: probe)
+kernel/run_pilot.py: 39848 bytes

@@ -84,3 +84,8 @@ Ten first attempts per wording, `xxd`.
 The same scripted fix will be applied to the scored answers and reported as a diagnostic. The decision uses F1 as
 written. If F1 as written is < 0.05 but at least 0.05 after the fix, the result is labelled **"limited by syntax"** and
 goes to Sahiti before LoRA starts.
+
+## Scored probe (kernel version 8): result
+Earned F1 0.048 at pass@1, 0 with enumerating answers set to 0, and 0.048 after the scripted syntax fix. By the rule:
+**no reasoning in the protocol, recorded as a limitation, move to LoRA.** Neither label applies. Details in
+`pilot_report.md`.

@@ -5,6 +5,9 @@ Question: can Qwen2.5-Coder-7B-Instruct, prompted only, recover the structure of
 **Answer: no, not in this setup.** Two scored runs on the same 20 formats, both on 2026-12-23. Run 1's prompt was
 flawed, so it was repeated once with a repaired prompt. The second run also scored near zero, and that is the finding.
 
+**Should the model reason first? No.** A separate probe of that protocol choice scored 0.048, under the 0.05 line fixed
+in advance, with all credit from one accidental match. See "Reasoning probe". The next step is LoRA.
+
 ## Decision
 
 | Gate | Requirement | Run 1 (original prompt) | Run 2 (repaired prompt) |
@@ -91,6 +94,64 @@ With copying gone and most `xxd` grammars compiling, the failure is no longer ma
 6. **Truncation hides nothing.** The 9 truncated answers list numbered fields until the token limit. Scored as if the
    limit did not exist, all 9 still get 0, because none parses all the samples.
 
+## Reasoning probe: should the model analyse before it answers?
+A protocol variable for every arm, not a third attempt at prompt-only. Same model and 20 formats, `xxd` only. Two
+changes from run 2: the reply instruction asks for an analysis and then the grammar in one block, and the token limit is
+3,072 instead of 1,024. Rules and prompt were committed first: `probe_notes.md`, `frozen_probe_prompt.md`. One probe only.
+
+### Decision
+| Pre-registered rule | Measured | Outcome |
+|---|---|---|
+| >= 0.20: reasoning everywhere. 0.05-0.20: decide then. **< 0.05: no reasoning, go to LoRA** | earned F1 **0.048** | **No reasoning in the protocol** |
+
+| First attempts, `xxd` | Run 2, grammar only | Probe, analysis first |
+|---|---|---|
+| Compile | 14/20 | **5/20** |
+| Parse all 8 samples | 8/20 | 2/20 |
+| Truncated | 5/20 | 2/20 |
+| Copied from the prompt | 0 | 0 |
+| Earned precision / recall | 0.025 / 0.025 | 0.046 / 0.050 |
+| **Earned F1, pass@1** | **0.025** | **0.048** |
+| Earned F1 with enumerating answers set to 0 | 0.025 (worked out afterwards) | **0** |
+| Earned F1, pass@3 | 0.025 | 0.048 |
+| All-leaf F1, pass@1 | 0.153 | 0.062 |
+
+By idiom, earned F1 is 0.240 on `fixed_array` and 0 on the other four. p95 prompt length is 7,523 tokens (maximum
+8,105, again on one prompt over 8,000).
+
+### The score is close to the line, so here is where it comes from
+One answer, `fmt_0019`, scored 0.96. The other 19 scored 0. On 20 formats, one perfect answer alone would give 0.05.
+That answer is an accidental match, not recovered structure:
+- It lists 26 single-byte fields in a row and then the rest of the file. The true layout from the same point is 26
+  bytes of one-byte fields (two of them really the file length) and then the blob, so the list happens to stop in the
+  right place.
+- Its own analysis disagrees with its grammar. The names (`byte_5`, `byte_8`, ... `byte_80`) say every third byte, but
+  the grammar puts them next to each other.
+- The model did pick up the every-third-byte pattern shown in the variance mask, but misread it. It gives the "constant"
+  bytes the values 00, 01, 05 and 07, which are mostly the varying `status` field. The real constant, `d7`, is never
+  mentioned. It also continues the pattern to byte 78, although it ends at byte 27.
+- It never says there are records, and misses the file length.
+
+It meets the definition of an enumerating answer that was fixed in advance. This is the known weakness of the metric
+on record formats, shown by a real answer.
+
+### Why reasoning did not help
+- **The analyses are descriptions, not deductions.** They mostly restate the variance mask: the first four bytes are
+  constant, the rest varies. None of the 20 links a field to the size of the file.
+- **Byte order is still not inferred.** All 20 say little-endian. Half are big-endian.
+- **Grammars got worse.** With an analysis between the worked example and the answer, compile rate fell from 70% to 25%.
+  The commonest error is the non-existent `type: bytes`, in 6 of the 15 that failed.
+- **Syntax is not hiding structure.** With those mistakes fixed by script (a diagnostic announced in advance), 11 of 20
+  compile and 4 parse every sample, but earned F1 stays at 0.048. The "limited by syntax" label does not apply.
+- **Length was not the limit.** 2 of 20 answers were cut off, and the average answer used 738 of 3,072 tokens.
+
+### Limits
+- One wording, one model, greedy decoding, `xxd` only. Larger or reasoning-trained models may behave differently.
+- The analysis and the longer limit changed together, so their effects cannot be separated.
+- The prompt compiled only 3 of 10 answers in development. It was used anyway, as the rules required, because no pushes
+  remained.
+- **Recorded limitation for the full study:** all arms answer without visible reasoning.
+
 ## Which rendering is better? Still open
 Run 2 leans towards `xxd` on compiling (14 against 10) and parsing (8 against 5). But all earned credit in both layouts
 comes from the same field of the same format, so there is **no evidence about which layout helps a model find
@@ -102,14 +163,18 @@ layouts fit in context.
   a familiar-looking header instead of reading the bytes.
 - **Not shown:** that all 7B models, or larger ones, would fail. This is one model, one final prompt, greedy decoding
   and 4 formats per idiom.
-- **Not tested:** letting the model reason before answering. Both prompts asked for the grammar and nothing else.
+- **Tested separately:** letting the model reason first did not help. See "Reasoning probe".
 
-## For the redesign (not started, a decision for Sahiti)
-- **Prompt-only is a floor near zero** for this model. In the full study it would tell little apart on its own.
-- **Any prompt used by another arm should be checked for copying.** Few-shot and RAG arms put whole grammars in the
-  prompt, which is what caused the copying in run 1.
-- **Add a blind-template baseline** beside the enumerated-`u1` one. Together they cover both ways the model guesses.
-- **Open question:** whether the full study should allow reasoning before the grammar.
+## For the full study
+- **Protocol:** no reasoning before the grammar, in any arm.
+- **Copying gate, now permanent:** an arm where more than 5% of first answers contain three or more tell-tale strings
+  from its prompt gets no reported score. The code withholds it. Run 1 would have been withheld. Few-shot and RAG arms
+  need strings taken from each example they show.
+- **Blind-template baseline, now permanent:** magic, `u1`, `u1`, rest. Earned F1 0, all-leaf F1 0.121.
+- **LoRA must beat the enumerated-`u1` floor, not just prompt-only.** That floor is 0.267 overall and 0.874 on
+  `count_array`, while prompt-only is 0.025. A trained model that learned to list bytes would look like a success. Report
+  every arm per idiom and with enumerating answers set to 0.
+- LoRA is outside the current brief (section 2), so it needs an updated brief before any code is written.
 
 ## Checks
 - Kaggle regenerated the same 20 formats in both runs, and in run 2 rescored the ground truth (1.0) and the baselines
@@ -120,7 +185,9 @@ layouts fit in context.
 - No answer in either run used `instances` or `process`.
 - Raw data: `kaggle_v4/` (run 1), `kaggle_v5/` (development), `kaggle_v6/` (run 2). Diagnostics:
   `pilot_diagnostics.json`, `rerun_diagnostics.json`.
-- Pushes: 7 of the 9 allowed, counting one rejected attempt.
+- Probe: `kaggle_v7/` (development), `kaggle_v8/` (scored). Diagnostics: `probe_dev_diagnostics.json`,
+  `probe_diagnostics.json`. Same formats hash, no crashes in our own code, and the recorded prompt matches the frozen one.
+- Pushes: all 9 allowed, counting one rejected attempt.
 
 ## Known limits of the metric
 - **Enumerated bytes:** Boundary F1 cannot separate enumerated `u1` fields from correct structure on record idioms.
@@ -138,7 +205,7 @@ layouts fit in context.
 
 ## Setup
 Qwen2.5-Coder-7B-Instruct, `qwen-lm/qwen2.5-coder/transformers/7b-instruct/1`, weights matching HF revision
-`c03e6d358207e414f1eca0bb1891e29f1db0e242`; float16 on 2x T4; greedy decoding; seed 20261223; 1,024 new tokens.
-Python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, accelerate 1.15.0, `ksc` 0.11, `kaitaistruct` 0.11,
+`c03e6d358207e414f1eca0bb1891e29f1db0e242`; float16 on 2x T4; greedy decoding; seed 20261223; 1,024 new tokens
+(3,072 in the probe). Python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, accelerate 1.15.0, `ksc` 0.11, `kaitaistruct` 0.11,
 Kaggle CLI 2.0.0. Same setup and formats for both runs. Formats hash `3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f`. The pilot
-step took 86 minutes in run 1 and 53 in run 2.
+step took 86 minutes in run 1, 53 in run 2 and 43 in the probe.

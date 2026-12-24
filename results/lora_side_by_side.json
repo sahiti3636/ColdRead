@@ -1,0 +1,119 @@
+{
+ "exact_matches": {
+  "frozen": {
+   "yes": 16,
+   "of": 20
+  },
+  "varied": {
+   "yes": 2,
+   "of": 20
+  }
+ },
+ "by_idiom": {
+  "fixed_header": {
+   "frozen": 0,
+   "varied": 0
+  },
+  "lp_string": {
+   "frozen": 4,
+   "varied": 2
+  },
+  "count_array": {
+   "frozen": 4,
+   "varied": 0
+  },
+  "tlv_chunks": {
+   "frozen": 4,
+   "varied": 0
+  },
+  "fixed_array": {
+   "frozen": 4,
+   "varied": 0
+  }
+ },
+ "per_format": {
+  "fixed_header": {
+   "frozen": {
+    "fmt_0001": false,
+    "fmt_0002": false,
+    "fmt_0003": false,
+    "fmt_0004": false
+   },
+   "varied": {
+    "var_0001": false,
+    "var_0002": false,
+    "var_0003": false,
+    "var_0004": false
+   }
+  },
+  "lp_string": {
+   "frozen": {
+    "fmt_0005": true,
+    "fmt_0006": true,
+    "fmt_0007": true,
+    "fmt_0008": true
+   },
+   "varied": {
+    "var_0005": true,
+    "var_0006": false,
+    "var_0007": true,
+    "var_0008": false
+   }
+  },
+  "count_array": {
+   "frozen": {
+    "fmt_0009": true,
+    "fmt_0010": true,
+    "fmt_0011": true,
+    "fmt_0012": true
+   },
+   "varied": {
+    "var_0009": false,
+    "var_0010": false,
+    "var_0011": false,
+    "var_0012": false
+   }
+  },
+  "tlv_chunks": {
+   "frozen": {
+    "fmt_0013": true,
+    "fmt_0014": true,
+    "fmt_0015": true,
+    "fmt_0016": true
+   },
+   "varied": {
+    "var_0013": false,
+    "var_0014": false,
+    "var_0015": false,
+    "var_0016": false
+   }
+  },
+  "fixed_array": {
+   "frozen": {
+    "fmt_0017": true,
+    "fmt_0018": true,
+    "fmt_0019": true,
+    "fmt_0020": true
+   },
+   "varied": {
+    "var_0017": false,
+    "var_0018": false,
+    "var_0019": false,
+    "var_0020": false
+   }
+  }
+ },
+ "varied_band": "no evidence",
+ "payload_size": {
+  "frozen": {
+   "formats_with_it": 3,
+   "placed": 2,
+   "invented_where_absent": 1
+  },
+  "varied": {
+   "formats_with_it": 2,
+   "placed": 1,
+   "invented_where_absent": 2
+  }
+ }
+}

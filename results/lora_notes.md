@@ -145,3 +145,74 @@ weight in the verdict.
 between the sets, while the per-idiom one drops from 0.874 to 0.618. The varied set therefore breaks per-idiom
 memorisation, not one global template. The shared 6-byte prefix contributes only by lining up the fields after it: the
 magic and file length themselves are excluded from earned F1.
+
+## Result (version 10, 2026-12-24)
+
+**By the rules above: the varied-set band is "no evidence" of real structure reading. Endianness is learned.**
+
+The run was clean: 1,200 of 1,200 steps, none skipped, not stopped early, 7.8 hours of training, no harness errors, no
+copied answers. Mean loss was 0.289 over the first 100 steps and 0.046 over the last 100.
+
+| First attempts, `xxd` | Prompt-only (frozen) | LoRA, frozen 20 | LoRA, varied 20 |
+|---|---|---|---|
+| **Earned F1, byte listings set to 0** | 0.025 | **0.935** | **0.575** |
+| Raw earned F1 | 0.025 | 0.935 | 0.575 |
+| Best single memorised layout (necessary bar) | | 0.321 | 0.339 |
+| Best memorised layout per idiom | | 0.874 | 0.618 |
+| **Exact structure** | 0/20 | **16/20** | **2/20** |
+| Endianness | 10/20 (always `le`) | 20/20 | 20/20 |
+| Record widths | 0/8 | 8/8 | 6/8 |
+| Record count | 0/4 | 4/4 | 3/4 |
+| Header field order | n/a | 0/4 | 0/4 |
+| Compile / truncated / parse all 8 | 14 / 5 / 8 | 20 / 0 / 20 | 20 / 0 / 19 |
+| Byte-listing answers | 7/20, all scoring 0 | 0/20 | 0/20 |
+
+Pass@3 equals pass@1 on both sets: every first answer compiled, so there was nothing to repair.
+
+### Exact matches side by side, with earned F1
+
+| Idiom | Exact, frozen | Exact, varied | F1, frozen | F1, varied |
+|---|---|---|---|---|
+| fixed_header | 0/4 | 0/4 | 0.676 | 0.393 |
+| lp_string | 4/4 | 2/4 (`var_0005`, `var_0007`) | 1.0 | 0.667 |
+| count_array | 4/4 | 0/4 | 1.0 | 0.843 |
+| tlv_chunks | 4/4 | 0/4 | 1.0 | 0.107 |
+| fixed_array | 4/4 | 0/4 | 1.0 | 0.865 |
+
+Per format: `lora_side_by_side.json`. All 16 frozen matches are layouts that occur in training. The two frozen formats whose
+layouts do not (`fmt_0001`, `fmt_0002`) are both wrong.
+
+### Reading it
+
+- **Exact matches, varied:** 2, from one idiom. The band needs at least 3 from 2 idioms to be even suggestive.
+- **F1, varied:** 0.575 beats the necessary 0.339 but not 0.618, so a per-idiom memoriser could have scored it.
+- **F1, frozen:** 0.935 clears 0.20 and 0.321, and also 0.874. The model therefore does more than pick an idiom: it
+  chooses the right record width and count for each file. It is still choosing among layouts it has seen.
+- **Endianness:** 20/20 on both sets, against 15 needed. A memorised layout cannot supply this. The cue may be simple,
+  though: every file is at most 400 bytes, so the high byte of the length field is always 0 or 1.
+- **Expression use:** other uses 12/12 frozen, 8/12 varied. Blob sizing 0/13 on both, as expected, and uninformative.
+- **`payload_size`** (raw counts, no weight): placed 2 of 3 frozen, 1 of 2 varied. Invented once on frozen and
+  twice on varied.
+
+### Noticed after seeing the answers: exploratory, does not change the verdict
+
+- **On 5 varied formats the model beat every training layout.** They are `var_0005`, `0007`, `0012`, `0018` and `0020`, from three
+  idioms. It scored 1.0; the best of all 116 training layouts, given the right byte order, scores 0.66 to 0.77
+  (`recall_ceiling_varied.json`). It put a `version` byte before the string length, and used a 4-byte `reading` inside
+  records. Neither combination occurs in training, though each piece does.
+- **It also recites when the bytes disagree.** In all 7 varied arrays where it found the records, it named the fields
+  `marker, reading, status`, the training order. No varied format has that order. Boundary F1 cannot see this, and
+  exact structure can. In `tlv_chunks`, all four varied formats failed.
+- **Overall it is below that ceiling:** 0.575 against 0.708 for the best training layout picked per format with the
+  answers in hand.
+
+This suggests limited recombination of known pieces. It is a hypothesis for a new, pre-registered test on fresh formats.
+It cannot count as confirmation, because the measure was chosen after reading these answers.
+
+### Limits
+
+4 formats per idiom, one training run, one seed, `xxd` only. The 0.618 bar used only the six most common header layouts, so
+it is slightly low.
+
+Raw files: `kaggle_v10/`. Adapter: 161 MB, not committed, SHA-256
+`1e0abf858c2423fd1a51ea327ef49f96fa5c28265813a1c7ffe35fc52d5afb58`.

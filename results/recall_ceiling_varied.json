@@ -1,0 +1,128 @@
+{
+ "python": "3.13.18 (main, Dec 19 2026, 03:11:56) [GCC 12.2.0]",
+ "layouts": 116,
+ "rows": [
+  {
+   "format": "var_0001",
+   "idiom": "fixed_header",
+   "model_f1": 0.3333333333333333,
+   "best_training_layout_f1": 1.0
+  },
+  {
+   "format": "var_0002",
+   "idiom": "fixed_header",
+   "model_f1": 0.6666666666666666,
+   "best_training_layout_f1": 1.0
+  },
+  {
+   "format": "var_0003",
+   "idiom": "fixed_header",
+   "model_f1": 0.0,
+   "best_training_layout_f1": 0.75
+  },
+  {
+   "format": "var_0004",
+   "idiom": "fixed_header",
+   "model_f1": 0.5714285714285714,
+   "best_training_layout_f1": 1.0
+  },
+  {
+   "format": "var_0005",
+   "idiom": "lp_string",
+   "model_f1": 1.0,
+   "best_training_layout_f1": 0.6666666666666666
+  },
+  {
+   "format": "var_0006",
+   "idiom": "lp_string",
+   "model_f1": 0.3333333333333333,
+   "best_training_layout_f1": 0.6666666666666666
+  },
+  {
+   "format": "var_0007",
+   "idiom": "lp_string",
+   "model_f1": 1.0,
+   "best_training_layout_f1": 0.6666666666666666
+  },
+  {
+   "format": "var_0008",
+   "idiom": "lp_string",
+   "model_f1": 0.3333333333333333,
+   "best_training_layout_f1": 0.6666666666666666
+  },
+  {
+   "format": "var_0009",
+   "idiom": "count_array",
+   "model_f1": 1.0,
+   "best_training_layout_f1": 1.0
+  },
+  {
+   "format": "var_0010",
+   "idiom": "count_array",
+   "model_f1": 0.3730951586025131,
+   "best_training_layout_f1": 0.825534454921685
+  },
+  {
+   "format": "var_0011",
+   "idiom": "count_array",
+   "model_f1": 1.0,
+   "best_training_layout_f1": 1.0
+  },
+  {
+   "format": "var_0012",
+   "idiom": "count_array",
+   "model_f1": 1.0,
+   "best_training_layout_f1": 0.6627700657090215
+  },
+  {
+   "format": "var_0013",
+   "idiom": "tlv_chunks",
+   "model_f1": 0.13312102078376295,
+   "best_training_layout_f1": 0.19248043623043623
+  },
+  {
+   "format": "var_0014",
+   "idiom": "tlv_chunks",
+   "model_f1": 0.15352725358192826,
+   "best_training_layout_f1": 0.2200892857142857
+  },
+  {
+   "format": "var_0015",
+   "idiom": "tlv_chunks",
+   "model_f1": 0.13974260422573268,
+   "best_training_layout_f1": 0.20146520146520147
+  },
+  {
+   "format": "var_0016",
+   "idiom": "tlv_chunks",
+   "model_f1": 0.0,
+   "best_training_layout_f1": 0.16307703657008568
+  },
+  {
+   "format": "var_0017",
+   "idiom": "fixed_array",
+   "model_f1": 0.46153846153846156,
+   "best_training_layout_f1": 1.0
+  },
+  {
+   "format": "var_0018",
+   "idiom": "fixed_array",
+   "model_f1": 1.0,
+   "best_training_layout_f1": 0.7741935483870968
+  },
+  {
+   "format": "var_0019",
+   "idiom": "fixed_array",
+   "model_f1": 1.0,
+   "best_training_layout_f1": 1.0
+  },
+  {
+   "format": "var_0020",
+   "idiom": "fixed_array",
+   "model_f1": 1.0,
+   "best_training_layout_f1": 0.7058823529411765
+  }
+ ],
+ "mean_model": 0.5749559868413818,
+ "mean_ceiling": 0.7081079524302828
+}

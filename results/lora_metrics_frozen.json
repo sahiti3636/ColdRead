@@ -1,0 +1,621 @@
+{
+ "set": "frozen",
+ "runs": "results/kaggle_v10/lora_frozen_runs.jsonl",
+ "overall": {
+  "exact_structure": {
+   "yes": 16,
+   "of": 20
+  },
+  "endian_correct": {
+   "yes": 20,
+   "of": 20
+  },
+  "says_little_endian": {
+   "yes": 10,
+   "of": 20
+  },
+  "record_widths": {
+   "yes": 8,
+   "of": 8
+  },
+  "record_count": {
+   "yes": 4,
+   "of": 4
+  },
+  "header_layout": {
+   "yes": 0,
+   "of": 4
+  },
+  "sizes_blob_from_length_and_parses": {
+   "yes": 0,
+   "of": 13
+  },
+  "other_expression_and_parses": {
+   "yes": 12,
+   "of": 12
+  },
+  "payload_size_placed": {
+   "yes": 2,
+   "of": 3
+  },
+  "payload_size_invented": {
+   "yes": 1,
+   "of": 17
+  }
+ },
+ "by_idiom": {
+  "fixed_header": {
+   "exact_structure": {
+    "yes": 0,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 4,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 2,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 0,
+    "of": 0
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 0
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 4
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "other_expression_and_parses": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_placed": {
+    "yes": 2,
+    "of": 3
+   },
+   "payload_size_invented": {
+    "yes": 1,
+    "of": 1
+   }
+  },
+  "lp_string": {
+   "exact_structure": {
+    "yes": 4,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 4,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 2,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 0,
+    "of": 0
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 0
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 0
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "other_expression_and_parses": {
+    "yes": 4,
+    "of": 4
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 4
+   }
+  },
+  "count_array": {
+   "exact_structure": {
+    "yes": 4,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 4,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 2,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 4,
+    "of": 4
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 0
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 0
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 1
+   },
+   "other_expression_and_parses": {
+    "yes": 4,
+    "of": 4
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 4
+   }
+  },
+  "tlv_chunks": {
+   "exact_structure": {
+    "yes": 4,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 4,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 2,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 0,
+    "of": 0
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 0
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 0
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 0
+   },
+   "other_expression_and_parses": {
+    "yes": 4,
+    "of": 4
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 4
+   }
+  },
+  "fixed_array": {
+   "exact_structure": {
+    "yes": 4,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 4,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 2,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 4,
+    "of": 4
+   },
+   "record_count": {
+    "yes": 4,
+    "of": 4
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 0
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "other_expression_and_parses": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 4
+   }
+  }
+ },
+ "distinct_answers": 11,
+ "rows": [
+  {
+   "format": "fmt_0001",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "earned_f1": 0.75,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"value\"]], \"u4\", false], [[[\"id\", \"version\"]], \"u1\", false], [[[\"id\", \"flags\"]], \"u2\", false], [[[\"id\", \"payload_size\"]], \"u2\", false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": false,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": true
+  },
+  {
+   "format": "fmt_0002",
+   "idiom": "fixed_header",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"payload_size\"]], \"u2\", false], [[[\"id\", \"kind\"]], \"u1\", false], [[[\"id\", \"version\"]], \"u1\", false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": false,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": true,
+   "payload_size_invented": null
+  },
+  {
+   "format": "fmt_0003",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "earned_f1": 0.6666666666666666,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"payload_size\"]], \"u2\", false], [[[\"id\", \"flags\"]], \"u2\", false], [[[\"id\", \"kind\"]], \"u1\", false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": false,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": true,
+   "payload_size_invented": null
+  },
+  {
+   "format": "fmt_0004",
+   "idiom": "fixed_header",
+   "endian": "be",
+   "earned_f1": 0.2857142857142857,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"version\"]], \"u1\", false], [[[\"id\", \"flags\"]], \"u2\", false], [[[\"id\", \"payload_size\"]], \"u2\", false], [[[\"id\", \"kind\"]], \"u1\", false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": false,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": false,
+   "payload_size_invented": null
+  },
+  {
+   "format": "fmt_0005",
+   "idiom": "lp_string",
+   "endian": "le",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"name_len\"]], \"u1\", false], [[[\"encoding\", \"ASCII\"], [\"id\", \"name\"], [\"size\", \"name_len\"]], \"str\", false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0006",
+   "idiom": "lp_string",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"name_len\"]], \"u1\", false], [[[\"encoding\", \"ASCII\"], [\"id\", \"name\"], [\"size\", \"name_len\"]], \"str\", false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0007",
+   "idiom": "lp_string",
+   "endian": "le",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"name_len\"]], \"u1\", false], [[[\"encoding\", \"ASCII\"], [\"id\", \"name\"], [\"size\", \"name_len\"]], \"str\", false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0008",
+   "idiom": "lp_string",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"name_len\"]], \"u1\", false], [[[\"encoding\", \"ASCII\"], [\"id\", \"name\"], [\"size\", \"name_len\"]], \"str\", false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0009",
+   "idiom": "count_array",
+   "endian": "le",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"num_records\"]], \"u1\", false], [[[\"id\", \"records\"], [\"repeat\", \"expr\"], [\"repeat-expr\", \"num_records\"]], [[[[\"id\", \"marker\"]], \"u1\", false], [[[\"id\", \"reading\"]], \"u1\", false], [[[\"id\", \"status\"]], \"u1\", false]], false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": true,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0010",
+   "idiom": "count_array",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"num_records\"]], \"u1\", false], [[[\"id\", \"records\"], [\"repeat\", \"expr\"], [\"repeat-expr\", \"num_records\"]], [[[[\"id\", \"marker\"]], \"u1\", false], [[[\"id\", \"reading\"]], \"u1\", false], [[[\"id\", \"status\"]], \"u1\", false]], false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": true,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0011",
+   "idiom": "count_array",
+   "endian": "le",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"num_records\"]], \"u1\", false], [[[\"id\", \"records\"], [\"repeat\", \"expr\"], [\"repeat-expr\", \"num_records\"]], [[[[\"id\", \"marker\"]], \"u1\", false], [[[\"id\", \"reading\"]], \"u2\", false], [[[\"id\", \"status\"]], \"u1\", false]], false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": true,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0012",
+   "idiom": "count_array",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"num_records\"]], \"u1\", false], [[[\"id\", \"records\"], [\"repeat\", \"expr\"], [\"repeat-expr\", \"num_records\"]], [[[[\"id\", \"marker\"]], \"u1\", false], [[[\"id\", \"reading\"]], \"u1\", false], [[[\"id\", \"status\"]], \"u1\", false]], false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": true,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0013",
+   "idiom": "tlv_chunks",
+   "endian": "le",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"chunks\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"tag\"]], \"u1\", false], [[[\"id\", \"len\"]], \"u1\", false], [[[\"id\", \"payload\"], [\"size\", \"len\"]], \"None\", false]], false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0014",
+   "idiom": "tlv_chunks",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"chunks\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"tag\"]], \"u1\", false], [[[\"id\", \"len\"]], \"u1\", false], [[[\"id\", \"payload\"], [\"size\", \"len\"]], \"None\", false]], false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0015",
+   "idiom": "tlv_chunks",
+   "endian": "le",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"chunks\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"tag\"]], \"u1\", false], [[[\"id\", \"len\"]], \"u1\", false], [[[\"id\", \"payload\"], [\"size\", \"len\"]], \"None\", false]], false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0016",
+   "idiom": "tlv_chunks",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"chunks\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"tag\"]], \"u1\", false], [[[\"id\", \"len\"]], \"u1\", false], [[[\"id\", \"payload\"], [\"size\", \"len\"]], \"None\", false]], false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": true,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0017",
+   "idiom": "fixed_array",
+   "endian": "le",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"records\"], [\"repeat\", \"expr\"], [\"repeat-expr\", \"6\"]], [[[[\"id\", \"marker\"]], \"u1\", false], [[[\"id\", \"reading\"]], \"u1\", false], [[[\"id\", \"status\"]], \"u1\", false]], false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": true,
+   "record_count": true,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0018",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"records\"], [\"repeat\", \"expr\"], [\"repeat-expr\", \"7\"]], [[[[\"id\", \"marker\"]], \"u1\", false], [[[\"id\", \"reading\"]], \"u1\", false], [[[\"id\", \"status\"]], \"u1\", false]], false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": true,
+   "record_count": true,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0019",
+   "idiom": "fixed_array",
+   "endian": "le",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"records\"], [\"repeat\", \"expr\"], [\"repeat-expr\", \"8\"]], [[[[\"id\", \"marker\"]], \"u1\", false], [[[\"id\", \"reading\"]], \"u1\", false], [[[\"id\", \"status\"]], \"u1\", false]], false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": true,
+   "record_count": true,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0020",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "earned_f1": 1.0,
+   "byte_listing": false,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"file_len\"]], \"u2\", false], [[[\"id\", \"records\"], [\"repeat\", \"expr\"], [\"repeat-expr\", \"7\"]], [[[[\"id\", \"marker\"]], \"u1\", false], [[[\"id\", \"reading\"]], \"u1\", false], [[[\"id\", \"status\"]], \"u1\", false]], false], [[[\"id\", \"blob\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": true,
+   "endian_correct": true,
+   "says_little_endian": false,
+   "record_widths": true,
+   "record_count": true,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  }
+ ]
+}

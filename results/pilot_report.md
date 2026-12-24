@@ -1,12 +1,16 @@
 # Cold Read pilot report
 
-Question: can Qwen2.5-Coder-7B-Instruct, prompted only, recover the structure of a binary format it has never seen?
+Question: can Qwen2.5-Coder-7B-Instruct recover the structure of a binary format it has never seen?
 
-**Answer: no, not in this setup.** Two scored runs on the same 20 formats, both on 2026-12-23. Run 1's prompt was
+**Prompted only: no, not in this setup.** Two scored runs on the same 20 formats, both on 2026-12-23. Run 1's prompt was
 flawed, so it was repeated once with a repaired prompt. The second run also scored near zero, and that is the finding.
 
 **Should the model reason first? No.** A separate probe of that protocol choice scored 0.048, under the 0.05 line fixed
-in advance, with all credit from one accidental match. See "Reasoning probe". The next step is LoRA.
+in advance, with all credit from one accidental match. See "Reasoning probe".
+
+**Can LoRA training teach it? Not shown, by the rules fixed in advance.** The trained model scores 0.935 on the
+same 20 formats, but 18 of those have layouts it saw in training. On 20 formats with new layouts it gets 2 exactly right.
+It did learn byte order. See "LoRA arm".
 
 ## Decision
 
@@ -152,6 +156,25 @@ on record formats, shown by a real answer.
   remained.
 - **Recorded limitation for the full study:** all arms answer without visible reasoning.
 
+## LoRA arm (Gate 3)
+Trained on 600 generated formats for 2 epochs, then scored on the frozen 20 and on 20 varied formats whose layouts never
+occur in training. Full rules, all fixed before any score existed, and full results: `lora_notes.md`.
+
+| First attempts, `xxd` | Prompt-only | LoRA, frozen 20 | LoRA, varied 20 |
+|---|---|---|---|
+| Earned F1, byte listings set to 0 | 0.025 | 0.935 | 0.575 |
+| Best memorised layout per idiom | | 0.874 | 0.618 |
+| **Exact structure** | 0/20 | **16/20** | **2/20, one idiom** |
+| Endianness | 10/20 | 20/20 | 20/20 |
+
+- **The 0.20 gate is cleared, but it was agreed beforehand that this is necessary and not sufficient.** One memorised
+  grammar scores 0.321.
+- **The verdict rests on exact structure on the varied set: "no evidence" of real structure reading.** That band applies
+  below 3 matches from 2 idioms.
+- **Byte order was learned,** on both sets. Prompt-only always answered little-endian.
+- **Exploratory only:** on 5 varied formats the model beat every training layout by combining familiar pieces in new ways.
+  This was noticed after the fact and needs its own pre-registered test.
+
 ## Which rendering is better? Still open
 Run 2 leans towards `xxd` on compiling (14 against 10) and parsing (8 against 5). But all earned credit in both layouts
 comes from the same field of the same format, so there is **no evidence about which layout helps a model find
@@ -174,7 +197,7 @@ layouts fit in context.
 - **LoRA must beat the enumerated-`u1` floor, not just prompt-only.** That floor is 0.267 overall and 0.874 on
   `count_array`, while prompt-only is 0.025. A trained model that learned to list bytes would look like a success. Report
   every arm per idiom and with enumerating answers set to 0.
-- LoRA is outside the current brief (section 2), so it needs an updated brief before any code is written.
+- **Every trained arm needs a varied set.** On the frozen formats alone, this run would have looked like a near-perfect result.
 
 ## Checks
 - Kaggle regenerated the same 20 formats in both runs, and in run 2 rescored the ground truth (1.0) and the baselines

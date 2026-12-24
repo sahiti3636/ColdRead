@@ -17,3 +17,4 @@ venv/
 .env
 .DS_Store
 adapters/
+kernel_recombination/run_pilot.py

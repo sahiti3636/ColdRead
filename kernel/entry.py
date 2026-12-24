@@ -203,6 +203,50 @@ def lora_varied():
     return score_lora("/tmp/varied", "varied")
 
 
+def adapter_arrived():
+    """The adapter saved by the training kernel, read through `kernel_sources`."""
+    global ADAPTER
+    hits = sorted(Path("/kaggle/input").rglob("adapter_model.safetensors"))
+    if len(hits) != 1:
+        raise RuntimeError(f"expected one adapter, found {hits}")
+    found = hashlib.sha256(hits[0].read_bytes()).hexdigest()
+    if found != coldread.ADAPTER_SHA256:
+        raise RuntimeError(f"wrong adapter: {found}")
+    ADAPTER = hits[0].parents[1]
+    return {"path": str(hits[0]), "sha256": found}
+
+
+def recombination_formats():
+    return fresh_python("coldread.recombine")
+
+
+def score_first_attempts(name: str):
+    """No repairs: in version 10 every first answer compiled, so they had nothing to do."""
+    from collections import Counter
+
+    from coldread.pilot import run_pilot
+
+    runs = run_pilot(tuned_model(), Path("/tmp/recombination") / name, OUT.parent / f"recombination_{name}_runs.jsonl",
+                     float("-inf"), variants=("xxd",))
+    first = [r["attempts"][0] for r in runs]
+    failures = Counter(a["failure"] or "none" for a in first)
+    if failures["harness_error"]:
+        raise RuntimeError(f"{failures['harness_error']} attempts crashed in our own code")
+    return {"answers": len(first), "failures": dict(failures), "prompt_tokens": sorted(a["prompt_tokens"] for a in first)}
+
+
+def arm_b():
+    return score_first_attempts("arm_b")
+
+
+def arm_a():
+    return score_first_attempts("arm_a")
+
+
+def part1():
+    return score_first_attempts("part1")
+
+
 def lora_smoke():
     """20 steps on 20 training formats (brief 11.3). Touches no scored format."""
     import peft
@@ -374,15 +418,17 @@ def main(bundle_sha256: str, mode: str) -> None:
         "lora_smoke": [install, linux_checks, formats, train_formats, gpus, model_checksums, lora_smoke],
         "lora": [install, linux_checks, formats, train_formats_quick, varied_formats, acceptance, gpus,
                  model_checksums, lora_train, lora_frozen, lora_varied],
+        "lora_recombination": [install, adapter_arrived, linux_checks, formats, recombination_formats, acceptance, gpus,
+                               model_checksums, arm_b, arm_a, part1],
         "probe": [install, linux_checks, formats, acceptance, gpus, model_checksums, probe],
     }[mode]
     for func in plan:
-        # Each step relies on the ones before it, except that the two LoRA scorings are independent.
-        if not step(func.__name__, func) and func is not lora_frozen:
+        # Each step relies on the ones before it, except that the scorings of different sets are independent.
+        if not step(func.__name__, func) and func not in (lora_frozen, arm_b, arm_a):
             break
     expected = {func.__name__ for func in plan}
     report["passed"] = set(report["steps"]) == expected and all(s["ok"] for s in report["steps"].values())
     save()
     print("ALL STEPS PASSED" if report["passed"] else "SOME STEPS FAILED", flush=True)
-    if not report["passed"] and mode != "lora":  # a failed kernel might not keep the trained adapter
+    if not report["passed"] and mode not in ("lora", "lora_recombination"):  # a failed kernel might not keep its output
         sys.exit(1)

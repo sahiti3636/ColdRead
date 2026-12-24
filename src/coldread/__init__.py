@@ -49,3 +49,28 @@ PEFT_VERSION = "0.22.0"
 
 # generate.tree_hash() of the 20 formats verified locally. Kaggle must reproduce it.
 FORMATS_SHA256 = "3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f"
+
+# Recombination test and byte-order probe (results/recombination_rules.md). Written by scripts/recombination_build.py.
+RECOMBINATION_SEEDS = {"part1": 900001, "arm_a": 910001, "arm_b": 920001}
+# Which redraw of a format was the first with a ceiling of at most 0.90; 0 where not listed.
+RECOMBINATION_DRAWS = {
+    "rep_0011": 3,
+    "rep_0012": 1,
+    "rep_0014": 1,
+    "rep_0015": 4,
+    "rep_0016": 2,
+    "rep_0025": 2,
+    "rep_0026": 8,
+    "rep_0027": 9,
+    "rep_0028": 6,
+    "rep_0029": 1,
+    "rep_0031": 2,
+    "rep_0032": 4,
+    "new_0029": 1,
+}
+RECOMBINATION_SHA256 = {
+    "part1": "2f1504c6045cd5586db51743270f9ade62daace5a40f598a666d47da9bd8ad40",
+    "arm_a": "6ddad457b8f1d1ca68d4f77fa8f99ca7f1511db2632465f81c3446d5864b2980",
+    "arm_b": "ff3e85589b27e9bdd99be5770288d4fddf5bbfa6abae4bcf9cf8a037950d4a6d",
+}
+ADAPTER_SHA256 = "1e0abf858c2423fd1a51ea327ef49f96fa5c28265813a1c7ffe35fc52d5afb58"

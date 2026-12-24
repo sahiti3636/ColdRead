@@ -167,8 +167,8 @@ occur in training. Full rules, all fixed before any score existed, and full resu
 | **Exact structure** | 0/20 | **16/20** | **2/20, one idiom** |
 | Endianness | 10/20 | 20/20 | 20/20 |
 
-- **The 0.20 gate is cleared, but it was agreed beforehand that this is necessary and not sufficient.** One memorised
-  grammar scores 0.321.
+- **Gate 3: failed.** 0.935 is above the 0.20 line, but it was agreed beforehand that this is necessary and not sufficient,
+  because one memorised grammar already scores 0.321.
 - **The verdict rests on exact structure on the varied set: "no evidence" of real structure reading.** That band applies
   below 3 matches from 2 idioms.
 - **Byte order was learned,** on both sets. Prompt-only always answered little-endian.

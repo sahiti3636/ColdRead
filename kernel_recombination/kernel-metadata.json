@@ -1,0 +1,19 @@
+{
+  "id": "sahitipotini/coldread-recombination",
+  "title": "Coldread Recombination",
+  "code_file": "run_pilot.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "docker_image_pinning_type": "original",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "sahitipotini/coldread-pilot"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen2.5-coder/transformers/7b-instruct/1"
+  ]
+}

@@ -46,3 +46,12 @@ def test_an_unreadable_answer_fails_every_measure(sets):
     ksy, manifest = sets["frozen"][0]
     result = measure("seq: [", {**OK, "compiled": False}, parse(ksy), manifest)
     assert not any(result.values())
+
+
+def test_bands_have_fixed_boundaries():
+    from lora_side_by_side import band
+
+    read, maybe, none = "real structure reading", "suggestive, not sufficient", "no evidence"
+    assert band(list("abcaa")) == read and band(list("ababa")) == maybe and band(list("aaaaa")) == none
+    assert band(list("abca")) == maybe and band(list("aab")) == maybe and band(list("aaa")) == none
+    assert band(list("ab")) == none and band([]) == none

@@ -116,3 +116,32 @@ self-check is not repeated: the hash proves they are the files that passed on Ka
 The measures are computed by `scripts/lora_metrics.py`, written and tested after the launch and before any result. They match
 fields by the generator's own names, which only a trained model can know. So the prompt-only figures in
 `prompt_only_metrics.json` are a fair comparison for endianness, record width and record count only.
+
+## Added while the run was training, before any number existed
+
+**Decided by the project owner.** The training targets stay as they are. Targets using `size: payload_size` are held back as
+a contingency, to be decided once there is data.
+
+**Bands for exact matches on the varied 20.** Both boundaries are fixed.
+
+| Exact matches | Spread | Reading |
+|---|---|---|
+| 5 or more | at least 3 idioms | real structure reading |
+| 3 or more | at least 2 idioms | suggestive, explicitly not sufficient |
+| anything else | | no evidence |
+
+The owner's middle band was written as "3-4 from at least 2 idioms", which leaves three cases open. They are settled here:
+5 or more from exactly 2 idioms is suggestive, 3 or 4 from more idioms is still only suggestive, and any number from a
+single idiom is no evidence. The count and its spread are always reported next to the band.
+
+**Exact matches are reported on both sets side by side**, per format and per idiom. High on frozen and 0 on varied is
+memorisation.
+
+**`payload_size` placement is uninformative on both sets.** It appears in 3 of the frozen 20 and 2 of the varied 20. An
+always-include habit would score full marks on so few. It is reported as raw counts, never as a percentage, and carries no
+weight in the verdict.
+
+**0.339 is a necessary bar on the varied set**, as 0.321 is on the frozen one. The single-layout floor barely moves
+between the sets, while the per-idiom one drops from 0.874 to 0.618. The varied set therefore breaks per-idiom
+memorisation, not one global template. The shared 6-byte prefix contributes only by lining up the fields after it: the
+magic and file length themselves are excluded from earned F1.

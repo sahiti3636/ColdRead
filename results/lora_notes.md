@@ -56,9 +56,11 @@ Those answers raised the question of what a fixed answer earns once the generato
 magic (Docker, `fixed_answer_floor.json`). It tried every distinct layout except for `fixed_header`, where it tried the
 six most common.
 
-- **The best single answer earns 0.321**, from a fixed array of records. 13 of the 24 layouts tried reach 0.20.
+- **The best single answer earns 0.321**, from a fixed array of records. 12 of the 24 layouts tried reach 0.20.
 - The `tlv_chunks` grammar earns exactly 0.200: right on its own four formats and 0 elsewhere.
 - None of the earlier floors shows this. The byte-listing check does not fire on these answers either.
+- Recognising the idiom and then giving its best single layout would earn up to 0.874 (fixed_header 0.45, the other four
+  0.95 to 1.0). So a high score can come from a five-way classification rather than from working out a structure.
 - Endianness is affected too: always answering one byte order now scores 50%, not 0%.
 - The best layout was picked using the scored formats, so 0.321 is slightly generous as a floor.
 

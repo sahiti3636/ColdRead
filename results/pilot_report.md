@@ -10,7 +10,7 @@ in advance, with all credit from one accidental match. See "Reasoning probe".
 
 **Can LoRA training teach it? Not shown, by the rules fixed in advance.** The trained model scores 0.935 on the
 same 20 formats, but 18 of those have layouts it saw in training. On 20 formats with new layouts it gets 2 exactly right.
-It did learn byte order. See "LoRA arm".
+It gives the right byte order on ordinary files, but how it does so is unresolved. See "LoRA arm".
 
 ## Decision
 
@@ -171,9 +171,20 @@ occur in training. Full rules, all fixed before any score existed, and full resu
   because one memorised grammar already scores 0.321.
 - **The verdict rests on exact structure on the varied set: "no evidence" of real structure reading.** That band applies
   below 3 matches from 2 idioms.
-- **Byte order was learned,** on both sets. Prompt-only always answered little-endian.
+- **Byte order is right on both sets,** where prompt-only always answered little-endian. A later probe could not show that it is
+  inferred from the file size. See the next section.
 - **Exploratory only:** on 5 varied formats the model beat every training layout by combining familiar pieces in new ways.
-  This was noticed after the fact and needs its own pre-registered test.
+  This was noticed after the fact, so it got its own pre-registered test, below.
+
+## Recombination test and byte-order probe (separate from Gate 3)
+**This cannot overturn Gate 3, which stays failed.** Same adapter, 104 fresh formats, rules and ceilings committed first. Full
+results: `recombination_results.md`.
+
+- **Recombination: reached, at the exact minimum.** On 16 of 64 formats (16 needed), 8 of them with new kinds of layout (8 needed), the
+  model beat every training layout. This covers four idioms, not five: `fixed_header` was not tested.
+- **It is narrow and depends on one correction.** The guessing floor was fixed after approval but before any answer. With
+  the original floor, which even a perfect reader could not pass, the reading would be "suggestive".
+- **Byte order: unresolved.** 19/20 when one shortcut is removed, 12/20 when all the tested ones mislead. 15 was needed.
 
 ## Which rendering is better? Still open
 Run 2 leans towards `xxd` on compiling (14 against 10) and parsing (8 against 5). But all earned credit in both layouts

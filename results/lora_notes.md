@@ -148,7 +148,8 @@ magic and file length themselves are excluded from earned F1.
 
 ## Result (version 10, 2026-12-24)
 
-**By the rules above: the varied-set band is "no evidence" of real structure reading. Endianness is learned.**
+**By the rules above: the varied-set band is "no evidence" of real structure reading. Endianness meets its bar.** A later probe
+could not show that byte order is inferred rather than read from a cue: see `recombination_results.md`.
 
 The run was clean: 1,200 of 1,200 steps, none skipped, not stopped early, 7.8 hours of training, no harness errors, no
 copied answers. Mean loss was 0.289 over the first 100 steps and 0.046 over the last 100.

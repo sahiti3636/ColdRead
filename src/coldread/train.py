@@ -67,14 +67,23 @@ def add_adapter(base) -> PeftModel:
     return model
 
 
-def train(model: PeftModel, tokenizer, order: list[dict], out: Path, save_every: int) -> list[dict]:
-    """One step per entry of `order`. Every step is logged to disk as it finishes."""
+def epochs(examples: list[dict], count: int) -> list[dict]:
+    """Every example once per epoch, in a different fixed order each time."""
+    rng = Random(SEED)
+    return [e for _ in range(count) for e in rng.sample(examples, len(examples))]
+
+
+def train(model: PeftModel, tokenizer, order: list[dict], out: Path, save_every: int,
+          deadline: float = float("inf")) -> list[dict]:
+    """One step per entry of `order`. Every step is logged to disk as it finishes.
+
+    Stops early, with the adapter saved, once time.monotonic() passes `deadline`."""
     kind = next(model.parameters()).device.type
     weights = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(weights, lr=CONFIG["learning_rate"], weight_decay=CONFIG["weight_decay"])
     scaler = torch.amp.GradScaler(kind, init_scale=CONFIG["initial_loss_scale"])
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-    log = []
+    log, bad_run = [], 0
     out.mkdir(parents=True, exist_ok=True)
     for step, example in enumerate(order):
         model.train()
@@ -103,10 +112,17 @@ def train(model: PeftModel, tokenizer, order: list[dict], out: Path, save_every:
         with (out / "training_log.jsonl").open("a") as handle:
             handle.write(json.dumps(entry) + "\n")
         print(entry, flush=True)
-        if not math.isfinite(entry["loss"]):
-            raise RuntimeError(f"loss is not finite at step {step + 1}")
-        if (step + 1) % save_every == 0 or step + 1 == len(order):
+        # One overflow is dropped by the scaler. Ten in a row mean training has broken down.
+        bad_run = bad_run + 1 if entry["skipped"] else 0
+        if bad_run == 10:
+            raise RuntimeError(f"ten overflows in a row at step {step + 1}")
+        if kind == "cuda":
+            torch.cuda.empty_cache()  # prompts vary in length, which would slowly fragment memory
+        late = time.monotonic() > deadline
+        if (step + 1) % save_every == 0 or step + 1 == len(order) or late:
             model.save_pretrained(out / "adapter")
+        if late:
+            break
     model.gradient_checkpointing_disable()
     return log
 

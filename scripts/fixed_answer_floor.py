@@ -1,6 +1,6 @@
 """What one memorised generator grammar earns when given as the answer to every scored format.
 
-Only the magic is read from the samples. Usage: fixed_answer_floor.py <report.json>   (Linux only)
+Only the magic is read from the samples. Usage: fixed_answer_floor.py <report.json> [varied]   (Linux only)
 """
 
 import json
@@ -11,7 +11,8 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from coldread import FORMATS_SHA256, TRAIN_PER_IDIOM, TRAIN_PREFIX, TRAIN_SEED
+from coldread import (FORMATS_SHA256, SEED, TRAIN_PER_IDIOM, TRAIN_PREFIX, TRAIN_SEED, VARIED_FORMATS_SHA256,
+                      VARIED_PREFIX, VARIED_SEED)
 from coldread.generate import generate_all, tree_hash
 from coldread.score import score_grammar
 
@@ -20,8 +21,10 @@ HEADERS = 6  # fixed_header has many layouts; the most common few are enough for
 
 def main() -> None:
     root = Path(tempfile.mkdtemp())
-    generate_all(root / "scored")
-    assert tree_hash(root / "scored") == FORMATS_SHA256
+    varied = "varied" in sys.argv[2:]
+    expected = VARIED_FORMATS_SHA256 if varied else FORMATS_SHA256
+    generate_all(root / "scored", *((VARIED_SEED, 4, VARIED_PREFIX, True) if varied else (SEED,)))
+    assert tree_hash(root / "scored") == expected
     generate_all(root / "train", TRAIN_SEED, TRAIN_PER_IDIOM, TRAIN_PREFIX)
     layouts = defaultdict(Counter)
     for folder in sorted((root / "train").iterdir()):
@@ -52,7 +55,7 @@ def main() -> None:
         rows.append({"layout_from": idiom, "seen_in_training": n, "earned_f1": sum(f1) / len(f1),
                      "by_idiom": {k: sum(v) / len(v) for k, v in by.items()}, "ksy": ksy})
     rows.sort(key=lambda r: -r["earned_f1"])
-    Path(sys.argv[1]).write_text(json.dumps({"python": sys.version, "formats_sha256": FORMATS_SHA256,
+    Path(sys.argv[1]).write_text(json.dumps({"python": sys.version, "formats_sha256": expected,
                                              "distinct_layouts": {k: len(v) for k, v in layouts.items()},
                                              "answers": rows}, indent=1) + "\n")
     for r in rows:

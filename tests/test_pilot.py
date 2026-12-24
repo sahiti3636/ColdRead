@@ -199,3 +199,18 @@ def test_training_set_is_balanced_and_overlap_is_refused(tmp_path):
     generate_all(tmp_path / "copy", prefix="fmt")
     with pytest.raises(RuntimeError, match="unusable"):
         check_training_set(tmp_path / "copy", tmp_path / "scored")
+
+
+def test_varied_ground_truth_scores_1_and_is_never_flagged(tmp_path):
+    from coldread import VARIED_FORMATS_SHA256, VARIED_PREFIX, VARIED_SEED
+    from coldread.generate import tree_hash
+    from coldread.pilot import lists_bytes
+    from coldread.score import score_grammar
+
+    generate_all(tmp_path, VARIED_SEED, 4, VARIED_PREFIX, True)
+    assert tree_hash(tmp_path) == VARIED_FORMATS_SHA256
+    for folder in sorted(tmp_path.iterdir()):
+        ksy = (folder / "spec.ksy").read_text()
+        manifest = json.loads((folder / "manifest.json").read_text())
+        result = score_grammar(ksy, manifest, {p.stem: p for p in (folder / "samples").iterdir()})
+        assert result["scores"]["earned"]["f1"] == 1.0 and not lists_bytes(ksy)

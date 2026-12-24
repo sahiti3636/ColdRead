@@ -14,6 +14,11 @@ TRAIN_PER_IDIOM = 120
 TRAIN_PREFIX = "train"
 TRAIN_FORMATS_SHA256 = "0f90a087f811c14acc0a2ae45781c0db578453e62f793d61b759cfd12db55526"
 
+# Variation set: layouts training never shows. The first seed from 888001 that passes check_varied_set().
+VARIED_SEED = 888013
+VARIED_PREFIX = "var"
+VARIED_FORMATS_SHA256 = "3f27a9ac0906910994b339e5933c18b989caed94312d440f5a542b43d0324bcb"
+
 KSC_VERSION = "0.11"
 KSC_DEB_URL = (
     "https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/"

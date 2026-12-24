@@ -65,3 +65,50 @@ six most common.
 - The best layout was picked using the scored formats, so 0.321 is slightly generous as a floor.
 
 No LoRA score exists yet. The threshold is the project owner's decision and has not been changed.
+
+## Rules for reading the result, fixed before the training run
+
+Approved by the project owner before any LoRA score existed.
+
+**1. F1 is necessary, never sufficient.** On the frozen 20, earned F1 with byte-listing answers set to 0 must reach 0.20
+and beat 0.321, the best single memorised answer. Clearing both is not a pass by itself. Everything from 0.321 to 0.874
+can be explained by recognising the idiom and reciting a memorised layout, so **a score of 0.5 is not evidence of
+structure reading**. The verdict rests on the measures below. The frozen 20 stay the headline, for comparison with
+prompt-only.
+
+**2. The variation set** is the direct test. 20 formats, seed 888013, hash
+`3f27a9ac0906910994b339e5933c18b989caed94312d440f5a542b43d0324bcb`, same five idioms and byte-order balance.
+
+- *What varies:* header fields and their order (3 to 5 fields, two of the four with `payload_size`); record field order
+  and width, including 4-byte readings; an extra one-byte field in the string format; length-before-tag or an extra byte
+  in the chunk format.
+- *What is guaranteed:* no layout appears in the 600 training formats. The set shares no id, magic, sample file or
+  16-byte run with the training or frozen sets. All 20 pass the self-check.
+- *How the seed was chosen:* the first from 888001 that met those conditions. No model output was involved.
+- 18 of the frozen 20 have layouts that do appear in training (all but fmt_0001 and fmt_0002).
+- Memorised layouts still earn something here, because different layouts can share boundaries. Best single answer: 0.339.
+  Best layout per idiom: 0.618, against 0.874 on the frozen set. So a memoriser drops on F1 without reaching 0, and only
+  a varied-set score above 0.618 is out of its reach. (`fixed_answer_floor_varied.json`)
+
+**3. Measures reported on both sets, first attempts:**
+
+- *Exact structure:* same fields, types, order, sizes and repeats as the true grammar, ignoring the format's name and
+  byte order. On the variation set a recited training layout scores 0 by construction, so this is the cleanest measure.
+- *Endianness:* always answering one order scores 50%. Counts as learned at 15 of 20 or better (2% by guessing).
+- *Details within an idiom:* record width, record count, header field order.
+- *Expression use:* the grammar uses an anchored field in an expression and parses all 8 samples. Two rates:
+  sizing the blob from `payload_size` or `file_len`, and all other uses.
+- *`payload_size` placement:* named at the right position when present, and not named when absent.
+
+**Limits of the expression rate.** Every training target ends with `size-eos: true` and none sizes the blob from
+`payload_size`, so training teaches the model not to do it. A blob-sizing rate near 0 is expected and says nothing about
+reading. The other uses (`size: name_len`, `repeat-expr: num_records`, `size: len`) are part of the memorised layouts, so on
+the frozen set they do not rule out memorisation. `payload_size` placement covers the same ability and is something the
+targets do teach. The targets were left unchanged because the brief fixes them.
+
+## The training run
+
+600 formats, 2 epochs, `xxd` only, settings as in the smoke test. One kernel trains and then scores both sets. The adapter
+is saved to `/kaggle/working` every 100 steps and at the end, before scoring starts, and scoring loads that saved copy.
+A scoring crash does not fail the kernel. Training stops itself at 9.5 hours so scoring always has time. The 600-format
+self-check is not repeated: the hash proves they are the files that passed on Kaggle in version 9.

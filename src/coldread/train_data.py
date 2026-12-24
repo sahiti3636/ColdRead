@@ -1,6 +1,7 @@
 """LoRA training examples: the frozen prompt in, the generator's own grammar out (brief 11.2)."""
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -27,6 +28,28 @@ def load_examples(root: Path, variant: str) -> list[dict]:
                          "messages": build_messages(sample_bytes(folder), variant, PROMPTS[PILOT_PROMPT]),
                          "answer": f"```yaml\n{(folder / 'spec.ksy').read_text()}```"})
     return examples
+
+
+def layout(folder: Path) -> str:
+    """The grammar without the parts any script can fill in: id, byte order and magic."""
+    return re.sub(r"(?m)^  (id|endian): .*\n|contents: \[.*?\]", "", (folder / "spec.ksy").read_text())
+
+
+def check_varied_set(varied: Path, training: Path, scored: Path) -> dict:
+    """Every layout must be one training never showed, and half the headers must lack `payload_size`."""
+    seen = {layout(f) for f in folders(training)}
+    new = [layout(f) for f in folders(varied)]
+    headers = [x for x in new if "types:" not in x and "name_len" not in x]
+    v = _fingerprint(varied)
+    shared = {other.name: {k: len(v[k] & found) for k, found in _fingerprint(other).items()}
+              for other in (training, scored)}
+    result = {"formats": len(new), "layouts_seen_in_training": sum(x in seen for x in new), "shared": shared,
+              "distinct_layouts": len(set(new)), "headers_with_payload_size": sum("payload_size" in x for x in headers),
+              "scored_layouts_seen_in_training": {f.name: layout(f) in seen for f in folders(scored)}}
+    if result["layouts_seen_in_training"] or len(headers) != 4 or result["headers_with_payload_size"] != 2 \
+            or any(n for counts in shared.values() for n in counts.values()):
+        raise RuntimeError(f"unusable variation set: {result}")
+    return result
 
 
 def _fingerprint(root: Path) -> dict[str, set]:

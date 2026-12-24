@@ -51,9 +51,9 @@ def violation(s: Structure, samples: list[list[Piece]], analysis: dict) -> str |
     return None
 
 
-def generate_format(rng: Random, idiom: str, endian: str, log: dict) -> tuple[Structure, list[list[Piece]], dict]:
+def generate_format(rng: Random, idiom: str, endian: str, log: dict, varied: bool = False) -> tuple[Structure, list[list[Piece]], dict]:
     while True:
-        s = design(rng, idiom, endian)
+        s = design(rng, idiom, endian, varied)
         for _ in range(MAX_ATTEMPTS):
             samples = _sample_set(rng, s)
             analysis = analyse(s.fields, samples, s.endian)
@@ -104,7 +104,8 @@ def _dump(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def generate_all(out: Path, seed: int = SEED, per_idiom: int = FORMATS_PER_IDIOM, prefix: str = "fmt") -> dict:
+def generate_all(out: Path, seed: int = SEED, per_idiom: int = FORMATS_PER_IDIOM, prefix: str = "fmt",
+                 varied: bool = False) -> dict:
     """Write every format to `out`, which must be empty, and return the resampling log."""
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"{out} is not empty")
@@ -116,7 +117,7 @@ def generate_all(out: Path, seed: int = SEED, per_idiom: int = FORMATS_PER_IDIOM
             format_id = f"{prefix}_{number:04d}"
             # Balanced within each idiom, so idiom and byte order are never confounded.
             endian = ("le", "be")[i % 2]
-            s, samples, analysis = generate_format(Random(f"{seed}:{format_id}"), idiom, endian, log[idiom])
+            s, samples, analysis = generate_format(Random(f"{seed}:{format_id}"), idiom, endian, log[idiom], varied)
             folder = out / format_id
             (folder / "samples").mkdir(parents=True)
             (folder / "spec.ksy").write_text(to_ksy(s, format_id), encoding="utf-8")

@@ -96,8 +96,9 @@ def check_format(folder: Path) -> dict:
     return result
 
 
-def run(formats_dir: Path, seed: int = SEED, per_idiom: int = FORMATS_PER_IDIOM, prefix: str = "fmt") -> dict:
-    log = generate_all(formats_dir, seed, per_idiom, prefix)
+def run(formats_dir: Path, seed: int = SEED, per_idiom: int = FORMATS_PER_IDIOM, prefix: str = "fmt",
+        varied: bool = False) -> dict:
+    log = generate_all(formats_dir, seed, per_idiom, prefix, varied)
     folders = sorted(p for p in formats_dir.iterdir() if p.is_dir())
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(check_format, folders))
@@ -107,8 +108,8 @@ def run(formats_dir: Path, seed: int = SEED, per_idiom: int = FORMATS_PER_IDIOM,
             "resampling": log, "formats": results}
 
 
-if __name__ == "__main__":  # verify <formats dir> [seed [per idiom [id prefix]]] <report.json>
-    report = run(Path(sys.argv[1]), *map(int, sys.argv[2:-1][:2]), *sys.argv[4:-1])
+if __name__ == "__main__":  # verify <formats dir> [seed [per idiom [id prefix [varied]]]] <report.json>
+    report = run(Path(sys.argv[1]), *map(int, sys.argv[2:-1][:2]), *sys.argv[4:-1][:1], *map(bool, sys.argv[5:-1]))
     Path(sys.argv[-1]).write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "formats"}, indent=1))
     for r in report["formats"]:

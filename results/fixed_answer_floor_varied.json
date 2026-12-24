@@ -1,0 +1,325 @@
+{
+ "python": "3.13.18 (main, Dec 19 2026, 03:11:56) [GCC 12.2.0]",
+ "formats_sha256": "3f27a9ac0906910994b339e5933c18b989caed94312d440f5a542b43d0324bcb",
+ "distinct_layouts": {
+  "fixed_header": 98,
+  "lp_string": 1,
+  "count_array": 4,
+  "tlv_chunks": 1,
+  "fixed_array": 12
+ },
+ "answers": [
+  {
+   "layout_from": "count_array",
+   "seen_in_training": 30,
+   "earned_f1": 0.3386041682733001,
+   "by_idiom": {
+    "fixed_header": 0.1971568302387268,
+    "lp_string": 0.10526315789473684,
+    "count_array": 0.8720761301576766,
+    "tlv_chunks": 0.17912958455329325,
+    "fixed_array": 0.339395138522067
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: num_records, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: num_records}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u1}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "count_array",
+   "seen_in_training": 28,
+   "earned_f1": 0.331167843857466,
+   "by_idiom": {
+    "fixed_header": 0.1869047619047619,
+    "lp_string": 0.1,
+    "count_array": 0.8639833855955429,
+    "tlv_chunks": 0.17717851136541632,
+    "fixed_array": 0.32777256042160885
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: num_records, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: num_records}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u1}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 6,
+   "earned_f1": 0.3304378285153086,
+   "by_idiom": {
+    "fixed_header": 0.1851307313376279,
+    "lp_string": 0.14302248677248677,
+    "count_array": 0.3756390076957722,
+    "tlv_chunks": 0.14837794143858793,
+    "fixed_array": 0.8000189753320683
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u1}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 17,
+   "earned_f1": 0.3272169969270993,
+   "by_idiom": {
+    "fixed_header": 0.23830351570626168,
+    "lp_string": 0.18208874458874458,
+    "count_array": 0.31887015966835036,
+    "tlv_chunks": 0.14397729166557666,
+    "fixed_array": 0.7528452730065633
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u1}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 7,
+   "earned_f1": 0.3218559584446137,
+   "by_idiom": {
+    "fixed_header": 0.20836424445120097,
+    "lp_string": 0.16,
+    "count_array": 0.35176527398955787,
+    "tlv_chunks": 0.14768424455536955,
+    "fixed_array": 0.74146602922694
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u1}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 14,
+   "earned_f1": 0.31625408827410756,
+   "by_idiom": {
+    "fixed_header": 0.33480122818358116,
+    "lp_string": 0.25,
+    "count_array": 0.26277882765514493,
+    "tlv_chunks": 0.15833324267466886,
+    "fixed_array": 0.5753571428571429
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u1}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 7,
+   "earned_f1": 0.3025819910555419,
+   "by_idiom": {
+    "fixed_header": 0.2783668730650155,
+    "lp_string": 0.21089181286549707,
+    "count_array": 0.29639425850706197,
+    "tlv_chunks": 0.14812571485824463,
+    "fixed_array": 0.5791312959818902
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 5}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u1}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 16,
+   "earned_f1": 0.2991511117018648,
+   "by_idiom": {
+    "fixed_header": 0.4204295704295704,
+    "lp_string": 0.3076923076923077,
+    "count_array": 0.22529353472483718,
+    "tlv_chunks": 0.16254618961865275,
+    "fixed_array": 0.37979395604395605
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u1}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_header",
+   "seen_in_training": 2,
+   "earned_f1": 0.2921482040268799,
+   "by_idiom": {
+    "fixed_header": 0.5625,
+    "lp_string": 0.5,
+    "count_array": 0.08069807349153031,
+    "tlv_chunks": 0.18280268690260953,
+    "fixed_array": 0.13474025974025974
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: version, type: u1}\n  - {id: value, type: u1}\n  - {id: kind, type: u1}\n  - {id: flags, type: u2}\n  - {id: blob, size-eos: true}\n"
+  },
+  {
+   "layout_from": "fixed_header",
+   "seen_in_training": 2,
+   "earned_f1": 0.26753304800870803,
+   "by_idiom": {
+    "fixed_header": 0.4017857142857143,
+    "lp_string": 0.5714285714285714,
+    "count_array": 0.08411969196021933,
+    "tlv_chunks": 0.1899849420227148,
+    "fixed_array": 0.09034632034632034
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: flags, type: u1}\n  - {id: value, type: u1}\n  - {id: kind, type: u1}\n  - {id: blob, size-eos: true}\n"
+  },
+  {
+   "layout_from": "fixed_header",
+   "seen_in_training": 2,
+   "earned_f1": 0.2651534828909759,
+   "by_idiom": {
+    "fixed_header": 0.39285714285714285,
+    "lp_string": 0.6666666666666666,
+    "count_array": 0.053258216579368765,
+    "tlv_chunks": 0.14453300739932018,
+    "fixed_array": 0.06845238095238095
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: flags, type: u1}\n  - {id: version, type: u1}\n  - {id: blob, size-eos: true}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 14,
+   "earned_f1": 0.23255873350684717,
+   "by_idiom": {
+    "fixed_header": 0.1126482213438735,
+    "lp_string": 0.09104437229437229,
+    "count_array": 0.2698775905399022,
+    "tlv_chunks": 0.07212578220666252,
+    "fixed_array": 0.6170977011494253
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u2}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 9,
+   "earned_f1": 0.22736686040082751,
+   "by_idiom": {
+    "fixed_header": 0.09923076923076923,
+    "lp_string": 0.08,
+    "count_array": 0.2893815183057948,
+    "tlv_chunks": 0.0814329933035525,
+    "fixed_array": 0.5867890211640212
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u2}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 9,
+   "earned_f1": 0.22588518555314488,
+   "by_idiom": {
+    "fixed_header": 0.08866995073891626,
+    "lp_string": 0.07142857142857142,
+    "count_array": 0.30285277255778487,
+    "tlv_chunks": 0.08343493372168276,
+    "fixed_array": 0.5830396993187691
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u2}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 4,
+   "earned_f1": 0.21904295893181044,
+   "by_idiom": {
+    "fixed_header": 0.13026315789473683,
+    "lp_string": 0.10526315789473684,
+    "count_array": 0.2488848808655496,
+    "tlv_chunks": 0.06725069297104794,
+    "fixed_array": 0.5435529050329809
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 5}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u2}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 5,
+   "earned_f1": 0.2102931764819259,
+   "by_idiom": {
+    "fixed_header": 0.15441176470588236,
+    "lp_string": 0.12526041666666665,
+    "count_array": 0.2284953906959391,
+    "tlv_chunks": 0.06271288620733012,
+    "fixed_array": 0.4805854241338112
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u2}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_array",
+   "seen_in_training": 12,
+   "earned_f1": 0.20361218421296384,
+   "by_idiom": {
+    "fixed_header": 0.18956043956043955,
+    "lp_string": 0.15384615384615385,
+    "count_array": 0.20200938176041924,
+    "tlv_chunks": 0.06628795865846644,
+    "fixed_array": 0.4063569872393402
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u2}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_header",
+   "seen_in_training": 2,
+   "earned_f1": 0.1762202351469085,
+   "by_idiom": {
+    "fixed_header": 0.3214285714285714,
+    "lp_string": 0.3333333333333333,
+    "count_array": 0.061810862511072755,
+    "tlv_chunks": 0.07226650369966009,
+    "fixed_array": 0.09226190476190475
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: kind, type: u1}\n  - {id: payload_size, type: u2}\n  - {id: blob, size-eos: true}\n"
+  },
+  {
+   "layout_from": "count_array",
+   "seen_in_training": 34,
+   "earned_f1": 0.15627072640378398,
+   "by_idiom": {
+    "fixed_header": 0.1341346153846154,
+    "lp_string": 0.10526315789473684,
+    "count_array": 0.23619861963231212,
+    "tlv_chunks": 0.09637500192130993,
+    "fixed_array": 0.20938223718594562
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: num_records, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: num_records}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u2}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "count_array",
+   "seen_in_training": 28,
+   "earned_f1": 0.15195262843148338,
+   "by_idiom": {
+    "fixed_header": 0.12775217613927292,
+    "lp_string": 0.1,
+    "count_array": 0.23486584596784232,
+    "tlv_chunks": 0.09486702556453144,
+    "fixed_array": 0.20227809448577022
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: num_records, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: num_records}\n  - {id: blob, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: marker, type: u1}\n      - {id: reading, type: u2}\n      - {id: status, type: u1}\n"
+  },
+  {
+   "layout_from": "fixed_header",
+   "seen_in_training": 4,
+   "earned_f1": 0.04318664307199137,
+   "by_idiom": {
+    "fixed_header": 0.15476190476190477,
+    "lp_string": 0.0,
+    "count_array": 0.007872450774124105,
+    "tlv_chunks": 0.053298859823927985,
+    "fixed_array": 0.0
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: payload_size, type: u2}\n  - {id: kind, type: u1}\n  - {id: blob, size-eos: true}\n"
+  },
+  {
+   "layout_from": "lp_string",
+   "seen_in_training": 120,
+   "earned_f1": 0.03333333333333333,
+   "by_idiom": {
+    "fixed_header": 0.0,
+    "lp_string": 0.16666666666666666,
+    "count_array": 0.0,
+    "tlv_chunks": 0.0,
+    "fixed_array": 0.0
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: name_len, type: u1}\n  - {id: name, type: str, size: name_len, encoding: ASCII}\n  - {id: blob, size-eos: true}\n"
+  },
+  {
+   "layout_from": "fixed_header",
+   "seen_in_training": 3,
+   "earned_f1": 0.025757575757575757,
+   "by_idiom": {
+    "fixed_header": 0.08333333333333333,
+    "lp_string": 0.0,
+    "count_array": 0.0,
+    "tlv_chunks": 0.0,
+    "fixed_array": 0.045454545454545456
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: value, type: u2}\n  - {id: flags, type: u2}\n  - {id: blob, size-eos: true}\n"
+  },
+  {
+   "layout_from": "tlv_chunks",
+   "seen_in_training": 120,
+   "earned_f1": 0.0,
+   "by_idiom": {
+    "fixed_header": 0.0,
+    "lp_string": 0.0,
+    "count_array": 0.0,
+    "tlv_chunks": 0.0,
+    "fixed_array": 0.0
+   },
+   "ksy": "meta:\n  id: answer\n  endian: le\nseq:\n  - {id: magic, contents: MAGIC}\n  - {id: file_len, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: tag, type: u1}\n      - {id: len, type: u1}\n      - {id: payload, size: len}\n"
+  }
+ ]
+}

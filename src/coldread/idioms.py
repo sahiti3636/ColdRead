@@ -46,6 +46,7 @@ class Structure:
     has_blob: bool = True
     min_large: int = 260
     params: dict = field(default_factory=dict)
+    varied: bool = False  # variation set only: layouts the training formats never use
 
     def pack(self, value: int, width: int) -> bytes:
         return value.to_bytes(width, "little" if self.endian == "le" else "big")
@@ -62,7 +63,8 @@ def _random_bytes(rng: Random, n: int) -> bytes:
 # --- fixed_header -----------------------------------------------------------------------------
 
 def design_fixed_header(rng: Random, s: Structure) -> None:
-    chosen = rng.sample(["version", "flags", "kind", "payload_size", "free"], rng.randrange(2, 5))
+    chosen = rng.sample(["version", "flags", "kind", "payload_size", "free"],
+                        rng.randrange(3, 6) if s.varied else rng.randrange(2, 5))
     if chosen[-1] == "free":  # a free integer next to the blob would merge into it
         swap = rng.randrange(len(chosen) - 1)
         chosen[-1], chosen[swap] = chosen[swap], chosen[-1]
@@ -115,42 +117,55 @@ def fill_fixed_header(rng: Random, s: Structure, size: int) -> list[Piece]:
 # --- lp_string --------------------------------------------------------------------------------
 
 def design_lp_string(rng: Random, s: Structure) -> None:
-    s.fields += [
-        FieldDef("name_len", "name_len", "u1", anchored="string_length"),
-        FieldDef("name", "name", "str", end_is_derived=True),
-    ]
-    s.seq = ("  - {id: name_len, type: u1}\n"
-             "  - {id: name, type: str, size: name_len, encoding: ASCII}\n")
+    order = ["name_len", "name"]
+    if s.varied:  # a constant before the length, or a small enum between the length and the text
+        extra = rng.choice(["version", "kind"])
+        order.insert(0 if extra == "version" else 1, extra)
+        s.params = {"version": [rng.randrange(1, 10)], "kind": rng.sample(range(1, 9), rng.randrange(2, 5))}
+    s.params["order"] = order
+    for name in order:
+        s.fields.append({"name_len": FieldDef(name, name, "u1", anchored="string_length"),
+                         "name": FieldDef(name, name, "str", end_is_derived=True)}.get(name, FieldDef(name, name, "u1")))
+        s.seq += ("  - {id: name, type: str, size: name_len, encoding: ASCII}\n" if name == "name"
+                  else f"  - {{id: {name}, type: u1}}\n")
 
 
 def fill_lp_string(rng: Random, s: Structure, size: int) -> list[Piece]:
-    longest = min(255, size - PREAMBLE_LEN - 1 - MIN_BLOB)
+    order = s.params["order"]
+    longest = min(255, size - PREAMBLE_LEN - (len(order) - 1) - MIN_BLOB)
     n = rng.randrange(6, longest + 1)
-    return [("name_len", s.pack(n, 1)), ("name", "".join(rng.choice(TEXT) for _ in range(n)).encode())]
+    text = "".join(rng.choice(TEXT) for _ in range(n)).encode()
+    return [(f, text if f == "name" else s.pack(n if f == "name_len" else rng.choice(s.params[f]), 1)) for f in order]
 
 
 # --- records, shared by count_array and fixed_array -------------------------------------------
 
+RECORD = ("marker", "reading", "status")
+
+
 def _design_records(rng: Random, s: Structure) -> None:
-    width = rng.choice([1, 2])
+    width = rng.choice([1, 2, 4] if s.varied else [1, 2])
     s.params = {"marker": rng.randrange(1, 256), "width": width,
                 "enums": rng.sample(range(1, 9), rng.randrange(2, 5))}
-    s.fields += [
-        FieldDef("marker", "records/marker", "u1"),
-        FieldDef("reading", "records/reading", f"u{width}", is_free=True),
-        FieldDef("status", "records/status", "u1"),
-    ]
-    s.types = ("types:\n  record:\n    seq:\n      - {id: marker, type: u1}\n"
-               f"      - {{id: reading, type: u{width}}}\n      - {{id: status, type: u1}}\n")
+    order = RECORD
+    if s.varied:  # `reading` never comes last, where it would run into the blob
+        order = rng.choice([("reading", "marker", "status"), ("status", "reading", "marker"),
+                            ("reading", "status", "marker")])
+    s.params["record"] = order
+    s.types = "types:\n  record:\n    seq:\n"
+    for name in order:
+        kind = f"u{width}" if name == "reading" else "u1"
+        s.fields.append(FieldDef(name, f"records/{name}", kind, is_free=name == "reading"))
+        s.types += f"      - {{id: {name}, type: {kind}}}\n"
 
 
 def _fill_records(rng: Random, s: Structure, count: int) -> list[Piece]:
     p = s.params
     pieces = []
     for _ in range(count):
-        pieces += [("marker", s.pack(p["marker"], 1)),
-                   ("reading", s.pack(_free_int(rng, p["width"]), p["width"])),
-                   ("status", s.pack(rng.choice(p["enums"]), 1))]
+        values = {"marker": s.pack(p["marker"], 1), "reading": s.pack(_free_int(rng, p["width"]), p["width"]),
+                  "status": s.pack(rng.choice(p["enums"]), 1)}
+        pieces += [(name, values[name]) for name in p["record"]]
     return pieces
 
 
@@ -185,25 +200,32 @@ def fill_fixed_array(rng: Random, s: Structure, size: int) -> list[Piece]:
 def design_tlv_chunks(rng: Random, s: Structure) -> None:
     s.has_blob = False  # with no count or terminator, a blob could not be told from more chunks
     s.params = {"tags": rng.sample(range(1, 33), rng.randrange(2, 5))}
-    s.fields += [
-        FieldDef("tag", "chunks/tag", "u1"),
-        FieldDef("len", "chunks/len", "u1", anchored="chunk_payload_length"),
-        FieldDef("payload", "chunks/payload", "bytes", end_is_derived=True),
-    ]
+    order = ("tag", "len")
+    if s.varied:
+        order = rng.choice([("len", "tag"), ("tag", "version", "len")])
+        s.params["version"] = rng.randrange(1, 10)
+    s.params["chunk"] = order
+    s.types = "types:\n  chunk:\n    seq:\n"
+    for name in order:
+        s.fields.append(FieldDef(name, f"chunks/{name}", "u1",
+                                 anchored="chunk_payload_length" if name == "len" else None))
+        s.types += f"      - {{id: {name}, type: u1}}\n"
+    s.fields.append(FieldDef("payload", "chunks/payload", "bytes", end_is_derived=True))
+    s.types += "      - {id: payload, size: len}\n"
     s.seq = "  - {id: chunks, type: chunk, repeat: eos}\n"
-    s.types = ("types:\n  chunk:\n    seq:\n      - {id: tag, type: u1}\n"
-               "      - {id: len, type: u1}\n      - {id: payload, size: len}\n")
 
 
 def fill_tlv_chunks(rng: Random, s: Structure, size: int) -> list[Piece]:
     pieces, room = [], size - PREAMBLE_LEN
-    while room >= 6:  # tag, length and at least 4 payload bytes
-        n = min(rng.randrange(4, 41), room - 2)
-        if room - 2 - n < 6:
-            n = room - 2  # absorb a remainder too small for another chunk
-        pieces += [("tag", s.pack(rng.choice(s.params["tags"]), 1)), ("len", s.pack(n, 1)),
-                   ("payload", _random_bytes(rng, n))]
-        room -= 2 + n
+    order = s.params["chunk"]
+    head = len(order)
+    while room >= head + 4:  # the chunk's header and at least 4 payload bytes
+        n = min(rng.randrange(4, 41), room - head)
+        if room - head - n < head + 4:
+            n = room - head  # absorb a remainder too small for another chunk
+        values = {"tag": rng.choice(s.params["tags"]), "len": n, "version": s.params.get("version")}
+        pieces += [(name, s.pack(values[name], 1)) for name in order] + [("payload", _random_bytes(rng, n))]
+        room -= head + n
     return pieces
 
 
@@ -216,13 +238,13 @@ IDIOMS = {
 }
 
 
-def design(rng: Random, idiom: str, endian: str) -> Structure:
+def design(rng: Random, idiom: str, endian: str, varied: bool = False) -> Structure:
     s = Structure(
         idiom=idiom, endian=endian,
         magic="".join(rng.choice(LETTERS) for _ in range(MAGIC_LEN)).encode(),
         fields=[FieldDef("magic", "magic", "bytes", is_giveaway=True),
                 FieldDef("file_len", "file_len", "u2", anchored="file_size", is_giveaway=True)],
-        seq="")
+        seq="", varied=varied)
     IDIOMS[idiom][0](rng, s)
     if s.has_blob:
         s.fields.append(FieldDef("blob", "blob", "bytes", is_giveaway=True))

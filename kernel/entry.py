@@ -17,6 +17,10 @@ import coldread
 OUT = Path("/kaggle/working/kaggle_report.json")
 STARTED = time.monotonic()
 REPAIR_DEADLINE_S = 225 * 60  # leaves room to finish inside the 240-minute poll budget
+# The LoRA run gets 11.5 of Kaggle's 12 hours. Training stops itself, adapter saved, in time to score.
+TRAIN_DEADLINE_S, LORA_REPAIR_DEADLINE_S = 9.5 * 3600, 10.75 * 3600
+LORA_EPOCHS = 2
+ADAPTER = OUT.parent / "lora"
 report: dict = {"steps": {}}
 
 
@@ -110,6 +114,93 @@ def train_formats():
         raise RuntimeError(f"formats differ from the locally verified ones: {result['tree_sha256']}")
     result.pop("formats")  # 600 entries, all passing
     return {**result, "checks": check_training_set(Path("/tmp/train"), Path("/tmp/formats"))}
+
+
+def train_formats_quick():
+    """Same files as version 9 self-checked on Kaggle, proved by the hash, so parsing them again is skipped."""
+    from coldread.generate import generate_all, tree_hash
+    from coldread.train_data import check_training_set
+
+    root = Path("/tmp/train")
+    generate_all(root, coldread.TRAIN_SEED, coldread.TRAIN_PER_IDIOM, coldread.TRAIN_PREFIX)
+    if tree_hash(root) != coldread.TRAIN_FORMATS_SHA256:
+        raise RuntimeError("formats differ from the verified ones")
+    return {"tree_sha256": coldread.TRAIN_FORMATS_SHA256, "checks": check_training_set(root, Path("/tmp/formats"))}
+
+
+def varied_formats():
+    from coldread.train_data import check_varied_set
+
+    result = fresh_python("coldread.verify", "/tmp/varied", str(coldread.VARIED_SEED), "4",
+                          coldread.VARIED_PREFIX, "varied")
+    if result["tree_sha256"] != coldread.VARIED_FORMATS_SHA256:
+        raise RuntimeError(f"formats differ from the locally verified ones: {result['tree_sha256']}")
+    return {**result, "checks": check_varied_set(Path("/tmp/varied"), Path("/tmp/train"), Path("/tmp/formats"))}
+
+
+def lora_train():
+    """The real run. The adapter is on disk in /kaggle/working before this step returns."""
+    import peft
+    import torch
+
+    from coldread.model import Model
+    from coldread.train import CONFIG, add_adapter, epochs, train
+    from coldread.train_data import load_examples
+
+    if peft.__version__ != coldread.PEFT_VERSION:
+        raise RuntimeError(f"found peft {peft.__version__}, pinned {coldread.PEFT_VERSION}")
+    holder = Model(find_model())
+    order = epochs(load_examples(Path("/tmp/train"), "xxd"), LORA_EPOCHS)
+    log = train(add_adapter(holder.model), holder.tokenizer, order, ADAPTER, 100, STARTED + TRAIN_DEADLINE_S)
+    weights = ADAPTER / "adapter/adapter_model.safetensors"
+    return {"config": CONFIG, "epochs": LORA_EPOCHS, "variant": "xxd", "peft": peft.__version__,
+            "steps": len(log), "planned_steps": len(order), "stopped_early": len(log) < len(order),
+            "skipped_steps": sum(e["skipped"] for e in log), "last_100_mean_loss":
+            sum(e["loss"] for e in log[-100:]) / len(log[-100:]),
+            "peak_memory_gb": [round(torch.cuda.max_memory_allocated(i) / 1e9, 2) for i in range(2)],
+            "adapter_bytes": weights.stat().st_size,
+            "adapter_sha256": hashlib.sha256(weights.read_bytes()).hexdigest()}
+
+
+_tuned = None
+
+
+def tuned_model():
+    """Fresh base weights plus the adapter as saved, so what is scored is what is on disk."""
+    global _tuned
+    if _tuned is None:
+        import gc
+
+        import torch
+
+        from coldread.model import Model
+        from coldread.train import load_adapter
+
+        gc.collect()
+        torch.cuda.empty_cache()
+        _tuned = Model(find_model())
+        _tuned.model = load_adapter(_tuned.model, ADAPTER / "adapter").eval()
+    return _tuned
+
+
+def score_lora(formats_dir: str, name: str):
+    from coldread.pilot import run_pilot, summarise
+
+    runs = run_pilot(tuned_model(), Path(formats_dir), OUT.parent / f"lora_{name}_runs.jsonl",
+                     STARTED + LORA_REPAIR_DEADLINE_S, variants=("xxd",))
+    summary = summarise(runs)
+    (OUT.parent / f"lora_{name}_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    if summary["harness_errors"]:
+        raise RuntimeError(f"{summary['harness_errors']} attempts crashed in our own code")
+    return summary
+
+
+def lora_frozen():
+    return score_lora("/tmp/formats", "frozen")
+
+
+def lora_varied():
+    return score_lora("/tmp/varied", "varied")
 
 
 def lora_smoke():
@@ -281,14 +372,17 @@ def main(bundle_sha256: str, mode: str) -> None:
         "develop": [install, linux_checks, dev_formats, gpus, model_checksums, develop],
         "develop_probe": [install, linux_checks, dev_formats, gpus, model_checksums, develop_probe],
         "lora_smoke": [install, linux_checks, formats, train_formats, gpus, model_checksums, lora_smoke],
+        "lora": [install, linux_checks, formats, train_formats_quick, varied_formats, acceptance, gpus,
+                 model_checksums, lora_train, lora_frozen, lora_varied],
         "probe": [install, linux_checks, formats, acceptance, gpus, model_checksums, probe],
     }[mode]
     for func in plan:
-        if not step(func.__name__, func):
-            break  # each step relies on the ones before it
+        # Each step relies on the ones before it, except that the two LoRA scorings are independent.
+        if not step(func.__name__, func) and func is not lora_frozen:
+            break
     expected = {func.__name__ for func in plan}
     report["passed"] = set(report["steps"]) == expected and all(s["ok"] for s in report["steps"].values())
     save()
     print("ALL STEPS PASSED" if report["passed"] else "SOME STEPS FAILED", flush=True)
-    if not report["passed"]:
+    if not report["passed"] and mode != "lora":  # a failed kernel might not keep the trained adapter
         sys.exit(1)

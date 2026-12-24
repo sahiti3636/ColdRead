@@ -13,5 +13,7 @@ RUN apt-get update \
  && rm -rf /tmp/ksc.deb /var/lib/apt/lists/*
 
 RUN pip install --no-cache-dir kaitaistruct==0.11 pytest==8.4.2 tokenizers==0.23.1
+# Only for scripts/lora_metrics.py, which reads finished answers.
+RUN pip install --no-cache-dir pyyaml==6.0.3
 ENV PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/work/src
 WORKDIR /work

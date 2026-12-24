@@ -112,3 +112,7 @@ targets do teach. The targets were left unchanged because the brief fixes them.
 is saved to `/kaggle/working` every 100 steps and at the end, before scoring starts, and scoring loads that saved copy.
 A scoring crash does not fail the kernel. Training stops itself at 9.5 hours so scoring always has time. The 600-format
 self-check is not repeated: the hash proves they are the files that passed on Kaggle in version 9.
+
+The measures are computed by `scripts/lora_metrics.py`, written and tested after the launch and before any result. They match
+fields by the generator's own names, which only a trained model can know. So the prompt-only figures in
+`prompt_only_metrics.json` are a fair comparison for endianness, record width and record count only.

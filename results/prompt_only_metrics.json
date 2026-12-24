@@ -1,0 +1,621 @@
+{
+ "set": "frozen",
+ "runs": "results/kaggle_v6/pilot_runs.jsonl",
+ "overall": {
+  "exact_structure": {
+   "yes": 0,
+   "of": 20
+  },
+  "endian_correct": {
+   "yes": 10,
+   "of": 20
+  },
+  "says_little_endian": {
+   "yes": 20,
+   "of": 20
+  },
+  "record_widths": {
+   "yes": 0,
+   "of": 8
+  },
+  "record_count": {
+   "yes": 0,
+   "of": 4
+  },
+  "header_layout": {
+   "yes": 0,
+   "of": 4
+  },
+  "sizes_blob_from_length_and_parses": {
+   "yes": 0,
+   "of": 13
+  },
+  "other_expression_and_parses": {
+   "yes": 0,
+   "of": 12
+  },
+  "payload_size_placed": {
+   "yes": 0,
+   "of": 3
+  },
+  "payload_size_invented": {
+   "yes": 0,
+   "of": 17
+  }
+ },
+ "by_idiom": {
+  "fixed_header": {
+   "exact_structure": {
+    "yes": 0,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 2,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 4,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 0,
+    "of": 0
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 0
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 4
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "other_expression_and_parses": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 3
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 1
+   }
+  },
+  "lp_string": {
+   "exact_structure": {
+    "yes": 0,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 2,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 4,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 0,
+    "of": 0
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 0
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 0
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "other_expression_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 4
+   }
+  },
+  "count_array": {
+   "exact_structure": {
+    "yes": 0,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 2,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 4,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 0,
+    "of": 4
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 0
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 0
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 1
+   },
+   "other_expression_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 4
+   }
+  },
+  "tlv_chunks": {
+   "exact_structure": {
+    "yes": 0,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 2,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 4,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 0,
+    "of": 0
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 0
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 0
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 0
+   },
+   "other_expression_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 4
+   }
+  },
+  "fixed_array": {
+   "exact_structure": {
+    "yes": 0,
+    "of": 4
+   },
+   "endian_correct": {
+    "yes": 2,
+    "of": 4
+   },
+   "says_little_endian": {
+    "yes": 4,
+    "of": 4
+   },
+   "record_widths": {
+    "yes": 0,
+    "of": 4
+   },
+   "record_count": {
+    "yes": 0,
+    "of": 4
+   },
+   "header_layout": {
+    "yes": 0,
+    "of": 0
+   },
+   "sizes_blob_from_length_and_parses": {
+    "yes": 0,
+    "of": 4
+   },
+   "other_expression_and_parses": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_placed": {
+    "yes": 0,
+    "of": 0
+   },
+   "payload_size_invented": {
+    "yes": 0,
+    "of": 4
+   }
+  }
+ },
+ "distinct_answers": 15,
+ "rows": [
+  {
+   "format": "fmt_0001",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"flags\"]], \"u2\", false], [[[\"id\", \"data\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": false,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0002",
+   "idiom": "fixed_header",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"length\"]], \"u2\", false], [[[\"id\", \"data\"], [\"size\", \"length\"]], \"None\", false], [[[\"id\", \"checksum\"]], \"u2\", false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": false,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": false,
+   "payload_size_invented": null
+  },
+  {
+   "format": "fmt_0003",
+   "idiom": "fixed_header",
+   "endian": "le",
+   "earned_f1": 0.5,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"flags\"]], \"u2\", false], [[[\"id\", \"data\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": false,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": false,
+   "payload_size_invented": null
+  },
+  {
+   "format": "fmt_0004",
+   "idiom": "fixed_header",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"flags\"]], \"u2\", false], [[[\"id\", \"data\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": false,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": false,
+   "payload_size_invented": null
+  },
+  {
+   "format": "fmt_0005",
+   "idiom": "lp_string",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u1\", false], [[[\"id\", \"data\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0006",
+   "idiom": "lp_string",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"data\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0007",
+   "idiom": "lp_string",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u1\", false], [[[\"id\", \"data\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0008",
+   "idiom": "lp_string",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"data\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0009",
+   "idiom": "count_array",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"field1\"]], \"u4\", false], [[[\"id\", \"field2\"]], \"u4\", false], [[[\"id\", \"field3\"]], \"u4\", false], [[[\"id\", \"field4\"]], \"u4\", false], [[[\"id\", \"field5\"]], \"u4\", false], [[[\"id\", \"field6\"]], \"u4\", false], [[[\"id\", \"field7\"]], \"u4\", false], [[[\"id\", \"field8\"]], \"u4\", false], [[[\"id\", \"field9\"]], \"u4\", false], [[[\"id\", \"field10\"]], \"u4\", false], [[[\"id\", \"field11\"]], \"u4\", false], [[[\"id\", \"field12\"]], \"u4\", false], [[[\"id\", \"field13\"]], \"u4\", false], [[[\"id\", \"field14\"]], \"u4\", false], [[[\"id\", \"field15\"]], \"u4\", false], [[[\"id\", \"field16\"]], \"u4\", false], [[[\"id\", \"field17\"]], \"u4\", false], [[[\"id\", \"field18\"]], \"u4\", false], [[[\"id\", \"field19\"]], \"u4\", false], [[[\"id\", \"field20\"]], \"u4\", false], [[[\"id\", \"field21\"]], \"u4\", false], [[[\"id\", \"field22\"]], \"u4\", false], [[[\"id\", \"field23\"]], \"u4\", false], [[[\"id\", \"field24\"]], \"u4\", false], [[[\"id\", \"field25\"]], \"u4\", false], [[[\"id\", \"field26\"]], \"u4\", false], [[[\"id\", \"field27\"]], \"u4\", false], [[[\"id\", \"field28\"]], \"u4\", false], [[[\"id\", \"field29\"]], \"u4\", false], [[[\"id\", \"field30\"]], \"u4\", false], [[[\"id\", \"field31\"]], \"u4\", false], [[[\"id\", \"field32\"]], \"u4\", false], [[[\"id\", \"field33\"]], \"u4\", false], [[[\"id\", \"field34\"]], \"u4\", false], [[[\"id\", \"field35\"]], \"u4\", false], [[[\"id\", \"field36\"]], \"u4\", false], [[[\"id\", \"field37\"]], \"u4\", false], [[[\"id\", \"field38\"]], \"u4\", false], [[[\"id\", \"field39\"]], \"u4\", false], [[[\"id\", \"field40\"]], \"u4\", false], [[[\"id\", \"field41\"]], \"u4\", false], [[[\"id\", \"field42\"]], \"u4\", false], [[[\"id\", \"field43\"]], \"u4\", false], [[[\"id\", \"field44\"]], \"u4\", false], [[[\"id\", \"field45\"]], \"u4\", false], [[[\"id\", \"field46\"]], \"u4\", false], [[[\"id\", \"field47\"]], \"u4\", false], [[[\"id\", \"field48\"]], \"u4\", false], [[[\"id\", \"field49\"]], \"u4\", false], [[[\"id\", \"field50\"]], \"u4\", false], [[[\"id\", \"field51\"]], \"u4\", false], [[[\"id\", \"field52\"]], \"u4\", false], [[[\"id\", \"field53\"]], \"u4\", false], [[[\"id\", \"field54\"]], \"u4\", false], [[[\"id\", \"field55\"]], \"u4\", false], [[[\"id\", \"field56\"]], \"u4\", false], [[[\"id\", \"field57\"]], \"u4\", false], [[[\"id\", \"field58\"]], \"u4\", false], [[[\"id\", \"field59\"]], \"u4\", false], [[[\"id\", \"field60\"]], \"u4\", false], [[[\"id\", \"field61\"]], \"u4\", false], [[[\"id\", \"field62\"]], \"u4\", false], [[[\"id\", \"field63\"]], \"u4\", false], [[[\"id\", \"field64\"]], \"u4\", false], [[[\"id\", \"field65\"]], \"u4\", false], [[[\"id\", \"field66\"]], \"u4\", false], [[[\"id\", \"field67\"]], \"u4\", false], [[[\"id\", \"field68\"]], \"u4\", false], [[[\"id\", \"field69\"]], \"u4\", false], [[[\"id\", \"field70\"]], \"u4\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": false,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0010",
+   "idiom": "count_array",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u1\", false], [[[\"id\", \"flags\"]], \"u1\", false], [[[\"id\", \"data\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"block_header\"]], [[[[\"id\", \"block_type\"]], \"u1\", false], [[[\"id\", \"block_size\"]], \"u2\", false]], false], [[[\"id\", \"block_data\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"data\"], [\"size\", \"block_size\"]], \"bytes\", false]], false]], false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": false,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0011",
+   "idiom": "count_array",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"var1\"]], \"u2\", false], [[[\"id\", \"var2\"]], \"u2\", false], [[[\"id\", \"var3\"]], \"u2\", false], [[[\"id\", \"var4\"]], \"u2\", false], [[[\"id\", \"var5\"]], \"u2\", false], [[[\"id\", \"var6\"]], \"u2\", false], [[[\"id\", \"var7\"]], \"u2\", false], [[[\"id\", \"var8\"]], \"u2\", false], [[[\"id\", \"var9\"]], \"u2\", false], [[[\"id\", \"var10\"]], \"u2\", false], [[[\"id\", \"var11\"]], \"u2\", false], [[[\"id\", \"var12\"]], \"u2\", false], [[[\"id\", \"var13\"]], \"u2\", false], [[[\"id\", \"var14\"]], \"u2\", false], [[[\"id\", \"var15\"]], \"u2\", false], [[[\"id\", \"var16\"]], \"u2\", false], [[[\"id\", \"var17\"]], \"u2\", false], [[[\"id\", \"var18\"]], \"u2\", false], [[[\"id\", \"var19\"]], \"u2\", false], [[[\"id\", \"var20\"]], \"u2\", false], [[[\"id\", \"var21\"]], \"u2\", false], [[[\"id\", \"var22\"]], \"u2\", false], [[[\"id\", \"var23\"]], \"u2\", false], [[[\"id\", \"var24\"]], \"u2\", false], [[[\"id\", \"var25\"]], \"u2\", false], [[[\"id\", \"var26\"]], \"u2\", false], [[[\"id\", \"var27\"]], \"u2\", false], [[[\"id\", \"var28\"]], \"u2\", false], [[[\"id\", \"var29\"]], \"u2\", false], [[[\"id\", \"var30\"]], \"u2\", false], [[[\"id\", \"var31\"]], \"u2\", false], [[[\"id\", \"var32\"]], \"u2\", false], [[[\"id\", \"var33\"]], \"u2\", false], [[[\"id\", \"var34\"]], \"u2\", false], [[[\"id\", \"var35\"]], \"u2\", false], [[[\"id\", \"var36\"]], \"u2\", false], [[[\"id\", \"var37\"]], \"u2\", false], [[[\"id\", \"var38\"]], \"u2\", false], [[[\"id\", \"var39\"]], \"u2\", false], [[[\"id\", \"var40\"]], \"u2\", false], [[[\"id\", \"var41\"]], \"u2\", false], [[[\"id\", \"var42\"]], \"u2\", false], [[[\"id\", \"var43\"]], \"u2\", false], [[[\"id\", \"var44\"]], \"u2\", false], [[[\"id\", \"var45\"]], \"u2\", false], [[[\"id\", \"var46\"]], \"u2\", false], [[[\"id\", \"var47\"]], \"u2\", false], [[[\"id\", \"var48\"]], \"u2\", false], [[[\"id\", \"var49\"]], \"u2\", false], [[[\"id\", \"var50\"]], \"u2\", false], [[[\"id\", \"var51\"]], \"u2\", false], [[[\"id\", \"var52\"]], \"u2\", false], [[[\"id\", \"var53\"]], \"u2\", false], [[[\"id\", \"var54\"]], \"u2\", false], [[[\"id\", \"var55\"]], \"u2\", false], [[[\"id\", \"var56\"]], \"u2\", false], [[[\"id\", \"var57\"]], \"u2\", false], [[[\"id\", \"var58\"]], \"u2\", false], [[[\"id\", \"var59\"]], \"u2\", false], [[[\"id\", \"var60\"]], \"u2\", false], [[[\"id\", \"var61\"]], \"u2\", false], [[[\"id\", \"var62\"]], \"u2\", false], [[[\"id\", \"var63\"]], \"u2\", false], [[[\"id\", \"var64\"]], \"u2\", false], [[[\"id\", \"var65\"]], \"u2\", false], [[[\"id\", \"var66\"]], \"u2\", false], [[[\"id\", \"var67\"]], \"u2\", false], [[[\"id\", \"var68\"]], \"u2\", false], [[[\"id\", \"var69\"]], \"u2\", false], [[[\"id\", \"var70\"]], \"u2\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": false,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0012",
+   "idiom": "count_array",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"header\"]], [[[[\"id\", \"header_size\"]], \"u2\", false], [[[\"id\", \"header_data\"], [\"size\", \"header_size\"]], \"None\", false]], false], [[[\"id\", \"data\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"data_size\"]], \"u2\", false], [[[\"id\", \"data_entries\"], [\"repeat\", \"data_size\"]], [[[[\"id\", \"entry_type\"]], \"u1\", false], [[[\"id\", \"entry_value\"]], \"u1\", false]], false]], false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": false,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0013",
+   "idiom": "tlv_chunks",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u1\", false], [[[\"id\", \"data\"], [\"size-eos\", \"True\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0014",
+   "idiom": "tlv_chunks",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"unknown1\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown2\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown3\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown4\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown5\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown6\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown7\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown8\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown9\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown10\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown11\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown12\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown13\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown14\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown15\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown16\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown17\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown18\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown19\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown20\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown21\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown22\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown23\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown24\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown25\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown26\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown27\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown28\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown29\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown30\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown31\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown32\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown33\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown34\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown35\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown36\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown37\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown38\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown39\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown40\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown41\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown42\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown43\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown44\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown45\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown46\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown47\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown48\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown49\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown50\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown51\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown52\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown53\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown54\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown55\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown56\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown57\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown58\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown59\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown60\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown61\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown62\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown63\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown64\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown65\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown66\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown67\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown68\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown69\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"unknown70\"], [\"size\", \"4\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0015",
+   "idiom": "tlv_chunks",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"header\"], [\"size\", \"4\"]], \"None\", false], [[[\"id\", \"data\"], [\"size\", \"eos\"]], \"None\", false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0016",
+   "idiom": "tlv_chunks",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"unknown1\"]], \"u4\", false], [[[\"id\", \"unknown2\"]], \"u4\", false], [[[\"id\", \"unknown3\"]], \"u4\", false], [[[\"id\", \"unknown4\"]], \"u4\", false], [[[\"id\", \"unknown5\"]], \"u4\", false], [[[\"id\", \"unknown6\"]], \"u4\", false], [[[\"id\", \"unknown7\"]], \"u4\", false], [[[\"id\", \"unknown8\"]], \"u4\", false], [[[\"id\", \"unknown9\"]], \"u4\", false], [[[\"id\", \"unknown10\"]], \"u4\", false], [[[\"id\", \"unknown11\"]], \"u4\", false], [[[\"id\", \"unknown12\"]], \"u4\", false], [[[\"id\", \"unknown13\"]], \"u4\", false], [[[\"id\", \"unknown14\"]], \"u4\", false], [[[\"id\", \"unknown15\"]], \"u4\", false], [[[\"id\", \"unknown16\"]], \"u4\", false], [[[\"id\", \"unknown17\"]], \"u4\", false], [[[\"id\", \"unknown18\"]], \"u4\", false], [[[\"id\", \"unknown19\"]], \"u4\", false], [[[\"id\", \"unknown20\"]], \"u4\", false], [[[\"id\", \"unknown21\"]], \"u4\", false], [[[\"id\", \"unknown22\"]], \"u4\", false], [[[\"id\", \"unknown23\"]], \"u4\", false], [[[\"id\", \"unknown24\"]], \"u4\", false], [[[\"id\", \"unknown25\"]], \"u4\", false], [[[\"id\", \"unknown26\"]], \"u4\", false], [[[\"id\", \"unknown27\"]], \"u4\", false], [[[\"id\", \"unknown28\"]], \"u4\", false], [[[\"id\", \"unknown29\"]], \"u4\", false], [[[\"id\", \"unknown30\"]], \"u4\", false], [[[\"id\", \"unknown31\"]], \"u4\", false], [[[\"id\", \"unknown32\"]], \"u4\", false], [[[\"id\", \"unknown33\"]], \"u4\", false], [[[\"id\", \"unknown34\"]], \"u4\", false], [[[\"id\", \"unknown35\"]], \"u4\", false], [[[\"id\", \"unknown36\"]], \"u4\", false], [[[\"id\", \"unknown37\"]], \"u4\", false], [[[\"id\", \"unknown38\"]], \"u4\", false], [[[\"id\", \"unknown39\"]], \"u4\", false], [[[\"id\", \"unknown40\"]], \"u4\", false], [[[\"id\", \"unknown41\"]], \"u4\", false], [[[\"id\", \"unknown42\"]], \"u4\", false], [[[\"id\", \"unknown43\"]], \"u4\", false], [[[\"id\", \"unknown44\"]], \"u4\", false], [[[\"id\", \"unknown45\"]], \"u4\", false], [[[\"id\", \"unknown46\"]], \"u4\", false], [[[\"id\", \"unknown47\"]], \"u4\", false], [[[\"id\", \"unknown48\"]], \"u4\", false], [[[\"id\", \"unknown49\"]], \"u4\", false], [[[\"id\", \"unknown50\"]], \"u4\", false], [[[\"id\", \"unknown51\"]], \"u4\", false], [[[\"id\", \"unknown52\"]], \"u4\", false], [[[\"id\", \"unknown53\"]], \"u4\", false], [[[\"id\", \"unknown54\"]], \"u4\", false], [[[\"id\", \"unknown55\"]], \"u4\", false], [[[\"id\", \"unknown56\"]], \"u4\", false], [[[\"id\", \"unknown57\"]], \"u4\", false], [[[\"id\", \"unknown58\"]], \"u4\", false], [[[\"id\", \"unknown59\"]], \"u4\", false], [[[\"id\", \"unknown60\"]], \"u4\", false], [[[\"id\", \"unknown61\"]], \"u4\", false], [[[\"id\", \"unknown62\"]], \"u4\", false], [[[\"id\", \"unknown63\"]], \"u4\", false], [[[\"id\", \"unknown64\"]], \"u4\", false], [[[\"id\", \"unknown65\"]], \"u4\", false], [[[\"id\", \"unknown66\"]], \"u4\", false], [[[\"id\", \"unknown67\"]], \"u4\", false], [[[\"id\", \"unknown68\"]], \"u4\", false], [[[\"id\", \"unknown69\"]], \"u4\", false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": null,
+   "record_count": null,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": null,
+   "other_expression_and_parses": false,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0017",
+   "idiom": "fixed_array",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"data\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"header\"]], \"u2\", false], [[[\"id\", \"payload\"], [\"size\", \"10\"]], \"bytes\", false], [[[\"id\", \"footer\"]], \"u2\", false]], false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": false,
+   "record_count": false,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0018",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"header\"]], [[[[\"id\", \"field1\"]], \"u2\", false], [[[\"id\", \"field2\"]], \"u2\", false], [[[\"id\", \"field3\"]], \"u2\", false], [[[\"id\", \"field4\"]], \"u2\", false], [[[\"id\", \"field5\"]], \"u2\", false], [[[\"id\", \"field6\"]], \"u2\", false], [[[\"id\", \"field7\"]], \"u2\", false], [[[\"id\", \"field8\"]], \"u2\", false], [[[\"id\", \"field9\"]], \"u2\", false], [[[\"id\", \"field10\"]], \"u2\", false], [[[\"id\", \"field11\"]], \"u2\", false], [[[\"id\", \"field12\"]], \"u2\", false], [[[\"id\", \"field13\"]], \"u2\", false], [[[\"id\", \"field14\"]], \"u2\", false], [[[\"id\", \"field15\"]], \"u2\", false], [[[\"id\", \"field16\"]], \"u2\", false]], false], [[[\"id\", \"data\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"field1\"]], \"u4\", false], [[[\"id\", \"field2\"]], \"u4\", false], [[[\"id\", \"field3\"]], \"u4\", false], [[[\"id\", \"field4\"]], \"u4\", false], [[[\"id\", \"field5\"]], \"u4\", false], [[[\"id\", \"field6\"]], \"u4\", false], [[[\"id\", \"field7\"]], \"u4\", false], [[[\"id\", \"field8\"]], \"u4\", false], [[[\"id\", \"field9\"]], \"u4\", false], [[[\"id\", \"field10\"]], \"u4\", false], [[[\"id\", \"field11\"]], \"u4\", false], [[[\"id\", \"field12\"]], \"u4\", false], [[[\"id\", \"field13\"]], \"u4\", false], [[[\"id\", \"field14\"]], \"u4\", false], [[[\"id\", \"field15\"]], \"u4\", false], [[[\"id\", \"field16\"]], \"u4\", false]], false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": false,
+   "record_count": false,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0019",
+   "idiom": "fixed_array",
+   "endian": "le",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"header\"]], [[[[\"id\", \"field1\"]], \"u2\", false], [[[\"id\", \"field2\"]], \"u2\", false], [[[\"id\", \"field3\"]], \"u2\", false], [[[\"id\", \"field4\"]], \"u2\", false], [[[\"id\", \"field5\"]], \"u2\", false], [[[\"id\", \"field6\"]], \"u2\", false], [[[\"id\", \"field7\"]], \"u2\", false], [[[\"id\", \"field8\"]], \"u2\", false], [[[\"id\", \"field9\"]], \"u2\", false], [[[\"id\", \"field10\"]], \"u2\", false], [[[\"id\", \"field11\"]], \"u2\", false], [[[\"id\", \"field12\"]], \"u2\", false], [[[\"id\", \"field13\"]], \"u2\", false], [[[\"id\", \"field14\"]], \"u2\", false], [[[\"id\", \"field15\"]], \"u2\", false], [[[\"id\", \"field16\"]], \"u2\", false]], false], [[[\"id\", \"data\"], [\"repeat\", \"eos\"]], [[[[\"id\", \"field1\"]], \"u2\", false], [[[\"id\", \"field2\"]], \"u2\", false], [[[\"id\", \"field3\"]], \"u2\", false], [[[\"id\", \"field4\"]], \"u2\", false], [[[\"id\", \"field5\"]], \"u2\", false], [[[\"id\", \"field6\"]], \"u2\", false], [[[\"id\", \"field7\"]], \"u2\", false], [[[\"id\", \"field8\"]], \"u2\", false], [[[\"id\", \"field9\"]], \"u2\", false], [[[\"id\", \"field10\"]], \"u2\", false], [[[\"id\", \"field11\"]], \"u2\", false], [[[\"id\", \"field12\"]], \"u2\", false], [[[\"id\", \"field13\"]], \"u2\", false], [[[\"id\", \"field14\"]], \"u2\", false], [[[\"id\", \"field15\"]], \"u2\", false], [[[\"id\", \"field16\"]], \"u2\", false]], false]]",
+   "exact_structure": false,
+   "endian_correct": true,
+   "says_little_endian": true,
+   "record_widths": false,
+   "record_count": false,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  },
+  {
+   "format": "fmt_0020",
+   "idiom": "fixed_array",
+   "endian": "be",
+   "earned_f1": 0.0,
+   "byte_listing": null,
+   "answer_distinct_shape": "[[[[\"id\", \"magic\"]], \"None\", true], [[[\"id\", \"version\"]], \"u2\", false], [[[\"id\", \"header1\"]], \"u2\", false], [[[\"id\", \"header2\"]], \"u2\", false], [[[\"id\", \"header3\"]], \"u2\", false], [[[\"id\", \"header4\"]], \"u2\", false], [[[\"id\", \"header5\"]], \"u2\", false], [[[\"id\", \"header6\"]], \"u2\", false], [[[\"id\", \"header7\"]], \"u2\", false], [[[\"id\", \"header8\"]], \"u2\", false], [[[\"id\", \"header9\"]], \"u2\", false], [[[\"id\", \"header10\"]], \"u2\", false], [[[\"id\", \"header11\"]], \"u2\", false], [[[\"id\", \"header12\"]], \"u2\", false], [[[\"id\", \"header13\"]], \"u2\", false], [[[\"id\", \"header14\"]], \"u2\", false], [[[\"id\", \"header15\"]], \"u2\", false], [[[\"id\", \"header16\"]], \"u2\", false], [[[\"id\", \"header17\"]], \"u2\", false], [[[\"id\", \"header18\"]], \"u2\", false], [[[\"id\", \"header19\"]], \"u2\", false], [[[\"id\", \"header20\"]], \"u2\", false], [[[\"id\", \"header21\"]], \"u2\", false], [[[\"id\", \"header22\"]], \"u2\", false], [[[\"id\", \"header23\"]], \"u2\", false], [[[\"id\", \"header24\"]], \"u2\", false], [[[\"id\", \"header25\"]], \"u2\", false], [[[\"id\", \"header26\"]], \"u2\", false], [[[\"id\", \"header27\"]], \"u2\", false], [[[\"id\", \"header28\"]], \"u2\", false], [[[\"id\", \"header29\"]], \"u2\", false], [[[\"id\", \"header30\"]], \"u2\", false], [[[\"id\", \"header31\"]], \"u2\", false], [[[\"id\", \"header32\"]], \"u2\", false], [[[\"id\", \"header33\"]], \"u2\", false], [[[\"id\", \"header34\"]], \"u2\", false], [[[\"id\", \"header35\"]], \"u2\", false], [[[\"id\", \"header36\"]], \"u2\", false], [[[\"id\", \"header37\"]], \"u2\", false], [[[\"id\", \"header38\"]], \"u2\", false], [[[\"id\", \"header39\"]], \"u2\", false], [[[\"id\", \"header40\"]], \"u2\", false], [[[\"id\", \"header41\"]], \"u2\", false], [[[\"id\", \"header42\"]], \"u2\", false], [[[\"id\", \"header43\"]], \"u2\", false], [[[\"id\", \"header44\"]], \"u2\", false], [[[\"id\", \"header45\"]], \"u2\", false], [[[\"id\", \"header46\"]], \"u2\", false], [[[\"id\", \"header47\"]], \"u2\", false], [[[\"id\", \"header48\"]], \"u2\", false], [[[\"id\", \"header49\"]], \"u2\", false], [[[\"id\", \"header50\"]], \"u2\", false], [[[\"id\", \"header51\"]], \"u2\", false], [[[\"id\", \"header52\"]], \"u2\", false], [[[\"id\", \"header53\"]], \"u2\", false], [[[\"id\", \"header54\"]], \"u2\", false], [[[\"id\", \"header55\"]], \"u2\", false], [[[\"id\", \"header56\"]], \"u2\", false], [[[\"id\", \"header57\"]], \"u2\", false], [[[\"id\", \"header58\"]], \"u2\", false], [[[\"id\", \"header59\"]], \"u2\", false], [[[\"id\", \"header60\"]], \"u2\", false], [[[\"id\", \"header61\"]], \"u2\", false], [[[\"id\", \"header62\"]], \"u2\", false], [[[\"id\", \"header63\"]], \"u2\", false], [[[\"id\", \"header64\"]], \"u2\", false], [[[\"id\", \"header65\"]], \"u2\", false], [[[\"id\", \"header66\"]], \"u2\", false], [[[\"id\", \"header67\"]], \"u2\", false], [[[\"id\", \"header68\"]], \"u2\", false], [[[\"id\", \"header69\"]], \"u2\", false]]",
+   "exact_structure": false,
+   "endian_correct": false,
+   "says_little_endian": true,
+   "record_widths": false,
+   "record_count": false,
+   "header_layout": null,
+   "sizes_blob_from_length_and_parses": false,
+   "other_expression_and_parses": null,
+   "payload_size_placed": null,
+   "payload_size_invented": false
+  }
+ ]
+}

@@ -35,3 +35,31 @@ the worst case. No scored format is used for training or generation. It passes i
 
 It also measures speed and memory, which set the length of the real run. What it generates is not evidence of
 learning: those formats were trained on.
+
+## Smoke test result (version 9): passed
+
+- All 600 training formats passed the self-check on Kaggle and matched the hash.
+- 20 of 20 steps ran, none skipped. Loss went from 0.81 at the first step to 0.21 at the last.
+- One example's loss: 0.762 untrained, 0.209 trained, 0.209 after reloading. The reloaded adapter was identical.
+- Peak memory 12.4 and 12.3 GB, including the longest training example (9,302 tokens).
+- 307 tokens per second, which puts one epoch of 600 at 3.6 hours for `xxd` and 3.0 for `compact`.
+- Raw files are in `kaggle_v9/`. The 161 MB adapter is not committed; its SHA-256 is
+  `f76bf7010e41bcdef1fb58db2808edd57f6182ae43ad4865934b7e718aa802b7`.
+
+After 20 steps the model already writes the generator's style. Its three answers were nearly the same grammar, an
+array of two-field records, although none of the three files is a fixed array.
+
+## Problem found before the real run: one memorised answer clears the 0.20 gate
+
+Those answers raised the question of what a fixed answer earns once the generator's layouts can be memorised.
+`scripts/fixed_answer_floor.py` gives one training layout as the answer to all 20 scored formats, reading only the
+magic (Docker, `fixed_answer_floor.json`). It tried every distinct layout except for `fixed_header`, where it tried the
+six most common.
+
+- **The best single answer earns 0.321**, from a fixed array of records. 13 of the 24 layouts tried reach 0.20.
+- The `tlv_chunks` grammar earns exactly 0.200: right on its own four formats and 0 elsewhere.
+- None of the earlier floors shows this. The byte-listing check does not fire on these answers either.
+- Endianness is affected too: always answering one byte order now scores 50%, not 0%.
+- The best layout was picked using the scored formats, so 0.321 is slightly generous as a floor.
+
+No LoRA score exists yet. The threshold is the project owner's decision and has not been changed.

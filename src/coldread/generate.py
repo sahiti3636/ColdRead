@@ -104,16 +104,16 @@ def _dump(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def generate_all(out: Path, seed: int = SEED) -> dict:
+def generate_all(out: Path, seed: int = SEED, per_idiom: int = FORMATS_PER_IDIOM, prefix: str = "fmt") -> dict:
     """Write every format to `out`, which must be empty, and return the resampling log."""
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"{out} is not empty")
     log = {idiom: {"attempts": 0, "discarded_formats": 0, "violations": {}} for idiom in IDIOMS}
     number = 0
     for idiom in IDIOMS:
-        for i in range(FORMATS_PER_IDIOM):
+        for i in range(per_idiom):
             number += 1
-            format_id = f"fmt_{number:04d}"
+            format_id = f"{prefix}_{number:04d}"
             # Balanced within each idiom, so idiom and byte order are never confounded.
             endian = ("le", "be")[i % 2]
             s, samples, analysis = generate_format(Random(f"{seed}:{format_id}"), idiom, endian, log[idiom])

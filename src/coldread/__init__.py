@@ -8,6 +8,12 @@ DEV_SEED = 777001
 DEV_FORMATS_SHA256 = "b23d92257c34420c4347dd07adc61111e58b448e2115fb99f5deaa657c3ac6fd"
 DEV_ROUNDS = tuple([f"fmt_{4 * idiom + i:04d}" for idiom in range(5) for i in pair] for pair in ((1, 2), (3, 4)))
 
+# LoRA training formats (brief 11.2). The id prefix keeps them apart from every other format.
+TRAIN_SEED = 555001
+TRAIN_PER_IDIOM = 120
+TRAIN_PREFIX = "train"
+TRAIN_FORMATS_SHA256 = "0f90a087f811c14acc0a2ae45781c0db578453e62f793d61b759cfd12db55526"
+
 KSC_VERSION = "0.11"
 KSC_DEB_URL = (
     "https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/"
@@ -34,6 +40,7 @@ PYTHON_MINOR = "3.13"  # Kaggle's; Docker matches it
 TORCH_VERSION = "2.11.0+cu130"
 TRANSFORMERS_VERSION = "5.20.2"
 ACCELERATE_VERSION = "1.15.0"
+PEFT_VERSION = "0.22.0"
 
 # generate.tree_hash() of the 20 formats verified locally. Kaggle must reproduce it.
 FORMATS_SHA256 = "3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f"

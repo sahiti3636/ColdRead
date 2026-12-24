@@ -57,6 +57,8 @@ def install():
     if subprocess.run(["dpkg", "-i", str(deb)], capture_output=True).returncode != 0:
         sh("apt-get", "install", "-y", "-qq", "-f")
     sh(sys.executable, "-m", "pip", "install", "-q", f"kaitaistruct=={coldread.KAITAI_RUNTIME_VERSION}")
+    if report["mode"].startswith("lora"):  # without its dependencies, so the pinned torch and transformers stay put
+        sh(sys.executable, "-m", "pip", "install", "-q", "--no-deps", f"peft=={coldread.PEFT_VERSION}")
     java = subprocess.run(["java", "-version"], capture_output=True, text=True)
     return {"java": java.stderr.strip()}
 
@@ -96,6 +98,43 @@ def dev_formats():
     for name in chosen:
         shutil.copytree(f"/tmp/dev_all/{name}", f"/tmp/dev_formats/{name}")
     return {**result, "used": chosen}
+
+
+def train_formats():
+    """All 600 training formats, checked exactly like the scored ones, sharing nothing with them."""
+    from coldread.train_data import check_training_set
+
+    result = fresh_python("coldread.verify", "/tmp/train", str(coldread.TRAIN_SEED),
+                          str(coldread.TRAIN_PER_IDIOM), coldread.TRAIN_PREFIX)
+    if result["tree_sha256"] != coldread.TRAIN_FORMATS_SHA256:
+        raise RuntimeError(f"formats differ from the locally verified ones: {result['tree_sha256']}")
+    result.pop("formats")  # 600 entries, all passing
+    return {**result, "checks": check_training_set(Path("/tmp/train"), Path("/tmp/formats"))}
+
+
+def lora_smoke():
+    """20 steps on 20 training formats (brief 11.3). Touches no scored format."""
+    import peft
+
+    from coldread.model import Model
+    from coldread.train import encode, smoke
+    from coldread.train_data import load_examples
+
+    if peft.__version__ != coldread.PEFT_VERSION:
+        raise RuntimeError(f"found peft {peft.__version__}, pinned {coldread.PEFT_VERSION}")
+    root = find_model()
+    sets = {v: load_examples(Path("/tmp/train"), v) for v in ("xxd", "compact")}
+    result = smoke(lambda: Model(root), sets["xxd"], OUT.parent / "lora_smoke")
+    from transformers import AutoTokenizer
+
+    tokenizer, epoch = AutoTokenizer.from_pretrained(root), {}
+    for variant, examples in sets.items():
+        sizes = [tuple(map(len, encode(tokenizer, e))) for e in examples]
+        total = sum(p + a for p, a in sizes)
+        epoch[variant] = {"tokens": total, "longest": max(p + a for p, a in sizes),
+                          "longest_answer": max(a for _, a in sizes),
+                          "estimated_hours_per_epoch": round(total / result["tokens_per_second"] / 3600, 2)}
+    return {**result, "peft": peft.__version__, "one_epoch_of_600": epoch}
 
 
 def develop():
@@ -241,6 +280,7 @@ def main(bundle_sha256: str, mode: str) -> None:
         "pilot": [install, linux_checks, formats, acceptance, gpus, model_checksums, pilot],
         "develop": [install, linux_checks, dev_formats, gpus, model_checksums, develop],
         "develop_probe": [install, linux_checks, dev_formats, gpus, model_checksums, develop_probe],
+        "lora_smoke": [install, linux_checks, formats, train_formats, gpus, model_checksums, lora_smoke],
         "probe": [install, linux_checks, formats, acceptance, gpus, model_checksums, probe],
     }[mode]
     for func in plan:

@@ -59,15 +59,26 @@ def grammar_of(text: str, prompt: str) -> str:
 
 
 def longest_enumeration(ksy: str) -> int:
-    """Most consecutive fields with the same shape and a running number in their names."""
+    """Most consecutive fields with the same shape and a running number in their names.
+
+    Reads both `- id: x` over several lines and the generator's own `- {id: x, type: u1}`."""
     best = streak = 0
     previous = None
+    ksy = re.sub(r"- \{\s*id:\s*(\w+)\s*,?([^{}]*)\}", r"- id: \1\n\2", ksy)
     for name, body in re.findall(r"- id: (\w+)\n((?:(?!\s*- id:).*\n?)*)", ksy):
         match = re.fullmatch(r"(\D+)(\d+)", name)
         key = (match.group(1), body.strip()) if match else None
         streak = streak + 1 if key and key == previous else (1 if key else 0)
         previous, best = key, max(best, streak)
     return best
+
+
+def lists_bytes(ksy: str) -> bool:
+    """Numbered fields in a row, or one integer field repeated bare. No real format here does either."""
+    items = re.sub(r"- \{([^{}]*)\}", lambda m: "- " + m.group(1).replace(",", "\n"), ksy)
+    bare = any(re.search(r"\btype:\s*[us][1248]\b", item) and re.search(r"\brepeat:", item)
+               for item in re.split(r"^\s*- ", items, flags=re.MULTILINE))
+    return bare or longest_enumeration(ksy) >= ENUMERATION
 
 
 def attempt(model, messages: list[dict], manifest: dict, samples: dict[str, Path], prompt: str) -> dict:
@@ -78,7 +89,7 @@ def attempt(model, messages: list[dict], manifest: dict, samples: dict[str, Path
     else:
         result = {"compiled": False, "compiler_stderr": "", "parsed_all": False, "failure": "no_grammar",
                   "samples": {}, "scores": ZERO}
-    result.update(copied=copied(ksy), enumerated=longest_enumeration(ksy) >= ENUMERATION)
+    result.update(copied=copied(ksy), enumerated=lists_bytes(ksy))
     record = {**asdict(generation), **result, "failure_before_truncation": None}
     if generation.truncated:
         # An unfinished answer scores 0, but whether it compiled and parsed is kept as measured, so

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Bundle the code, push it to Kaggle, and log the push. Use --no-push to only bundle.
 # KERNEL_MODE: formats (no model), full (model smoke test), develop (compare
-# prompts on other formats), pilot (a scored run), develop_probe or probe (the same two for reasoning).
+# prompts on other formats), pilot (a scored run), develop_probe or probe (the same two for reasoning), lora_smoke (20 training steps).
 # KERNEL_TIMEOUT_S caps the session on Kaggle's side, so a hung run cannot drain the quota.
 set -euo pipefail
 cd "$(dirname "$0")/.."

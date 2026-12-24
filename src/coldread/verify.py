@@ -8,7 +8,8 @@ from pathlib import Path
 
 from coldread import SEED
 from coldread.compile import compile_ksy
-from coldread.generate import MIN_EARNED, generate_all, tree_hash
+from coldread.generate import FORMATS_PER_IDIOM, MIN_EARNED, generate_all, tree_hash
+from coldread.idioms import IDIOMS
 from coldread.score import collapse, leaves
 
 
@@ -95,19 +96,19 @@ def check_format(folder: Path) -> dict:
     return result
 
 
-def run(formats_dir: Path, seed: int = SEED) -> dict:
-    log = generate_all(formats_dir, seed)
+def run(formats_dir: Path, seed: int = SEED, per_idiom: int = FORMATS_PER_IDIOM, prefix: str = "fmt") -> dict:
+    log = generate_all(formats_dir, seed, per_idiom, prefix)
     folders = sorted(p for p in formats_dir.iterdir() if p.is_dir())
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(check_format, folders))
     passed = sum(not r["problems"] for r in results)
     return {"python": sys.version, "seed": seed, "tree_sha256": tree_hash(formats_dir), "passed_formats": passed,
-            "total_formats": len(results), "passed": passed == len(results) == 20,
+            "total_formats": len(results), "passed": passed == len(results) == per_idiom * len(IDIOMS),
             "resampling": log, "formats": results}
 
 
-if __name__ == "__main__":  # verify <formats dir> [seed] <report.json>
-    report = run(Path(sys.argv[1]), *map(int, sys.argv[2:-1]))
+if __name__ == "__main__":  # verify <formats dir> [seed [per idiom [id prefix]]] <report.json>
+    report = run(Path(sys.argv[1]), *map(int, sys.argv[2:-1][:2]), *sys.argv[4:-1])
     Path(sys.argv[-1]).write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "formats"}, indent=1))
     for r in report["formats"]:

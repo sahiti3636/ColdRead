@@ -178,3 +178,24 @@ def test_enumeration_counts_numbered_runs_only():
 
     assert longest_enumeration("".join(f"  - id: f{i}\n    type: u1\n" for i in range(9))) == 9
     assert longest_enumeration("  - id: magic\n    size: 4\n  - id: x1\n    type: u1\n") == 1
+
+
+def test_byte_listing_is_caught_in_the_generators_own_style():
+    from coldread.pilot import lists_bytes, longest_enumeration
+
+    flow = "seq:\n" + "".join(f"  - {{id: byte_{i}, type: u1}}\n" for i in range(9))
+    assert longest_enumeration(flow) == 9 and lists_bytes(flow)
+    assert lists_bytes("seq:\n  - {id: all, type: u1, repeat: eos}\n")
+    assert lists_bytes("seq:\n  - id: all\n    type: u1\n    repeat: eos\n")
+    assert not lists_bytes("seq:\n  - {id: n, type: u1}\n  - {id: r, type: record, repeat: expr, repeat-expr: n}\n")
+
+
+def test_training_set_is_balanced_and_overlap_is_refused(tmp_path):
+    from coldread.train_data import check_training_set
+
+    generate_all(tmp_path / "scored")
+    generate_all(tmp_path / "train", 555001, 4, "train")
+    assert check_training_set(tmp_path / "train", tmp_path / "scored")["answers_flagged"] == []
+    generate_all(tmp_path / "copy", prefix="fmt")
+    with pytest.raises(RuntimeError, match="unusable"):
+        check_training_set(tmp_path / "copy", tmp_path / "scored")

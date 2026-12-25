@@ -1,0 +1,196 @@
+# Cold Read
+
+Files are just bytes until you know where one field ends and the next begins.
+If you show a language model eight files in a format it has never seen, can it work out where the fields are?
+And does it do any better than a short script that just compares the files?
+
+## Result
+
+**No. A script with no machine learning beats the fine-tuned model, and the model's best scores come from memorized layouts.**
+
+![Bar chart. On layouts seen in training the fine-tuned model scores 0.935 and the script 0.970. On unseen layouts the model scores 0.575, below the 0.618 memorization ceiling, and the script scores 0.949.](docs/headline.svg)
+
+This is a benchmark and ablation study of one 7B model (Qwen2.5-Coder-7B-Instruct) on generated file formats. Scores run from 0 to 1 and
+measure how many of the real field boundaries were found, leaving out the ones anybody could guess.
+
+| | Trained layouts (20 formats) | Unseen layouts (20 formats) |
+|---|---|---|
+| Model, prompt only | 0.025 (no training) | not run |
+| Model, fine-tuned (LoRA) | 0.935 | **0.575** |
+| Best recited training layout per format type | 0.874 | **0.618** |
+| **Script, no machine learning** | 0.970 | **0.949** |
+
+What failed, and what is still open:
+
+- **Gate 1, prompting: failed.** It scored 0.025 and needed 0.20. Asking the model to reason first did not help: its one good answer was an
+  accidental match.
+- **Gate 3, fine-tuning: failed.** 0.935 looks like success, but 18 of those 20 layouts were in the training data. On unseen layouts the model
+  got the exact structure of 2 out of 20, both of the same type. The pre-registered reading is "no evidence" that it reads structure.
+- **The script wins off-distribution.** The rule, fixed before it ran: at 0.575 or more, fine-tuning gave no measurable advantage over a
+  heuristic. It scored 0.949. The information was in the bytes, and the model did not use it.
+- **What the model memorized.** It fits new widths into a familiar arrangement, but recites field order and names from training even when the bytes
+  say otherwise:
+
+  | Change from training | Fine-tuned model | Script |
+  |---|---|---|
+  | Wider field, same position | 7/7 | 6/7 |
+  | Fields reordered inside a record | **0/9** | 8/9 |
+  | Altered chunk format | **0/16** | 16/16 |
+
+  In those first 7, it also swapped the meanings: it called the constant byte `status` and the varying byte `marker`, because of where they
+  sat in training.
+- **Byte order: unresolved.** The model gets it right on ordinary files (20/20 on both sets). On files built to mislead every shortcut tested it got
+  12/20, where 15 was needed to show it uses the file size and 10 is what a constant answer scores. How it does it is unknown.
+
+Gate 2 only asked whether the prompts fit in the context window. They do.
+
+## One example
+
+The model gets eight files like this one and must write a grammar in [Kaitai Struct](https://kaitai.io), a language for describing file formats.
+Here is the smallest file of format `rep_0014`, whole:
+
+```
+00000000: 57 46 4b 4f 00 4b 11 6e 3d 78 03 f0 38 78 08 be  WFKO.K.n=x..8x..
+00000010: 30 78 03 81 64 78 08 7f 79 78 08 a2 9b 78 03 a1  0x..dx..yx...x..
+00000020: 54 78 08 d3 f6 78 03 0b 86 78 08 f7 0d 78 08 b9  Tx...x...x...x..
+00000030: 5a 78 03 20 34 78 08 49 19 78 03 50 10 78 03 e6  Zx. 4x.I.x.P.x..
+00000040: d4 78 08 d8 5c 78 08 a1 6f 78 03                 .x..\x..ox.
+```
+
+`57 46 4b 4f` is a signature, `00 4b` is the file size (75) and `11` is a count (17). Then come 17 records of 4 bytes. The `78` that
+returns every 4 bytes is always the **third** byte of its record.
+
+<table>
+<tr><th>The truth</th><th>The fine-tuned model (score 0.34)</th></tr>
+<tr><td>
+
+```yaml
+seq:
+  - {id: magic, contents: [0x57, 0x46, 0x4b, 0x4f]}
+  - {id: file_len, type: u2}
+  - {id: num_records, type: u1}
+  - {id: records, type: record,
+     repeat: expr, repeat-expr: num_records}
+types:
+  record:
+    seq:
+      - {id: reading, type: u2}
+      - {id: marker, type: u1}
+      - {id: status, type: u1}
+```
+
+</td><td>
+
+```yaml
+seq:
+  - {id: magic, contents: [0x57, 0x46, 0x4b, 0x4f]}
+  - {id: file_len, type: u2}
+  - {id: num_records, type: u1}
+  - {id: records, type: record,
+     repeat: expr, repeat-expr: num_records}
+types:
+  record:
+    seq:
+      - {id: marker, type: u1}
+      - {id: reading, type: u2}
+      - {id: status, type: u1}
+```
+
+</td></tr>
+</table>
+
+So the first records are really cut like this, and the model cuts them like that:
+
+| | Record 1 | Record 2 | Record 3 |
+|---|---|---|---|
+| Truth: `reading`, `marker`, `status` | `6e 3d` · `78` · `03` | `f0 38` · `78` · `08` | `be 30` · `78` · `03` |
+| Model: `marker`, `reading`, `status` | `6e` · `3d 78` · `03` | `f0` · `38 78` · `08` | `be` · `30 78` · `03` |
+
+The outer structure is right, and so is the record size. But every record in training started with a constant `marker` byte, so the model puts one
+first here too, although that byte varies from record to record and the constant `78` is two places later. The model even labelled its answer
+`train_0304`, the name of a training format with the same record layout. The script finds every boundary in this format.
+
+(Line breaks added and the `meta` header left out. The full answer is in
+[the raw output](results/kaggle_recombination_v1/recombination_part1_runs.jsonl).)
+
+## Limitations
+
+- **Train and test come from one generator** with five building blocks: a fixed header, a length-prefixed string, a counted array, tagged chunks and
+  a fixed array. Each format uses one.
+- **"Unseen layouts" are new combinations of those same building blocks,** not real formats and not new kinds of structure.
+- **No real file format was ever tested.** Nothing here shows how the model or the script would do on one.
+- **One model, one training budget:** 600 formats, 2 epochs, one run, one seed. No ablations of the training itself: no other data sizes, model
+  sizes or settings. "Ablation" here means controlled changes to the prompt, the test layouts and the test files.
+- **18 of the 20 frozen test layouts appear in training.** That is why 0.935 is not evidence of generalization.
+- **The script's author also wrote the generator.** It was committed before its only run and uses no names, widths or field orders from the generator, but
+  its author knew which kinds of structure to look for. A stranger's script might score lower.
+- **0.618 assumes a memorizer that recites one layout per format type.** One that could pick the best training layout for each file would reach 0.708.
+  The model is below both.
+- **Small samples:** 4 formats per type in each 20-format set.
+- **The metric counts boundaries, not meaning.** A right boundary with a wrong name scores full marks.
+- **The 16-of-64 count in the follow-up test is not load-bearing.** Its reading depends on which of two baselines is used. See
+  [the details](results/recombination_results.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+    G[Generator<br/>5 building blocks] --> S[Formats<br/>8 sample files each]
+    G --> T[True field positions]
+    S --> P[Prompt only]
+    S --> L[LoRA fine-tuned]
+    S --> D[Script, no ML]
+    P --> K[.ksy grammar]
+    L --> K
+    D --> K
+    K --> C[ksc compile]
+    C --> R[Parser runs sandboxed<br/>on all 8 samples]
+    R --> B[Field spans]
+    B --> F[F1 score]
+    T --> F
+```
+
+Every answer takes the same path, whoever wrote it. A grammar that fails to compile, or fails on any one sample, scores 0. Boundaries that anybody could
+guess (the signature, the file length and "the rest of the file") do not count. Rules and thresholds were committed before each scored run.
+
+## Reproduce
+
+You need Docker. This rebuilds the formats from their seeds, checks their hashes, and runs the script and the chart:
+
+```bash
+docker build -t coldread:py3.13 docker/
+docker run --rm -v "$PWD":/work coldread:py3.13 python -m pytest -q
+docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/differ_run.py differ_check.json   # about 30 s
+docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/headline_chart.py
+```
+
+To redo the analysis of the 104 saved follow-up answers:
+
+```bash
+docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/recombination_report.py \
+  results/kaggle_recombination_v1 results/recombination_formats.json recombination_check.json
+```
+
+The model runs need Kaggle with two T4 GPUs. Put your own username in `kernel/kernel-metadata.json`, then run
+`KERNEL_MODE=pilot bash scripts/build_kernel.sh` (prompt only) or `KERNEL_MODE=lora KERNEL_TIMEOUT_S=<seconds>` (training took 7.8 hours, then scoring).
+The trained adapter is not in this repo. Its SHA-256 is in [`src/coldread/__init__.py`](src/coldread/__init__.py).
+
+| Pinned | Version |
+|---|---|
+| Model | Qwen2.5-Coder-7B-Instruct, revision `c03e6d358207e414f1eca0bb1891e29f1db0e242`, fp16 |
+| Python | 3.13 |
+| Kaitai compiler and Python runtime | 0.11, 0.11 |
+| torch, transformers | 2.11.0+cu130, 5.20.2 |
+| accelerate, peft | 1.15.0, 0.22.0 |
+| Kaggle CLI | 2.0.0 |
+| Seeds | test 20261223, training 555001, unseen layouts 888013, follow-up 900001 |
+
+## Where to look
+
+| File | What it holds |
+|---|---|
+| [pilot_report.md](results/pilot_report.md) | The main report, all arms and gates |
+| [differ_rules.md](results/differ_rules.md), [differ_results.md](results/differ_results.md) | The script: rules first, then results |
+| [lora_notes.md](results/lora_notes.md) | Fine-tuning: rules, bands and full results |
+| [recombination_rules.md](results/recombination_rules.md), [recombination_results.md](results/recombination_results.md) | The follow-up test: what the model memorized, and byte order |
+| [src/coldread/](src/coldread/) | Generator, renderer, sandbox, scorer, training and the script (`differ.py`) |

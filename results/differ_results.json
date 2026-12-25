@@ -1,0 +1,2915 @@
+{
+ "python": "3.13.18 (main, Dec 19 2026, 03:11:56) [GCC 12.2.0]",
+ "ksc": "0.11",
+ "formats_sha256": {
+  "frozen": "3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f",
+  "varied": "3f27a9ac0906910994b339e5933c18b989caed94312d440f5a542b43d0324bcb",
+  "part1": "2f1504c6045cd5586db51743270f9ade62daace5a40f598a666d47da9bd8ad40"
+ },
+ "sets": {
+  "frozen": {
+   "formats": 20,
+   "earned_f1": 0.97,
+   "raw_earned_f1": 0.97,
+   "precision": 0.9666666666666666,
+   "recall": 0.975,
+   "perfect": 19,
+   "compiled": 20,
+   "parsed_all": 20,
+   "byte_listing": 0,
+   "by_idiom": {
+    "fixed_header": {
+     "formats": 4,
+     "earned_f1": 0.85,
+     "raw_earned_f1": 0.85,
+     "precision": 0.8333333333333334,
+     "recall": 0.875,
+     "perfect": 3,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    },
+    "lp_string": {
+     "formats": 4,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 4,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    },
+    "count_array": {
+     "formats": 4,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 4,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    },
+    "tlv_chunks": {
+     "formats": 4,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 4,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    },
+    "fixed_array": {
+     "formats": 4,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 4,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    }
+   },
+   "rows": [
+    {
+     "format": "fmt_0001",
+     "idiom": "fixed_header",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.015,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "fmt_0002",
+     "idiom": "fixed_header",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.033,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: size6, type: u2be}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "fmt_0003",
+     "idiom": "fixed_header",
+     "endian": "le",
+     "earned_f1": 0.4,
+     "scores": {
+      "all": {
+       "precision": 0.6666666666666666,
+       "recall": 0.8,
+       "f1": 0.7272727272727273
+      },
+      "earned": {
+       "precision": 0.3333333333333333,
+       "recall": 0.5,
+       "f1": 0.4
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.038,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: size6, type: u2le}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "fmt_0004",
+     "idiom": "fixed_header",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.05,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: size10, type: u2be}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "fmt_0005",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.02,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "fmt_0006",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.038,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "fmt_0007",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.016,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "fmt_0008",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.034,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "fmt_0009",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "fmt_0010",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.008,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "fmt_0011",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.018,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "fmt_0012",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.008,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "fmt_0013",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "fmt_0014",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "fmt_0015",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "fmt_0016",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "fmt_0017",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.013,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "fmt_0018",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.013,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "fmt_0019",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.012,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "fmt_0020",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    }
+   ]
+  },
+  "varied": {
+   "formats": 20,
+   "earned_f1": 0.9485714285714286,
+   "raw_earned_f1": 0.9485714285714286,
+   "precision": 0.95,
+   "recall": 0.95,
+   "perfect": 18,
+   "compiled": 20,
+   "parsed_all": 20,
+   "byte_listing": 0,
+   "by_idiom": {
+    "fixed_header": {
+     "formats": 4,
+     "earned_f1": 0.8928571428571428,
+     "raw_earned_f1": 0.8928571428571428,
+     "precision": 0.875,
+     "recall": 0.9166666666666666,
+     "perfect": 3,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    },
+    "lp_string": {
+     "formats": 4,
+     "earned_f1": 0.85,
+     "raw_earned_f1": 0.85,
+     "precision": 0.875,
+     "recall": 0.8333333333333334,
+     "perfect": 3,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    },
+    "count_array": {
+     "formats": 4,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 4,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    },
+    "tlv_chunks": {
+     "formats": 4,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 4,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    },
+    "fixed_array": {
+     "formats": 4,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 4,
+     "compiled": 4,
+     "parsed_all": 4,
+     "byte_listing": 0
+    }
+   },
+   "rows": [
+    {
+     "format": "var_0001",
+     "idiom": "fixed_header",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.052,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "var_0002",
+     "idiom": "fixed_header",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.033,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: size7, type: u2be}\n  - {id: f9, type: u1}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "var_0003",
+     "idiom": "fixed_header",
+     "endian": "le",
+     "earned_f1": 0.5714285714285714,
+     "scores": {
+      "all": {
+       "precision": 0.7142857142857143,
+       "recall": 0.8333333333333334,
+       "f1": 0.7692307692307693
+      },
+      "earned": {
+       "precision": 0.5,
+       "recall": 0.6666666666666666,
+       "f1": 0.5714285714285714
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.014,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u4}\n  - {id: f12, type: u1}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "var_0004",
+     "idiom": "fixed_header",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.045,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: size9, type: u2be}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "var_0005",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 0.4,
+     "scores": {
+      "all": {
+       "precision": 0.75,
+       "recall": 0.5,
+       "f1": 0.6
+      },
+      "earned": {
+       "precision": 0.5,
+       "recall": 0.3333333333333333,
+       "f1": 0.4
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.014,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "var_0006",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.015,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "var_0007",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.027,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "var_0008",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.03,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "var_0009",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "var_0010",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.015,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "var_0011",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "var_0012",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "var_0013",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "var_0014",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "var_0015",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "var_0016",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "var_0017",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "var_0018",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "var_0019",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.014,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "var_0020",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.01,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    }
+   ]
+  },
+  "part1": {
+   "formats": 64,
+   "earned_f1": 0.9956823851699771,
+   "raw_earned_f1": 0.9956823851699771,
+   "precision": 0.9968681930426156,
+   "recall": 0.9954194568452381,
+   "perfect": 62,
+   "compiled": 64,
+   "parsed_all": 64,
+   "byte_listing": 0,
+   "by_idiom": {
+    "lp_string": {
+     "formats": 16,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 16,
+     "compiled": 16,
+     "parsed_all": 16,
+     "byte_listing": 0
+    },
+    "count_array": {
+     "formats": 16,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 16,
+     "compiled": 16,
+     "parsed_all": 16,
+     "byte_listing": 0
+    },
+    "tlv_chunks": {
+     "formats": 16,
+     "earned_f1": 1.0,
+     "raw_earned_f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "perfect": 16,
+     "compiled": 16,
+     "parsed_all": 16,
+     "byte_listing": 0
+    },
+    "fixed_array": {
+     "formats": 16,
+     "earned_f1": 0.9827295406799084,
+     "raw_earned_f1": 0.9827295406799084,
+     "precision": 0.9874727721704624,
+     "recall": 0.9816778273809523,
+     "perfect": 14,
+     "compiled": 16,
+     "parsed_all": 16,
+     "byte_listing": 0
+    }
+   },
+   "rows": [
+    {
+     "format": "new_0001",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.04,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "new_0002",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.014,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "new_0003",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.053,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "new_0004",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.027,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "new_0005",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.02,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "new_0006",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.013,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "new_0007",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.013,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "new_0008",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.016,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "new_0009",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0010",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.015,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0011",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.014,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0012",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.01,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0013",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.013,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0014",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0015",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.012,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0016",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0017",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.003,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "new_0018",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "new_0019",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.003,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "new_0020",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "new_0021",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "new_0022",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "new_0023",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "new_0024",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "new_0025",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.012,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0026",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.008,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0027",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.01,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0028",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 5}\n  - {id: after0, type: u1}\n  - {id: after1, type: u1}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, size: 3}\n"
+    },
+    {
+     "format": "new_0029",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0030",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.012,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0031",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "new_0032",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 5}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0001",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.016,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "rep_0002",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.013,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "rep_0003",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.014,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "rep_0004",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.028,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "rep_0005",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.012,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "rep_0006",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.019,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "rep_0007",
+     "idiom": "lp_string",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.015,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "rep_0008",
+     "idiom": "lp_string",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.015,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n"
+    },
+    {
+     "format": "rep_0009",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.02,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0010",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.028,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0011",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.014,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0012",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0013",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.008,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0014",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.008,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0015",
+     "idiom": "count_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.012,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0016",
+     "idiom": "count_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0017",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.004,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "rep_0018",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.002,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "rep_0019",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "rep_0020",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "rep_0021",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "rep_0022",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "rep_0023",
+     "idiom": "tlv_chunks",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "rep_0024",
+     "idiom": "tlv_chunks",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.001,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n"
+    },
+    {
+     "format": "rep_0025",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.01,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 5}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0026",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 0.9016233766233767,
+     "scores": {
+      "all": {
+       "precision": 0.9243750000000001,
+       "recall": 0.875,
+       "f1": 0.8915816326530612
+      },
+      "earned": {
+       "precision": 0.9169254658385093,
+       "recall": 0.9047619047619048,
+       "f1": 0.9016233766233767
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.011,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0027",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.024,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0028",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.012,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0029",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.012,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0030",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.01,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0031",
+     "idiom": "fixed_array",
+     "endian": "le",
+     "earned_f1": 0.8220492742551566,
+     "scores": {
+      "all": {
+       "precision": 0.8951138067329971,
+       "recall": 0.7916666666666666,
+       "f1": 0.8249856023036314
+      },
+      "earned": {
+       "precision": 0.8826388888888889,
+       "recall": 0.8020833333333334,
+       "f1": 0.8220492742551566
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.009,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u4}\n  - {id: measure, type: u1}\n  - {id: f11, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: after0, size: 11}\n  - {id: after1, type: u1}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n"
+    },
+    {
+     "format": "rep_0032",
+     "idiom": "fixed_array",
+     "endian": "be",
+     "earned_f1": 1.0,
+     "scores": {
+      "all": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "earned": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      }
+     },
+     "byte_listing": false,
+     "compiled": true,
+     "parsed_all": true,
+     "failure": null,
+     "error": null,
+     "seconds": 0.019,
+     "truth_f1": 1.0,
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n"
+    }
+   ]
+  }
+ },
+ "reading": "no measurable advantage for LoRA over a heuristic off-distribution: this is the headline"
+}

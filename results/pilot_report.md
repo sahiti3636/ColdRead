@@ -2,6 +2,11 @@
 
 Question: can Qwen2.5-Coder-7B-Instruct recover the structure of a binary format it has never seen?
 
+**Headline: a script with no machine learning beats the fine-tuned model.** On the 20 formats with unseen layouts it scores 0.949
+and the LoRA model 0.575. By the bands fixed before the script was run, fine-tuning gave no measurable advantage over a heuristic
+off-distribution. The structure can be read from the bytes, so the model's failures are its own and not missing information.
+The script's author knew the generator. Rules and results: `differ_rules.md`, `differ_results.md`.
+
 **Prompted only: no, not in this setup.** Two scored runs on the same 20 formats, both on 2026-12-23. Run 1's prompt was
 flawed, so it was repeated once with a repaired prompt. The second run also scored near zero, and that is the finding.
 
@@ -192,6 +197,18 @@ results: `recombination_results.md`.
   corrected floor, and below the threshold under the floor as first approved. The results file shows what changed and why.
 - **Scope:** four idioms, not five. `fixed_header` was not tested.
 - **Byte order: right on ordinary files, mechanism unknown.** 19/20 when one shortcut is removed, 12/20 when all the tested ones mislead. 15 was needed.
+
+## Non-ML differ baseline
+A script sees only the 8 sample files, writes a grammar, and is scored like any other answer. Run once, on 2026-12-25, after
+its rules and bands were committed (`ae3bae4`). Full results: `differ_results.md`.
+
+| Mean earned F1 | Differ | LoRA |
+|---|---|---|
+| Frozen 20 | **0.970** | 0.935 |
+| **Varied 20** (decides the reading) | **0.949** | 0.575 |
+| Recombination 64 | **0.996** | 0.415 |
+
+The reading needed 0.575 on the varied set. This does not change Gate 3, which had already failed.
 
 ## Which rendering is better? Still open
 Run 2 leans towards `xxd` on compiling (14 against 10) and parsing (8 against 5). But all earned credit in both layouts

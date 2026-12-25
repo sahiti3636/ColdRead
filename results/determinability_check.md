@@ -1,6 +1,11 @@
 # Do the manifests and the differ agree on what the bytes determine?
 
-**Status: open. C is not empty, so nothing has been changed and the generic-only ablation has not been started.**
+**Status: closed. The manifests contain a known error at 7 boundaries. It is recorded and quantified here, not fixed.**
+
+**Why it is not fixed.** The manifests are pre-registered artifacts, and pre-registered artifacts are not edited after results exist. That would hold whatever the size of the error.
+
+**The conclusion does not depend on it.** Under the manifests as registered, LoRA on the varied set (0.575) is below the memorization ceiling (0.618). With all 9 disputed boundaries
+scored, 0.573 is below 0.593. The finding does not depend on which treatment is used.
 
 The manifests claim which leaves the samples determine (brief 4.6, 4.7). The differ tests that claim. 104 formats, 669 leaves (field definitions).
 "Recovered" means the differ's own spans, before any collapse, contain every instance of the leaf in all 8 samples.
@@ -29,6 +34,20 @@ in the right place in all 8 samples.
 
 These are all the undeterminable boundaries in the three sets.
 
+### Is the list complete? Yes: 7 of 7
+The differ can only expose errors where it succeeded, so `scripts/unit_start_scan.py` looks for the pattern itself, using the true structure and never the differ's output.
+
+| Set | Formats | Places where a repeating unit begins | Called undeterminable |
+|---|---|---|---|
+| Frozen | 20 | 12 | 0 |
+| Varied | 20 | 12 | 0 |
+| Recombination | 64 | 48 | **7** |
+
+- In all 72, every sample has at least two units of the same shape, so later units settle where the first begins. The manifests are wrong in exactly the 7 already found, and the differ missed none.
+- **Why only there:** in the frozen and varied sets, a unit always follows `file_len` or `num_records`, whose values anchor the boundary. Only the recombination set puts `version` or `kind` in front of one.
+- The same scan finds none in the byte-order arms (24 places) or the 600 training formats (360).
+- The scan covers this error class only. Apart from it, the only boundaries called undeterminable anywhere are between `flags` and `kind`.
+
 ## One case by hand: `new_0018`, sample 00 (75 bytes)
 
 ```
@@ -52,6 +71,10 @@ The `version` / `marker` cases have the same cause. Both bytes are constant, so 
 **`flags` / `kind` is different.** The differ joins two bytes when one decides the other. In `fmt_0004` the two `flags` bytes are `00 01` four times and `40 00` four times, a pattern two
 unrelated two-valued bytes would show by chance about 3% of the time (2 in 70). In `var_0001` it rests on a single sample (`00 20` once, `10 00` seven times). The same rule gets the `flags` fields of `fmt_0003` and `var_0003` wrong. That is
 a hint, not a determination, so the manifest is defensible.
+
+**Recorded as a limitation of the differ.** Five formats in the frozen and varied sets have a two-byte `flags` field. The rule gets three right (`fmt_0001`, `fmt_0004`, `var_0001`) and two wrong (`fmt_0003`, `var_0003`).
+- **`fmt_0004` and `var_0001` earned nothing from it.** The manifest merges `flags` and `kind`, so any split of those bytes is forgiven. Cutting `flags` into two single bytes, the wrong answer, still scores 1.0 in both.
+- So no part of the differ's 0.949 on the varied set comes from this rule. On the frozen set, `fmt_0001` does benefit from it. If all 9 boundaries were scored, the two lucky guesses would count as well.
 
 ## Effect on scores, if these boundaries were scored
 Flagged leaves are not left out of the earned set. The two fields are merged and count as **one** earned leaf instead of two, so the error is in the number of leaves. Computed in memory only

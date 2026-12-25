@@ -59,7 +59,7 @@ threshold ("suggestive, not sufficient") under the floor as first approved. The 
 
 The top band needs 16 in all, 8 in the new half, 3 idioms, 6 distinct layouts, and at least twice the floor. The count reaches the
 first two with nothing to spare. It has 3 idioms and 10 layouts. 6 of the 8 in the new half are strings with the same boundaries.
-Mean F1 is 0.415, below the mean ceiling of 0.550.
+Mean F1 is 0.415, below the mean ceiling of 0.550. (Found later: the manifests of 7 formats here contain a known error. They are pre-registered and not edited. Scoring those boundaries would give 0.421 and leave the 16 unchanged. See `determinability_check.md`.)
 
 ### What changed in the floor, and why
 The floor asks how often an answer exceeds on a format it was *not* written for. It moves the model's answers between formats of the

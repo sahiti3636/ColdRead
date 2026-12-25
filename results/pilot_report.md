@@ -208,6 +208,10 @@ its rules and bands were committed (`ae3bae4`). Full results: `differ_results.md
 | **Varied 20** (decides the reading) | **0.949** | 0.575 |
 | Recombination 64 | **0.996** | 0.415 |
 
+The recombination manifests wrongly call 7 boundaries undeterminable. As pre-registered artifacts they are not edited: the error is recorded and quantified in
+`determinability_check.md`. Scoring those boundaries would give LoRA 0.421 instead of 0.415 there and leave the differ at 0.996. The model is below the memorization ceiling
+under either treatment: 0.575 against 0.618 as registered, 0.573 against 0.593 with every disputed boundary scored.
+
 The reading needed 0.575 on the varied set. This does not change Gate 3, which had already failed.
 
 ## Which rendering is better? Still open

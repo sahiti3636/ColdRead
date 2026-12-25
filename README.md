@@ -128,6 +128,11 @@ first here too, although that byte varies from record to record and the constant
 - **18 of the 20 frozen test layouts appear in training.** That is why 0.935 is not evidence of generalization.
 - **The script's author also wrote the generator.** It was committed before its only run and uses no names, widths or field orders from the generator, but
   its author knew which kinds of structure to look for. A stranger's script might score lower.
+- **The script has real failure modes.** In `var_0005` it loses a string boundary because the byte after the text is printable in 6 of 8 samples, about a 3.4% chance per format. It misreads two of the
+  five two-byte `flags` fields (`fmt_0003`, `var_0003`) and gets two others right by luck, though that luck adds nothing to its score. Twice it mistakes a status byte for a record count (`rep_0026`, `rep_0031`).
+- **The answer key has a known error, recorded but not fixed.** It wrongly treats 7 boundaries in the follow-up set as impossible to determine. A [full scan](results/determinability_check.md) found no more of that kind.
+  The key was pre-registered, so it is not edited after results exist. **The finding does not depend on it:** the model is below the memorization ceiling as registered (0.575 against 0.618) and
+  with every disputed boundary scored (0.573 against 0.593).
 - **0.618 assumes a memorizer that recites one layout per format type.** One that could pick the best training layout for each file would reach 0.708.
   The model is below both.
 - **Small samples:** 4 formats per type in each 20-format set.

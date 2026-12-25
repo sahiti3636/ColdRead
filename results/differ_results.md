@@ -43,7 +43,14 @@ The groups come from `recombination_results.md`. Comparing the differ on them wa
 Five formats, left as they are:
 - `fmt_0003`, `var_0003`: a two-byte `flags` field is read as two one-byte fields.
 - `var_0005`: the string is missed. By chance the byte after the text is also printable in 6 of 8 samples, and the rule wants a clean stop in at least 3.
+  With random bytes that has about a 3.4% chance per format.
 - `rep_0026`, `rep_0031`: a `status` byte with few values is mistaken for a record count.
+
+**An unreliable rule:** two neighbouring few-valued bytes are joined when one decides the other. It is right on 3 of the 5 two-byte `flags` fields, and in two of those (`fmt_0004`, `var_0001`)
+the hint is weak and the right answer is luck. That luck adds nothing to the scores, because the manifests forgive any split there. See `determinability_check.md`.
+
+**Known error in the manifests:** 7 boundaries in the recombination set are wrongly called undeterminable. They are not edited, because they are pre-registered. Scoring them would leave
+the differ at 0.996 and move LoRA from 0.415 to 0.421.
 
 ## What this does and does not mean
 - **The task is solvable from these bytes.** So the model's low scores are not caused by missing information.

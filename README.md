@@ -66,11 +66,13 @@ returns every 4 bytes is always the **third** byte of its record.
 
 ```yaml
 seq:
-  - {id: magic, contents: [0x57, 0x46, 0x4b, 0x4f]}
+  - {id: magic, contents:
+     [0x57, 0x46, 0x4b, 0x4f]}
   - {id: file_len, type: u2}
   - {id: num_records, type: u1}
   - {id: records, type: record,
-     repeat: expr, repeat-expr: num_records}
+     repeat: expr,
+     repeat-expr: num_records}
 types:
   record:
     seq:
@@ -83,11 +85,13 @@ types:
 
 ```yaml
 seq:
-  - {id: magic, contents: [0x57, 0x46, 0x4b, 0x4f]}
+  - {id: magic, contents:
+     [0x57, 0x46, 0x4b, 0x4f]}
   - {id: file_len, type: u2}
   - {id: num_records, type: u1}
   - {id: records, type: record,
-     repeat: expr, repeat-expr: num_records}
+     repeat: expr,
+     repeat-expr: num_records}
 types:
   record:
     seq:
@@ -135,18 +139,18 @@ first here too, although that byte varies from record to record and the constant
 
 ```mermaid
 flowchart LR
-    G[Generator<br/>5 building blocks] --> S[Formats<br/>8 sample files each]
-    G --> T[True field positions]
-    S --> P[Prompt only]
-    S --> L[LoRA fine-tuned]
-    S --> D[Script, no ML]
-    P --> K[.ksy grammar]
+    G["Generator<br/>5 building blocks"] --> S["Formats<br/>8 sample files each"]
+    G --> T["True field positions"]
+    S --> P["Prompt only"]
+    S --> L["LoRA fine-tuned"]
+    S --> D["Script, no ML"]
+    P --> K[".ksy grammar"]
     L --> K
     D --> K
-    K --> C[ksc compile]
-    C --> R[Parser runs sandboxed<br/>on all 8 samples]
-    R --> B[Field spans]
-    B --> F[F1 score]
+    K --> C["ksc compile"]
+    C --> R["Parser runs sandboxed<br/>on all 8 samples"]
+    R --> B["Field spans"]
+    B --> F["F1 score"]
     T --> F
 ```
 

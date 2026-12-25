@@ -10,7 +10,10 @@ in advance, with all credit from one accidental match. See "Reasoning probe".
 
 **Can LoRA training teach it? Not shown, by the rules fixed in advance.** The trained model scores 0.935 on the
 same 20 formats, but 18 of those have layouts it saw in training. On 20 formats with new layouts it gets 2 exactly right.
-It gives the right byte order on ordinary files, but how it does so is unresolved. See "LoRA arm".
+It gives the right byte order on ordinary files, but how it does so is unknown. See "LoRA arm".
+
+**What did it learn, then?** To fit new field widths into familiar arrangements, while reciting field order and names from
+training, even where the bytes say the opposite. See "Recombination test and byte-order probe".
 
 ## Decision
 
@@ -180,11 +183,15 @@ occur in training. Full rules, all fixed before any score existed, and full resu
 **This cannot overturn Gate 3, which stays failed.** Same adapter, 104 fresh formats, rules and ceilings committed first. Full
 results: `recombination_results.md`.
 
-- **Recombination: reached, at the exact minimum.** On 16 of 64 formats (16 needed), 8 of them with new kinds of layout (8 needed), the
-  model beat every training layout. This covers four idioms, not five: `fixed_header` was not tested.
-- **It is narrow and depends on one correction.** The guessing floor was fixed after approval but before any answer. With
-  the original floor, which even a perfect reader could not pass, the reading would be "suggestive".
-- **Byte order: unresolved.** 19/20 when one shortcut is removed, 12/20 when all the tested ones mislead. 15 was needed.
+- **The model adapts widths, but recites order and names.** It fitted a wider field into its familiar position 7 times out of 7. It
+  followed a new field order inside a record 0 times out of 9, and handled a changed chunk format 0 times out of 16.
+- **It names fields by position, not property.** In training, `marker` was always both first and constant. In those 7 formats the constant
+  byte comes last. The model got every boundary right, then called the constant byte `status` and the varying one `marker`.
+  The meanings are inverted, 7 times out of 7. This needs no band, floor or threshold.
+- **The band is not load-bearing.** 16 of 64 formats beat every training layout: the exact minimum for the top band under the
+  corrected floor, and below the threshold under the floor as first approved. The results file shows what changed and why.
+- **Scope:** four idioms, not five. `fixed_header` was not tested.
+- **Byte order: right on ordinary files, mechanism unknown.** 19/20 when one shortcut is removed, 12/20 when all the tested ones mislead. 15 was needed.
 
 ## Which rendering is better? Still open
 Run 2 leans towards `xxd` on compiling (14 against 10) and parsing (8 against 5). But all earned credit in both layouts

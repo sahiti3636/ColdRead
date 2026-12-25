@@ -54,3 +54,11 @@ Identical to the full differ: same runner, same scorer, same three sets, per idi
 
 **Both numbers are reported everywhere.** They answer different questions. 0.949: is the structure recoverable at all? The generic number: would an uninformed engineer have beaten the model?
 If the result is unflattering, it stands.
+
+## Hashes (SHA-256), added with the code and before the run
+- `src/coldread/differ_generic.py`: `f916b95395271f759a5f580a16e0dd8b4f41cf51ef861c217a3ba115a9f9cf78`
+- `src/coldread/differ.py`: `e477796e8d1e307ff306f0209e46d523207f3fd9868ec5e0241381ea5207b7d1`
+- `src/coldread/score.py`: `a42809f756209abe048d2da915789fb02e269613b88488ac46de532cc6d22d44`
+- `scripts/differ_generic_run.py`: `adfdc5a4652e5941e6236a47c9446f4a8bb72b7326c3b0bdec50a09462cc08e2`
+- `scripts/differ_run.py`: `b61bd054823a6b253e19b96534b06dc3c9683d576f2a4921ff338ae8138a7092`
+- `tests/test_differ_generic.py`: `78af4cba785a295fe89a3b6eb998da09b821f4cfced38ee99b9d20407f3e4988`

@@ -1,0 +1,33 @@
+   LoRA frozen fmt_0004 0.286 -> 0.5 recorded 0.286
+LoRA frozen 0.9351 -> 0.9458
+   LoRA varied var_0001 0.333 -> 0.286 recorded 0.333
+LoRA varied 0.575 -> 0.5726
+   LoRA part1 new_0018 0.08 -> 0.154 recorded 0.08
+   LoRA part1 new_0022 0.086 -> 0.164 recorded 0.086
+   LoRA part1 new_0023 0.136 -> 0.19 recorded 0.136
+   LoRA part1 new_0024 0.079 -> 0.15 recorded 0.079
+   LoRA part1 new_0027 0.053 -> 0.051 recorded 0.053
+   LoRA part1 new_0028 1.0 -> 1.0 recorded 1.0
+   LoRA part1 new_0032 0.211 -> 0.286 recorded 0.211
+LoRA part1 0.4152 -> 0.4207
+  differ fmt_0004 1.0 -> 1.0
+differ frozen 0.97 -> 0.97
+  differ var_0001 1.0 -> 1.0
+differ varied 0.9486 -> 0.9486
+  differ new_0018 1.0 -> 1.0
+  differ new_0022 1.0 -> 1.0
+  differ new_0023 1.0 -> 1.0
+  differ new_0024 1.0 -> 1.0
+  differ new_0027 1.0 -> 1.0
+  differ new_0028 1.0 -> 1.0
+  differ new_0032 1.0 -> 1.0
+differ part1 0.9957 -> 0.9957
+fixed_answer_floor.json ceiling 0.8735 -> 0.8735
+fixed_answer_floor_varied.json ceiling 0.6182 -> 0.5932
+ceiling new_0018 0.241 [0.241, 0.294]
+ceiling new_0022 0.257 [0.257, 0.313]
+ceiling new_0023 0.196 [0.196, 0.244]
+ceiling new_0024 0.236 [0.236, 0.288]
+ceiling new_0027 0.71 [0.71, 0.727]
+ceiling new_0028 0.8 [0.8, 0.8]
+ceiling new_0032 0.8 [0.8, 0.8]

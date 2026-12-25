@@ -1,0 +1,957 @@
+{
+ "python": "3.13.18 (main, Dec 19 2026, 03:11:56) [GCC 12.2.0]",
+ "leaves": 669,
+ "recovered_and_determinable": 602,
+ "counts": {
+  "A": 3,
+  "B": 11,
+  "C": 53
+ },
+ "A": [
+  {
+   "format": "new_0028",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": false,
+   "instances_found": 0,
+   "instances": 40
+  },
+  {
+   "format": "rep_0026",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": false,
+   "instances_found": 50,
+   "instances": 56
+  },
+  {
+   "format": "rep_0031",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": false,
+   "instances_found": 50,
+   "instances": 64
+  }
+ ],
+ "B": [
+  {
+   "format": "fmt_0003",
+   "idiom": "fixed_header",
+   "leaf": "flags",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 0,
+   "instances": 8
+  },
+  {
+   "format": "var_0003",
+   "idiom": "fixed_header",
+   "leaf": "flags",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 0,
+   "instances": 8
+  },
+  {
+   "format": "var_0005",
+   "idiom": "lp_string",
+   "leaf": "name_len",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 0,
+   "instances": 8
+  },
+  {
+   "format": "var_0005",
+   "idiom": "lp_string",
+   "leaf": "name",
+   "type": "str",
+   "giveaway": false,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 0,
+   "instances": 8
+  },
+  {
+   "format": "var_0005",
+   "idiom": "lp_string",
+   "leaf": "blob",
+   "type": "bytes",
+   "giveaway": true,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 0,
+   "instances": 8
+  },
+  {
+   "format": "rep_0026",
+   "idiom": "fixed_array",
+   "leaf": "status",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 52,
+   "instances": 56
+  },
+  {
+   "format": "rep_0026",
+   "idiom": "fixed_array",
+   "leaf": "marker",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 50,
+   "instances": 56
+  },
+  {
+   "format": "rep_0026",
+   "idiom": "fixed_array",
+   "leaf": "blob",
+   "type": "bytes",
+   "giveaway": true,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 0,
+   "instances": 8
+  },
+  {
+   "format": "rep_0031",
+   "idiom": "fixed_array",
+   "leaf": "status",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 50,
+   "instances": 64
+  },
+  {
+   "format": "rep_0031",
+   "idiom": "fixed_array",
+   "leaf": "marker",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 54,
+   "instances": 64
+  },
+  {
+   "format": "rep_0031",
+   "idiom": "fixed_array",
+   "leaf": "blob",
+   "type": "bytes",
+   "giveaway": true,
+   "flags": [],
+   "recovered": false,
+   "instances_found": 1,
+   "instances": 8
+  }
+ ],
+ "C": [
+  {
+   "format": "fmt_0001",
+   "idiom": "fixed_header",
+   "leaf": "value",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "fmt_0004",
+   "idiom": "fixed_header",
+   "leaf": "flags",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "fmt_0004",
+   "idiom": "fixed_header",
+   "leaf": "kind",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "fmt_0011",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 125,
+   "instances": 125
+  },
+  {
+   "format": "var_0001",
+   "idiom": "fixed_header",
+   "leaf": "flags",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "var_0001",
+   "idiom": "fixed_header",
+   "leaf": "kind",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "var_0003",
+   "idiom": "fixed_header",
+   "leaf": "value",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "var_0010",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 96,
+   "instances": 96
+  },
+  {
+   "format": "var_0012",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 254,
+   "instances": 254
+  },
+  {
+   "format": "var_0017",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 24,
+   "instances": 24
+  },
+  {
+   "format": "var_0018",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 48,
+   "instances": 48
+  },
+  {
+   "format": "var_0019",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 48,
+   "instances": 48
+  },
+  {
+   "format": "var_0020",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 56,
+   "instances": 56
+  },
+  {
+   "format": "new_0011",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 110,
+   "instances": 110
+  },
+  {
+   "format": "new_0012",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 414,
+   "instances": 414
+  },
+  {
+   "format": "new_0013",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 298,
+   "instances": 298
+  },
+  {
+   "format": "new_0014",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 323,
+   "instances": 323
+  },
+  {
+   "format": "new_0015",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 348,
+   "instances": 348
+  },
+  {
+   "format": "new_0018",
+   "idiom": "tlv_chunks",
+   "leaf": "kind",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "new_0018",
+   "idiom": "tlv_chunks",
+   "leaf": "tag",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 65,
+   "instances": 65
+  },
+  {
+   "format": "new_0022",
+   "idiom": "tlv_chunks",
+   "leaf": "kind",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "new_0022",
+   "idiom": "tlv_chunks",
+   "leaf": "tag",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 60,
+   "instances": 60
+  },
+  {
+   "format": "new_0023",
+   "idiom": "tlv_chunks",
+   "leaf": "kind",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "new_0023",
+   "idiom": "tlv_chunks",
+   "leaf": "tag",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 76,
+   "instances": 76
+  },
+  {
+   "format": "new_0024",
+   "idiom": "tlv_chunks",
+   "leaf": "kind",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "new_0024",
+   "idiom": "tlv_chunks",
+   "leaf": "tag",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 68,
+   "instances": 68
+  },
+  {
+   "format": "new_0025",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 48,
+   "instances": 48
+  },
+  {
+   "format": "new_0026",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 64,
+   "instances": 64
+  },
+  {
+   "format": "new_0027",
+   "idiom": "fixed_array",
+   "leaf": "version",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "new_0027",
+   "idiom": "fixed_array",
+   "leaf": "marker",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 48,
+   "instances": 48
+  },
+  {
+   "format": "new_0027",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 48,
+   "instances": 48
+  },
+  {
+   "format": "new_0028",
+   "idiom": "fixed_array",
+   "leaf": "version",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "new_0028",
+   "idiom": "fixed_array",
+   "leaf": "marker",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 40,
+   "instances": 40
+  },
+  {
+   "format": "new_0029",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 48,
+   "instances": 48
+  },
+  {
+   "format": "new_0030",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 64,
+   "instances": 64
+  },
+  {
+   "format": "new_0031",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 56,
+   "instances": 56
+  },
+  {
+   "format": "new_0032",
+   "idiom": "fixed_array",
+   "leaf": "version",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 8,
+   "instances": 8
+  },
+  {
+   "format": "new_0032",
+   "idiom": "fixed_array",
+   "leaf": "marker",
+   "type": "u1",
+   "giveaway": false,
+   "flags": [
+    "undeterminable boundary",
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 40,
+   "instances": 40
+  },
+  {
+   "format": "new_0032",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 40,
+   "instances": 40
+  },
+  {
+   "format": "rep_0009",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 237,
+   "instances": 237
+  },
+  {
+   "format": "rep_0010",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 84,
+   "instances": 84
+  },
+  {
+   "format": "rep_0011",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 122,
+   "instances": 122
+  },
+  {
+   "format": "rep_0012",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 255,
+   "instances": 255
+  },
+  {
+   "format": "rep_0013",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 205,
+   "instances": 205
+  },
+  {
+   "format": "rep_0014",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 366,
+   "instances": 366
+  },
+  {
+   "format": "rep_0015",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 156,
+   "instances": 156
+  },
+  {
+   "format": "rep_0016",
+   "idiom": "count_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 343,
+   "instances": 343
+  },
+  {
+   "format": "rep_0025",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 40,
+   "instances": 40
+  },
+  {
+   "format": "rep_0027",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 48,
+   "instances": 48
+  },
+  {
+   "format": "rep_0028",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u2",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 64,
+   "instances": 64
+  },
+  {
+   "format": "rep_0029",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 64,
+   "instances": 64
+  },
+  {
+   "format": "rep_0030",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 64,
+   "instances": 64
+  },
+  {
+   "format": "rep_0032",
+   "idiom": "fixed_array",
+   "leaf": "reading",
+   "type": "u4",
+   "giveaway": false,
+   "flags": [
+    "internally ambiguous"
+   ],
+   "recovered": true,
+   "instances_found": 64,
+   "instances": 64
+  }
+ ],
+ "undeterminable_boundaries": [
+  {
+   "format": "fmt_0004",
+   "idiom": "fixed_header",
+   "left": "flags",
+   "right": "kind",
+   "places": 8,
+   "drawn": 8
+  },
+  {
+   "format": "var_0001",
+   "idiom": "fixed_header",
+   "left": "flags",
+   "right": "kind",
+   "places": 8,
+   "drawn": 8
+  },
+  {
+   "format": "new_0018",
+   "idiom": "tlv_chunks",
+   "left": "kind",
+   "right": "tag",
+   "places": 8,
+   "drawn": 8
+  },
+  {
+   "format": "new_0022",
+   "idiom": "tlv_chunks",
+   "left": "kind",
+   "right": "tag",
+   "places": 8,
+   "drawn": 8
+  },
+  {
+   "format": "new_0023",
+   "idiom": "tlv_chunks",
+   "left": "kind",
+   "right": "tag",
+   "places": 8,
+   "drawn": 8
+  },
+  {
+   "format": "new_0024",
+   "idiom": "tlv_chunks",
+   "left": "kind",
+   "right": "tag",
+   "places": 8,
+   "drawn": 8
+  },
+  {
+   "format": "new_0027",
+   "idiom": "fixed_array",
+   "left": "version",
+   "right": "marker",
+   "places": 8,
+   "drawn": 8
+  },
+  {
+   "format": "new_0028",
+   "idiom": "fixed_array",
+   "left": "version",
+   "right": "marker",
+   "places": 8,
+   "drawn": 8
+  },
+  {
+   "format": "new_0032",
+   "idiom": "fixed_array",
+   "left": "version",
+   "right": "marker",
+   "places": 8,
+   "drawn": 8
+  }
+ ]
+}

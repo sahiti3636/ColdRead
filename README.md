@@ -134,6 +134,7 @@ first here too, although that byte varies from record to record and the constant
 - **18 of the 20 frozen test layouts appear in training.** That is why 0.935 is not evidence of generalization.
 - **The script's author also wrote the generator.** That affects the size of the script's lead, not the finding: with the generator-informed parts deleted it still scores 0.889. The parts were
   [classified](results/differ_generic_rules.md) and the reading fixed before that run, but by the same author, who had already seen the full script's scores.
+  Two engineers who [classified the heuristics blind](results/differ_generic_results.md#blind-check-of-the-classification) would both have deleted less, so 0.889 is a conservative figure.
 - **The generic script gets some credit without understanding.** It cuts fixed arrays into the right fields without noticing that they repeat. Setting those four formats to 0 gives 0.689. Setting the four
   chunk formats to 0 instead, the closest call in the classification, also gives 0.689. Doing both gives 0.489, which is below the model.
 - **The full script has real failure modes.** In `var_0005` it loses a string boundary because the byte after the text is printable in 6 of 8 samples, about a 3.4% chance per format. It misreads two of the

@@ -2,10 +2,11 @@
 
 Question: can Qwen2.5-Coder-7B-Instruct recover the structure of a binary format it has never seen?
 
-**Headline: a script with no machine learning beats the fine-tuned model.** On the 20 formats with unseen layouts it scores 0.949
-and the LoRA model 0.575. By the bands fixed before the script was run, fine-tuning gave no measurable advantage over a heuristic
+**Headline: a script with no machine learning beats the fine-tuned model.** On the 20 formats with unseen layouts it scores 0.949,
+or 0.889 with every generator-informed heuristic deleted, and the LoRA model 0.575. By the bands fixed before the script was run, fine-tuning gave no measurable advantage over a heuristic
 off-distribution. The structure can be read from the bytes, so the model's failures are its own and not missing information.
-The script's author knew the generator. Rules and results: `differ_rules.md`, `differ_results.md`.
+The script's author knew the generator, but the result holds without that knowledge. Rules and results: `differ_rules.md`, `differ_results.md`,
+`differ_generic_rules.md`, `differ_generic_results.md`.
 
 **Prompted only: no, not in this setup.** Two scored runs on the same 20 formats, both on 2026-12-23. Run 1's prompt was
 flawed, so it was repeated once with a repaired prompt. The second run also scored near zero, and that is the finding.
@@ -202,14 +203,16 @@ results: `recombination_results.md`.
 A script sees only the 8 sample files, writes a grammar, and is scored like any other answer. Run once, on 2026-12-25, after
 its rules and bands were committed (`ae3bae4`). Full results: `differ_results.md`.
 
-| Mean earned F1 | Differ | LoRA |
-|---|---|---|
-| Frozen 20 | **0.970** | 0.935 |
-| **Varied 20** (decides the reading) | **0.949** | 0.575 |
-| Recombination 64 | **0.996** | 0.415 |
+| Mean earned F1 | Differ, full | Differ, generic only | LoRA |
+|---|---|---|---|
+| Frozen 20 | **0.970** | 0.736 | 0.935 |
+| **Varied 20** (decides the reading) | **0.949** | **0.889** | 0.575 |
+| Recombination 64 | **0.996** | **0.922** | 0.415 |
+
+The full score says the structure is recoverable. The generic score says an uninformed engineer would have beaten the model on unseen layouts, though not on trained ones.
 
 The recombination manifests wrongly call 7 boundaries undeterminable. As pre-registered artifacts they are not edited: the error is recorded and quantified in
-`determinability_check.md`. Scoring those boundaries would give LoRA 0.421 instead of 0.415 there and leave the differ at 0.996. The model is below the memorization ceiling
+`determinability_check.md`. Scoring those boundaries would give LoRA 0.421 instead of 0.415 there and leave the full differ at 0.996 (the generic one: 0.922 to 0.918). The model is below the memorization ceiling
 under either treatment: 0.575 against 0.618 as registered, 0.573 against 0.593 with every disputed boundary scored.
 
 The reading needed 0.575 on the varied set. This does not change Gate 3, which had already failed.

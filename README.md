@@ -6,9 +6,10 @@ And does it do any better than a short script that just compares the files?
 
 ## Result
 
-**No. A script with no machine learning beats the fine-tuned model, and the model's best scores come from memorized layouts.**
+**No. A script with no machine learning beats the fine-tuned model, and the model's best scores come from memorized layouts.** On unseen layouts the
+script scores 0.949. With every part that relied on knowing how the test formats are built deleted, it scores 0.889. The model scores 0.575.
 
-![Bar chart. On layouts seen in training the fine-tuned model scores 0.935 and the script 0.970. On unseen layouts the model scores 0.575, below the 0.618 memorization ceiling, and the script scores 0.949.](docs/headline.svg)
+![Bar chart. On layouts seen in training the fine-tuned model scores 0.935, the generic-only script 0.736 and the full script 0.970. On unseen layouts the model scores 0.575, below the 0.618 memorization ceiling, the generic-only script 0.889 and the full script 0.949.](docs/headline.svg)
 
 This is a benchmark and ablation study of one 7B model (Qwen2.5-Coder-7B-Instruct) on generated file formats. Scores run from 0 to 1 and
 measure how many of the real field boundaries were found, leaving out the ones anybody could guess.
@@ -18,7 +19,11 @@ measure how many of the real field boundaries were found, leaving out the ones a
 | Model, prompt only | 0.025 (no training) | not run |
 | Model, fine-tuned (LoRA) | 0.935 | **0.575** |
 | Best recited training layout per format type | 0.874 | **0.618** |
-| **Script, no machine learning** | 0.970 | **0.949** |
+| **Script, full** (author knew the generator) | 0.970 | **0.949** |
+| **Script, generic parts only** | 0.736 | **0.889** |
+
+The two script scores answer different questions. 0.949: can the structure be recovered from the bytes at all? 0.889: would an engineer who knew nothing about these
+formats have beaten the model?
 
 What failed, and what is still open:
 
@@ -27,15 +32,16 @@ What failed, and what is still open:
 - **Gate 3, fine-tuning: failed.** 0.935 looks like success, but 18 of those 20 layouts were in the training data. On unseen layouts the model
   got the exact structure of 2 out of 20, both of the same type. The pre-registered reading is "no evidence" that it reads structure.
 - **The script wins off-distribution.** The rule, fixed before it ran: at 0.575 or more, fine-tuning gave no measurable advantage over a
-  heuristic. It scored 0.949. The information was in the bytes, and the model did not use it.
+  heuristic. The full script scored 0.949 and the generic one 0.889. The information was in the bytes, and the model did not use it.
+- **On trained layouts the generic script loses,** 0.736 to 0.935. It lists four fixed arrays byte by byte, and the scoring rules give such lists 0.
 - **What the model memorized.** It fits new widths into a familiar arrangement, but recites field order and names from training even when the bytes
   say otherwise:
 
-  | Change from training | Fine-tuned model | Script |
-  |---|---|---|
-  | Wider field, same position | 7/7 | 6/7 |
-  | Fields reordered inside a record | **0/9** | 8/9 |
-  | Altered chunk format | **0/16** | 16/16 |
+  | Change from training | Fine-tuned model | Script, full | Script, generic only |
+  |---|---|---|---|
+  | Wider field, same position | 7/7 | 6/7 | 4/7 |
+  | Fields reordered inside a record | **0/9** | 8/9 | 7/9 |
+  | Altered chunk format | **0/16** | 16/16 | 16/16 |
 
   In those first 7, it also swapped the meanings: it called the constant byte `status` and the varying byte `marker`, because of where they
   sat in training.
@@ -112,7 +118,7 @@ So the first records are really cut like this, and the model cuts them like that
 
 The outer structure is right, and so is the record size. But every record in training started with a constant `marker` byte, so the model puts one
 first here too, although that byte varies from record to record and the constant `78` is two places later. The model even labelled its answer
-`train_0304`, the name of a training format with the same record layout. The script finds every boundary in this format.
+`train_0304`, the name of a training format with the same record layout. Both versions of the script find every boundary in this format.
 
 (Line breaks added and the `meta` header left out. The full answer is in
 [the raw output](results/kaggle_recombination_v1/recombination_part1_runs.jsonl).)
@@ -126,9 +132,11 @@ first here too, although that byte varies from record to record and the constant
 - **One model, one training budget:** 600 formats, 2 epochs, one run, one seed. No ablations of the training itself: no other data sizes, model
   sizes or settings. "Ablation" here means controlled changes to the prompt, the test layouts and the test files.
 - **18 of the 20 frozen test layouts appear in training.** That is why 0.935 is not evidence of generalization.
-- **The script's author also wrote the generator.** It was committed before its only run and uses no names, widths or field orders from the generator, but
-  its author knew which kinds of structure to look for. A stranger's script might score lower.
-- **The script has real failure modes.** In `var_0005` it loses a string boundary because the byte after the text is printable in 6 of 8 samples, about a 3.4% chance per format. It misreads two of the
+- **The script's author also wrote the generator.** That affects the size of the script's lead, not the finding: with the generator-informed parts deleted it still scores 0.889. The parts were
+  [classified](results/differ_generic_rules.md) and the reading fixed before that run, but by the same author, who had already seen the full script's scores.
+- **The generic script gets some credit without understanding.** It cuts fixed arrays into the right fields without noticing that they repeat. Setting those four formats to 0 gives 0.689. Setting the four
+  chunk formats to 0 instead, the closest call in the classification, also gives 0.689. Doing both gives 0.489, which is below the model.
+- **The full script has real failure modes.** In `var_0005` it loses a string boundary because the byte after the text is printable in 6 of 8 samples, about a 3.4% chance per format. It misreads two of the
   five two-byte `flags` fields (`fmt_0003`, `var_0003`) and gets two others right by luck, though that luck adds nothing to its score. Twice it mistakes a status byte for a record count (`rep_0026`, `rep_0031`).
 - **The answer key has a known error, recorded but not fixed.** It wrongly treats 7 boundaries in the follow-up set as impossible to determine. A [full scan](results/determinability_check.md) found no more of that kind.
   The key was pre-registered, so it is not edited after results exist. **The finding does not depend on it:** the model is below the memorization ceiling as registered (0.575 against 0.618) and
@@ -164,12 +172,13 @@ guess (the signature, the file length and "the rest of the file") do not count. 
 
 ## Reproduce
 
-You need Docker. This rebuilds the formats from their seeds, checks their hashes, and runs the script and the chart:
+You need Docker. This rebuilds the formats from their seeds, checks their hashes, and runs the tests, both scripts and the chart:
 
 ```bash
 docker build -t coldread:py3.13 docker/
 docker run --rm -v "$PWD":/work coldread:py3.13 python -m pytest -q
-docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/differ_run.py differ_check.json   # about 30 s
+docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/differ_run.py differ_check.json          # full script, about 30 s
+docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/differ_generic_run.py generic_check.json # generic only
 docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/headline_chart.py
 ```
 
@@ -199,7 +208,9 @@ The trained adapter is not in this repo. Its SHA-256 is in [`src/coldread/__init
 | File | What it holds |
 |---|---|
 | [pilot_report.md](results/pilot_report.md) | The main report, all arms and gates |
-| [differ_rules.md](results/differ_rules.md), [differ_results.md](results/differ_results.md) | The script: rules first, then results |
+| [differ_rules.md](results/differ_rules.md), [differ_results.md](results/differ_results.md) | The full script: rules first, then results |
+| [differ_generic_rules.md](results/differ_generic_rules.md), [differ_generic_results.md](results/differ_generic_results.md) | The generic-only version: what was deleted and why, then results |
+| [determinability_check.md](results/determinability_check.md) | The check of the answer key, and its known error |
 | [lora_notes.md](results/lora_notes.md) | Fine-tuning: rules, bands and full results |
 | [recombination_rules.md](results/recombination_rules.md), [recombination_results.md](results/recombination_results.md) | The follow-up test: what the model memorized, and byte order |
-| [src/coldread/](src/coldread/) | Generator, renderer, sandbox, scorer, training and the script (`differ.py`) |
+| [src/coldread/](src/coldread/) | Generator, renderer, sandbox, scorer, training and both scripts (`differ.py`, `differ_generic.py`) |

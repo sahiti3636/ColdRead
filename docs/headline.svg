@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-label="On unseen layouts the fine-tuned model scores below memorization, and far below a script. Trained layouts: model 0.935, script 0.970. Unseen layouts: model 0.575, script 0.949, memorization ceiling 0.618." font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-label="On unseen layouts the fine-tuned model scores below memorization, and far below both scripts. Trained layouts: model 0.935, generic script 0.736, full script 0.970. Unseen layouts: model 0.575, generic script 0.889, full script 0.949, memorization ceiling 0.618." font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="800" height="470" fill="#ffffff"/>
-<text x="20" y="32" font-size="17" fill="#191919" text-anchor="start" font-weight="600">On unseen layouts the fine-tuned model scores below memorization, and far below a script</text>
+<text x="20" y="32" font-size="17" fill="#191919" text-anchor="start" font-weight="600">On unseen layouts the fine-tuned model scores below memorization, and far below both scripts</text>
 <text x="20" y="54" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Share of the real field boundaries recovered (mean earned-leaf boundary F1), 20 formats per group</text>
 <rect x="20" y="70" width="12" height="12" rx="2" fill="#257de0"/>
 <text x="38" y="81" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Fine-tuned 7B model (LoRA)</text>
-<rect x="225" y="70" width="12" height="12" rx="2" fill="#f47230"/>
-<text x="243" y="81" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Script, no machine learning</text>
+<rect x="222" y="70" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="240" y="81" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Script, generic parts only</text>
+<rect x="416" y="70" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="434" y="81" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Script, full (author knew the generator)</text>
 <line x1="60" x2="740" y1="390" y2="390" stroke="#e4e4e4"/>
 <text x="52" y="394" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
 <line x1="60" x2="740" y1="320.0" y2="320.0" stroke="#e4e4e4"/>
@@ -16,13 +18,15 @@
 <text x="52" y="184.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.75</text>
 <line x1="60" x2="740" y1="110" y2="110" stroke="#e4e4e4"/>
 <text x="52" y="114" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1</text>
-<path d="M160 390V132.2Q160 128.2 164 128.2H180Q184 128.2 184 132.2V390Z" fill="#257de0"/><text x="172" y="121.19999999999999" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0.935</text>
-<path d="M236 390V122.4Q236 118.4 240 118.4H256Q260 118.4 260 122.4V390Z" fill="#f47230"/><text x="248" y="111.4" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0.970</text>
-<path d="M430 390V233.0Q430 229.0 434 229.0H450Q454 229.0 454 233.0V390Z" fill="#257de0"/><text x="424" y="243.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">0.575</text>
-<path d="M506 390V128.4Q506 124.4 510 124.4H526Q530 124.4 530 128.4V390Z" fill="#f47230"/><text x="518" y="117.4" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0.949</text>
-<line x1="110" x2="310" y1="145.4" y2="145.4" stroke="#666666" stroke-width="1.5" stroke-dasharray="2 4"/>
-<text x="104" y="149.4" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.874</text>
-<line x1="380" x2="592" y1="216.9" y2="216.9" stroke="#191919" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M138 390V132.2Q138 128.2 142 128.2H158Q162 128.2 162 132.2V390Z" fill="#257de0"/><text x="150" y="121.19999999999999" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0.935</text>
+<path d="M198 390V188.0Q198 184.0 202 184.0H218Q222 184.0 222 188.0V390Z" fill="#00b894"/><text x="210" y="177.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0.736</text>
+<path d="M258 390V122.4Q258 118.4 262 118.4H278Q282 118.4 282 122.4V390Z" fill="#f47230"/><text x="270" y="111.4" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0.970</text>
+<path d="M408 390V233.0Q408 229.0 412 229.0H428Q432 229.0 432 233.0V390Z" fill="#257de0"/><text x="402" y="243.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">0.575</text>
+<path d="M468 390V145.2Q468 141.2 472 141.2H488Q492 141.2 492 145.2V390Z" fill="#00b894"/><text x="480" y="134.2" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0.889</text>
+<path d="M528 390V128.4Q528 124.4 532 124.4H548Q552 124.4 552 128.4V390Z" fill="#f47230"/><text x="540" y="117.4" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">0.949</text>
+<line x1="98" x2="322" y1="145.4" y2="145.4" stroke="#666666" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="94" y="149.4" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.874</text>
+<line x1="368" x2="592" y1="216.9" y2="216.9" stroke="#191919" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="600" y="213.9" font-size="13" fill="#191919" text-anchor="start" font-weight="600">0.618 memorization</text>
 <text x="600" y="230.9" font-size="13" fill="#191919" text-anchor="start" font-weight="400">ceiling: best recited</text>
 <text x="600" y="247.9" font-size="13" fill="#191919" text-anchor="start" font-weight="400">layout per idiom</text>
@@ -31,5 +35,5 @@
 <text x="210" y="430" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">frozen set, 18 of 20 seen in training</text>
 <text x="480" y="412" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">Unseen layouts</text>
 <text x="480" y="430" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">varied set, 0 of 20 seen in training</text>
-<text x="20" y="458" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Same scorer for both. The script's author knew the format generator; the model trained on 600 formats from it.</text>
+<text x="20" y="458" font-size="12" fill="#666666" text-anchor="start" font-weight="400">No machine learning in either script. Same scorer for all. The model trained on 600 formats from the same generator.</text>
 </svg>

@@ -2,6 +2,9 @@
 
 **A script with no machine learning scores 0.949 on the 20 formats with unseen layouts. The fine-tuned model scores 0.575.**
 
+**With every generator-informed heuristic deleted, the script scores 0.889** (`differ_generic_results.md`). 0.949 answers whether the structure is recoverable at all. 0.889 answers whether an
+uninformed engineer would have beaten the model. The other two sets: 0.970 full and 0.736 generic (frozen), 0.996 and 0.922 (recombination). Everything below is about the full version.
+
 Pre-registered reading (0.575 or more): **LoRA fine-tuning gave no measurable advantage over a dumb heuristic off-distribution. This
 is the headline finding of the project, above the memorization result.** The script did not just reach the line: it is 0.374 above the model.
 
@@ -50,12 +53,12 @@ Five formats, left as they are:
 the hint is weak and the right answer is luck. That luck adds nothing to the scores, because the manifests forgive any split there. See `determinability_check.md`.
 
 **Known error in the manifests:** 7 boundaries in the recombination set are wrongly called undeterminable. They are not edited, because they are pre-registered. Scoring them would leave
-the differ at 0.996 and move LoRA from 0.415 to 0.421.
+the full differ at 0.996, and move the generic one from 0.922 to 0.918 and LoRA from 0.415 to 0.421.
 
 ## What this does and does not mean
 - **The task is solvable from these bytes.** So the model's low scores are not caused by missing information.
 - **The author was not blind.** The differ was written by the author of the generator, who knew that chunks, counted records and fixed arrays occur. It
-  uses nothing specific to the generator, such as names, widths or orders, but a stranger's first script would probably score lower. The LoRA
+  uses no names, widths or orders from the generator, but some of its heuristics do rely on knowing it. Without those it scores 0.889. The LoRA
   model had 600 training examples from the same generator.
 - **It says nothing about real formats.** The five idioms are clean, and each file holds one. Compression, checksums, nesting and
   offsets would break most of these heuristics.

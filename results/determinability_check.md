@@ -74,7 +74,7 @@ a hint, not a determination, so the manifest is defensible.
 
 **Recorded as a limitation of the differ.** Five formats in the frozen and varied sets have a two-byte `flags` field. The rule gets three right (`fmt_0001`, `fmt_0004`, `var_0001`) and two wrong (`fmt_0003`, `var_0003`).
 - **`fmt_0004` and `var_0001` earned nothing from it.** The manifest merges `flags` and `kind`, so any split of those bytes is forgiven. Cutting `flags` into two single bytes, the wrong answer, still scores 1.0 in both.
-- So no part of the differ's 0.949 on the varied set comes from this rule. On the frozen set, `fmt_0001` does benefit from it. If all 9 boundaries were scored, the two lucky guesses would count as well.
+- So no part of the differ's 0.949 on the varied set comes from this rule. (The generic-only version, 0.889, does not have the rule.) On the frozen set, `fmt_0001` does benefit from it. If all 9 boundaries were scored, the two lucky guesses would count as well.
 
 ## Effect on scores, if these boundaries were scored
 Flagged leaves are not left out of the earned set. The two fields are merged and count as **one** earned leaf instead of two, so the error is in the number of leaves. Computed in memory only
@@ -86,7 +86,8 @@ Flagged leaves are not left out of the earned set. The two fields are merged and
 | **LoRA, varied 20** | **0.575** | **0.575** | 0.573 |
 | Memorization ceiling, varied 20 | 0.618 | 0.618 | 0.593 |
 | LoRA, recombination 64 | 0.415 | 0.421 | 0.421 |
-| Differ, all three sets | 0.970 / 0.949 / 0.996 | same | same |
+| Full differ (frozen / varied / recombination) | 0.970 / 0.949 / 0.996 | same | same |
+| Generic-only differ (added later) | 0.736 / 0.889 / 0.922 | 0.736 / 0.889 / 0.918 | 0.719 / 0.872 / 0.918 |
 
 The 7 clear cases are all in the recombination set, so no frozen or varied score moves. The 16-of-64 count does not change either: of the 7, only `new_0028` exceeds its ceiling, before and after.
 Not recomputed: prompt-only runs and the other floors. They use the frozen and varied sets, so only the two `flags` cases could affect them.

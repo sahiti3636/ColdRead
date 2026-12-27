@@ -1,0 +1,1757 @@
+{
+ "python": "3.13.18 (main, Dec 19 2026, 03:11:56) [GCC 12.2.0]",
+ "scripts_sha256": {
+  "coldread.differ": "e477796e8d1e307ff306f0209e46d523207f3fd9868ec5e0241381ea5207b7d1",
+  "coldread.differ_generic": "f916b95395271f759a5f580a16e0dd8b4f41cf51ef861c217a3ba115a9f9cf78"
+ },
+ "sets": {
+  "real": {
+   "rows": [
+    {
+     "arm": "script",
+     "set": "real",
+     "format": "au",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: f4, type: u4}\n  - {id: size8, type: u4be}\n  - {id: f12, size: 6}\n  - {id: f18, type: u2}\n  - {id: f20, type: u4}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "real",
+     "format": "bmp",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u2}\n  - {id: size2, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, size: 14}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "real",
+     "format": "bson",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: size0, type: u1}\n  - {id: f1, size: 7}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: after0, type: u4}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "real",
+     "format": "cpio_old_le",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "real",
+     "format": "dbf",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: after0, type: u1}\n  - {id: after1, type: u2}\n  - {id: after2, type: u2}\n  - {id: after3, type: u2}\n  - {id: after4, type: u2}\n  - {id: after5, type: u2}\n  - {id: after6, type: u2}\n  - {id: after7, type: u1}\n  - {id: after8, type: u2}\n  - {id: after9, type: u1}\n  - {id: after10, type: u4}\n  - {id: after11, type: u1}\n  - {id: after12, type: u1}\n  - {id: after13, size: 7}\n  - {id: after14, size: 5}\n  - {id: after15, type: u1}\n  - {id: after16, type: u4}\n  - {id: after17, type: u1}\n  - {id: after18, type: u1}\n  - {id: after19, size: 7}\n  - {id: after20, size: 5}\n  - {id: after21, type: u1}\n  - {id: after22, type: u2}\n  - {id: after23, type: u2}\n  - {id: after24, type: u1}\n  - {id: after25, type: u1}\n  - {id: after26, size: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u2}\n      - {id: record_3, type: u2}\n      - {id: record_4, type: u2}\n      - {id: record_5, type: u1}\n      - {id: record_6, type: u1}\n      - {id: record_7, size: 3}\n      - {id: record_8, type: u1}\n      - {id: record_9, type: u2}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "real",
+     "format": "gzip",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: f4, type: u4}\n  - {id: f8, type: u2}\n  - {id: f10, size: 3}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "real",
+     "format": "ssh_public_key",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "real",
+     "format": "tga",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, size: 12}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "real",
+     "format": "au",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: f4, type: u4}\n  - {id: size8, type: u4be}\n  - {id: f12, size: 6}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u4}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "real",
+     "format": "bmp",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u2}\n  - {id: size2, type: u2le}\n  - {id: f4, size: 14}\n  - {id: f18, type: u1}\n  - {id: f19, size: 3}\n  - {id: f22, type: u1}\n  - {id: f23, size: 8}\n  - {id: size31, type: u4be}\n  - {id: f35, size: 19}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "real",
+     "format": "bson",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: size0, type: u1}\n  - {id: f1, size: 8}\n  - {id: size9, type: u2be}\n  - {id: f11, size: 3}\n  - {id: f14, type: u4}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, size: 26}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "real",
+     "format": "cpio_old_le",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "real",
+     "format": "dbf",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: after0, type: u1}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: after3, type: u1}\n  - {id: after4, type: u1}\n  - {id: after5, type: u1}\n  - {id: after6, type: u1}\n  - {id: after7, type: u1}\n  - {id: after8, type: u1}\n  - {id: after9, type: u1}\n  - {id: after10, type: u1}\n  - {id: after11, type: u2}\n  - {id: after12, type: u1}\n  - {id: after13, type: u2}\n  - {id: after14, type: u1}\n  - {id: after15, type: u4}\n  - {id: after16, type: u1}\n  - {id: after17, type: u1}\n  - {id: after18, size: 7}\n  - {id: after19, size: 5}\n  - {id: after20, type: u1}\n  - {id: after21, type: u4}\n  - {id: after22, type: u1}\n  - {id: after23, type: u1}\n  - {id: after24, size: 7}\n  - {id: after25, size: 5}\n  - {id: after26, type: u1}\n  - {id: after27, type: u1}\n  - {id: after28, type: u1}\n  - {id: after29, type: u1}\n  - {id: after30, type: u1}\n  - {id: after31, type: u1}\n  - {id: after32, type: u1}\n  - {id: after33, size: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n      - {id: record_4, type: u1}\n      - {id: record_5, type: u1}\n      - {id: record_6, type: u1}\n      - {id: record_7, type: u1}\n      - {id: record_8, type: u1}\n      - {id: record_9, type: u1}\n      - {id: record_10, size: 3}\n      - {id: record_11, type: u1}\n      - {id: record_12, type: u2}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "real",
+     "format": "gzip",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: f4, type: u4}\n  - {id: f8, type: u2}\n  - {id: f10, size: 3}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "real",
+     "format": "ssh_public_key",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "real",
+     "format": "tga",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, size: 12}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, size: 3}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    }
+   ]
+  },
+  "wide": {
+   "rows": [
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0001",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: size11, type: u2le}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0002",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: size8, type: u2be}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0003",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: size9, type: u2le}\n  - {id: f11, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0004",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u4}\n  - {id: f13, type: u1}\n  - {id: size14, type: u2be}\n  - {id: f16, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0005",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: size9, type: u2le}\n  - {id: f11, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0006",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u4}\n  - {id: size12, type: u2be}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0007",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: size14, type: u2le}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0008",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: size11, type: u2be}\n  - {id: f13, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0009",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: size6, type: u2le}\n  - {id: f8, type: u1}\n  - {id: f9, size: 3}\n  - {id: f12, type: u2}\n  - {id: f14, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0010",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: size6, type: u2be}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0011",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0012",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u2be}\n  - {id: f8, type: u2}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0013",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: measure, type: u1}\n  - {id: f8, type: u2}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0014",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u2be}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0015",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: measure, type: u1}\n  - {id: f9, type: u2}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0016",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0017",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0018",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0019",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u2le}\n  - {id: f8, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0020",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: measure, type: u1}\n  - {id: f10, type: u2}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0021",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0022",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0023",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u2}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len - 3}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0024",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0025",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u2}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0026",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0027",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0028",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u2}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0029",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0030",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0031",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_extra1, type: u2}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0032",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u2}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0033",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0034",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0035",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u2le}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0036",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_tag2, type: u1}\n      - {id: chunk_tag3, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0037",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u2le}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0038",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u2}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0039",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u2le}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0040",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0041",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u2}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0042",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0043",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0044",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 5}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0045",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0046",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0047",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0048",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0049",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0050",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0051",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0052",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0053",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0054",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0055",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: f8, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0056",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0057",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u4}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: after0, type: u1}\n  - {id: after1, size: 5}\n  - {id: after2, type: u1}\n  - {id: after3, size: 5}\n  - {id: after4, type: u2}\n  - {id: after5, type: u4}\n  - {id: after6, type: u1}\n  - {id: after7, size: 5}\n  - {id: after8, type: u1}\n  - {id: after9, size: 5}\n  - {id: after10, type: u1}\n  - {id: after11, size: 5}\n  - {id: after12, type: u1}\n  - {id: after13, type: u1}\n  - {id: after14, type: u4}\n  - {id: after15, type: u2}\n  - {id: after16, type: u4}\n  - {id: after17, type: u1}\n  - {id: after18, size: 5}\n  - {id: after19, type: u1}\n  - {id: after20, size: 5}\n  - {id: after21, type: u1}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, size: 5}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0058",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 14}\n  - {id: after0, type: u2}\n  - {id: after1, type: u2}\n  - {id: after2, type: u2}\n  - {id: after3, type: u2}\n  - {id: after4, type: u1}\n  - {id: after5, type: u1}\n  - {id: after6, type: u2}\n  - {id: after7, type: u2}\n  - {id: after8, type: u2}\n  - {id: after9, type: u2}\n  - {id: after10, type: u2}\n  - {id: after11, type: u1}\n  - {id: after12, type: u1}\n  - {id: after13, type: u2}\n  - {id: after14, type: u2}\n  - {id: after15, type: u2}\n  - {id: after16, type: u2}\n  - {id: after17, type: u1}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0059",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u4}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: after0, type: u2}\n  - {id: after1, size: 5}\n  - {id: after2, type: u1}\n  - {id: after3, size: 6}\n  - {id: after4, type: u1}\n  - {id: after5, size: 6}\n  - {id: after6, type: u1}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, size: 5}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0060",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: after0, type: u1}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: after3, type: u1}\n  - {id: after4, type: u1}\n  - {id: after5, type: u1}\n  - {id: after6, type: u2}\n  - {id: after7, type: u1}\n  - {id: after8, type: u1}\n  - {id: after9, type: u1}\n  - {id: after10, type: u2}\n  - {id: after11, type: u1}\n  - {id: after12, type: u1}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0061",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: records, type: record, repeat: expr, repeat-expr: 5}\n  - {id: after0, type: u2}\n  - {id: after1, type: u4}\n  - {id: after2, type: u1}\n  - {id: after3, type: u4}\n  - {id: after4, type: u1}\n  - {id: after5, size: 3}\n  - {id: after6, type: u2}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, size: 3}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0062",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: after0, type: u2}\n  - {id: after1, type: u2}\n  - {id: after2, type: u1}\n  - {id: after3, type: u1}\n  - {id: after4, type: u1}\n  - {id: after5, type: u2}\n  - {id: after6, type: u1}\n  - {id: after7, type: u1}\n  - {id: after8, type: u1}\n  - {id: after9, type: u2}\n  - {id: after10, type: u1}\n  - {id: after11, type: u1}\n  - {id: after12, type: u1}\n  - {id: after13, type: u2}\n  - {id: after14, type: u1}\n  - {id: after15, type: u1}\n  - {id: after16, type: u1}\n  - {id: after17, type: u2}\n  - {id: after18, type: u1}\n  - {id: after19, type: u1}\n  - {id: after20, type: u1}\n  - {id: after21, type: u2}\n  - {id: after22, type: u1}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u2}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0063",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u2}\n  - {id: f19, type: u1}\n  - {id: f20, type: u2}\n  - {id: f22, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0064",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u2}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u4}\n  - {id: f25, type: u1}\n  - {id: f26, type: u4}\n  - {id: f30, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0065",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0066",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0067",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u4}\n  - {id: f26, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "wide",
+     "format": "wide_0068",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, size: 3}\n  - {id: f21, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0001",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: size11, type: u2le}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0002",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: size8, type: u2be}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0003",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: size9, type: u2le}\n  - {id: f11, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0004",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u4}\n  - {id: f13, type: u1}\n  - {id: size14, type: u2be}\n  - {id: f16, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0005",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: size9, type: u2le}\n  - {id: f11, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0006",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u4}\n  - {id: size12, type: u2be}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0007",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: size14, type: u2le}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0008",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: size11, type: u2be}\n  - {id: f13, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0009",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: size6, type: u2le}\n  - {id: f8, type: u1}\n  - {id: f9, size: 3}\n  - {id: f12, type: u2}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0010",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: size6, type: u2be}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0011",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0012",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0013",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0014",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0015",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0016",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0017",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0018",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: measure, type: u1}\n  - {id: text, size: measure}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0019",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0020",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0021",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0022",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, type: u1}\n  - {id: f38, type: u1}\n  - {id: f39, type: u1}\n  - {id: f40, type: u1}\n  - {id: f41, type: u1}\n  - {id: f42, type: u1}\n  - {id: f43, type: u1}\n  - {id: f44, type: u1}\n  - {id: f45, type: u1}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: f48, type: u1}\n  - {id: f49, type: u1}\n  - {id: f50, type: u1}\n  - {id: f51, type: u1}\n  - {id: f52, type: u1}\n  - {id: f53, type: u1}\n  - {id: f54, type: u1}\n  - {id: f55, type: u1}\n  - {id: f56, type: u1}\n  - {id: f57, type: u1}\n  - {id: f58, type: u1}\n  - {id: f59, type: u1}\n  - {id: f60, type: u1}\n  - {id: f61, type: u1}\n  - {id: f62, type: u1}\n  - {id: f63, type: u1}\n  - {id: after0, type: u1}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: after3, size: 3}\n  - {id: after4, type: u1}\n  - {id: after5, type: u1}\n  - {id: after6, type: u2}\n  - {id: after7, type: u1}\n  - {id: after8, type: u1}\n  - {id: after9, type: u2}\n  - {id: after10, type: u1}\n  - {id: after11, size: 3}\n  - {id: after12, type: u1}\n  - {id: after13, type: u2}\n  - {id: after14, type: u1}\n  - {id: after15, type: u1}\n  - {id: after16, size: 3}\n  - {id: after17, type: u1}\n  - {id: after18, size: 3}\n  - {id: after19, type: u1}\n  - {id: after20, size: 3}\n  - {id: after21, type: u1}\n  - {id: after22, size: 3}\n  - {id: after23, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0023",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u2}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len - 3}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0024",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0025",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u2}\n      - {id: record_3, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0026",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u2}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u2}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: f34, type: u2}\n  - {id: f36, type: u1}\n  - {id: f37, type: u1}\n  - {id: f38, type: u1}\n  - {id: f39, type: u2}\n  - {id: f41, type: u1}\n  - {id: f42, type: u1}\n  - {id: f43, size: 3}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: f48, type: u1}\n  - {id: f49, type: u2}\n  - {id: f51, type: u1}\n  - {id: f52, type: u1}\n  - {id: f53, size: 3}\n  - {id: f56, type: u1}\n  - {id: f57, type: u1}\n  - {id: f58, size: 3}\n  - {id: f61, type: u1}\n  - {id: f62, type: u1}\n  - {id: after0, size: 3}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: after3, size: 3}\n  - {id: after4, type: u1}\n  - {id: after5, type: u4}\n  - {id: after6, type: u1}\n  - {id: after7, type: u1}\n  - {id: after8, size: 3}\n  - {id: after9, type: u1}\n  - {id: after10, type: u4}\n  - {id: after11, type: u1}\n  - {id: after12, type: u4}\n  - {id: after13, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0027",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u2}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u2}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, size: 3}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, size: 3}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: f34, size: 3}\n  - {id: f37, type: u1}\n  - {id: f38, type: u1}\n  - {id: f39, size: 3}\n  - {id: f42, type: u1}\n  - {id: f43, type: u1}\n  - {id: f44, size: 3}\n  - {id: f47, type: u1}\n  - {id: f48, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0028",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u4}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u4}\n  - {id: f21, type: u2}\n  - {id: f23, type: u1}\n  - {id: f24, type: u4}\n  - {id: f28, type: u2}\n  - {id: f30, type: u1}\n  - {id: f31, type: u4}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, type: u1}\n  - {id: f38, type: u4}\n  - {id: f42, type: u1}\n  - {id: f43, type: u1}\n  - {id: f44, type: u1}\n  - {id: f45, type: u4}\n  - {id: f49, type: u1}\n  - {id: f50, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0029",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u2}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u2}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u2}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u2}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u2}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u2}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, type: u2}\n  - {id: f39, type: u1}\n  - {id: f40, type: u1}\n  - {id: f41, type: u2}\n  - {id: f43, type: u1}\n  - {id: f44, type: u1}\n  - {id: f45, type: u2}\n  - {id: f47, type: u1}\n  - {id: f48, type: u1}\n  - {id: f49, type: u2}\n  - {id: f51, type: u1}\n  - {id: f52, type: u1}\n  - {id: f53, type: u2}\n  - {id: f55, type: u1}\n  - {id: f56, type: u1}\n  - {id: f57, type: u2}\n  - {id: f59, type: u1}\n  - {id: f60, type: u1}\n  - {id: after0, size: 3}\n  - {id: after1, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0030",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, size: 3}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u2}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u2}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: f34, type: u2}\n  - {id: f36, type: u1}\n  - {id: f37, type: u1}\n  - {id: f38, type: u4}\n  - {id: f42, type: u1}\n  - {id: f43, type: u4}\n  - {id: f47, type: u1}\n  - {id: f48, type: u4}\n  - {id: f52, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0031",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_extra1, type: u2}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0032",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_tag2, type: u1}\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0033",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u1}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0034",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0035",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u2le}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0036",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_tag2, type: u1}\n      - {id: chunk_tag3, type: u1}\n      - {id: chunk_len, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0037",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u2le}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0038",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u2}\n      - {id: chunk_tag1, type: u1}\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_extra0, type: u1}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0039",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u2le}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0040",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: chunks, type: chunk, repeat: eos}\ntypes:\n  chunk:\n    seq:\n      - {id: chunk_tag0, type: u1}\n      - {id: chunk_len, type: u2be}\n      - {id: chunk_data, size: chunk_len}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0041",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u2}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0042",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0043",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0044",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u4}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u4}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u4}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u4}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0045",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u4}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u4}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0046",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u4}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u4}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u4}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u4}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0047",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0048",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u2}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u2}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u2}\n  - {id: f23, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0049",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0050",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u2}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u2}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u2}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0051",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0052",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0053",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0054",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0055",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0056",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0057",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u4}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u4}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u4}\n  - {id: f24, type: u1}\n  - {id: f25, size: 5}\n  - {id: f30, type: u1}\n  - {id: f31, size: 5}\n  - {id: f36, type: u1}\n  - {id: f37, size: 5}\n  - {id: f42, type: u1}\n  - {id: f43, type: u1}\n  - {id: f44, type: u4}\n  - {id: f48, type: u1}\n  - {id: f49, size: 5}\n  - {id: f54, type: u1}\n  - {id: f55, size: 5}\n  - {id: f60, type: u1}\n  - {id: after0, size: 5}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: after3, type: u4}\n  - {id: after4, type: u1}\n  - {id: after5, type: u1}\n  - {id: after6, type: u4}\n  - {id: after7, type: u1}\n  - {id: after8, size: 5}\n  - {id: after9, type: u1}\n  - {id: after10, size: 5}\n  - {id: after11, type: u1}\n  - {id: after12, size: 5}\n  - {id: after13, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0058",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, type: u1}\n  - {id: f38, type: u1}\n  - {id: f39, type: u1}\n  - {id: f40, type: u1}\n  - {id: f41, type: u1}\n  - {id: f42, type: u1}\n  - {id: f43, type: u1}\n  - {id: f44, type: u1}\n  - {id: f45, type: u1}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: f48, type: u1}\n  - {id: f49, type: u1}\n  - {id: f50, type: u1}\n  - {id: f51, type: u1}\n  - {id: f52, type: u1}\n  - {id: f53, type: u1}\n  - {id: f54, type: u1}\n  - {id: f55, type: u1}\n  - {id: f56, type: u1}\n  - {id: f57, type: u1}\n  - {id: f58, type: u1}\n  - {id: f59, type: u1}\n  - {id: f60, type: u1}\n  - {id: f61, type: u1}\n  - {id: after0, type: u2}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: after3, type: u2}\n  - {id: after4, type: u1}\n  - {id: after5, type: u1}\n  - {id: after6, type: u1}\n  - {id: after7, type: u1}\n  - {id: after8, type: u1}\n  - {id: after9, type: u1}\n  - {id: after10, type: u2}\n  - {id: after11, type: u1}\n  - {id: after12, type: u1}\n  - {id: after13, type: u2}\n  - {id: after14, type: u1}\n  - {id: after15, type: u1}\n  - {id: after16, type: u1}\n  - {id: after17, type: u1}\n  - {id: after18, type: u1}\n  - {id: after19, type: u1}\n  - {id: after20, type: u2}\n  - {id: after21, type: u1}\n  - {id: after22, type: u1}\n  - {id: after23, type: u2}\n  - {id: after24, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0059",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u4}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u4}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u4}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u4}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, size: 5}\n  - {id: f41, type: u1}\n  - {id: f42, size: 6}\n  - {id: f48, type: u1}\n  - {id: f49, size: 6}\n  - {id: f55, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0060",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0061",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u2}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u1}\n  - {id: f29, type: u2}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, size: 3}\n  - {id: f36, type: u1}\n  - {id: f37, type: u1}\n  - {id: f38, type: u4}\n  - {id: f42, type: u1}\n  - {id: f43, type: u4}\n  - {id: f47, type: u1}\n  - {id: f48, size: 3}\n  - {id: f51, type: u1}\n  - {id: f52, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0062",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u2}\n  - {id: f15, type: u1}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u2}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, type: u1}\n  - {id: f33, type: u2}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, type: u1}\n  - {id: f38, type: u2}\n  - {id: f40, type: u1}\n  - {id: f41, type: u1}\n  - {id: f42, type: u1}\n  - {id: f43, type: u2}\n  - {id: f45, type: u1}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: f48, type: u2}\n  - {id: f50, type: u1}\n  - {id: f51, type: u1}\n  - {id: f52, type: u1}\n  - {id: f53, type: u2}\n  - {id: f55, type: u1}\n  - {id: f56, type: u1}\n  - {id: f57, type: u1}\n  - {id: f58, type: u2}\n  - {id: f60, type: u1}\n  - {id: f61, type: u1}\n  - {id: f62, type: u1}\n  - {id: after0, type: u2}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: after3, type: u1}\n  - {id: after4, type: u2}\n  - {id: after5, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0063",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u2}\n  - {id: f19, type: u1}\n  - {id: f20, type: u2}\n  - {id: f22, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0064",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u2}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u1}\n  - {id: f21, type: u4}\n  - {id: f25, type: u1}\n  - {id: f26, type: u4}\n  - {id: f30, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0065",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0066",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u2}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0067",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u4}\n  - {id: f26, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "wide",
+     "format": "wide_0068",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, size: 3}\n  - {id: f21, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    }
+   ]
+  },
+  "factorial": {
+   "rows": [
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_2_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_2_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_2_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_2_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_2_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_2_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_4_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_4_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_4_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_4_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_4_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_mrs_4_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_2_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_2_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_2_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_2_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 5}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_2_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_2_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_4_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_4_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_4_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_4_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_4_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rms_4_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_2_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_2_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_2_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_2_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, size: 3}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_2_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_2_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 6}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_4_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_4_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_4_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_4_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_4_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_rsm_4_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 7}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_2_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_2_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_2_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_2_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_2_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_2_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 8}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_4_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_4_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_4_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_4_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: records, type: record, repeat: expr, repeat-expr: 4}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_4_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script",
+     "set": "factorial",
+     "format": "cell_srm_4_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: records, type: record, repeat: expr, repeat-expr: 3}\n  - {id: rest, size-eos: true}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_2_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u2}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, size: 3}\n  - {id: f23, type: u1}\n  - {id: f24, size: 3}\n  - {id: f27, type: u1}\n  - {id: f28, type: u2}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, size: 3}\n  - {id: f35, type: u1}\n  - {id: f36, size: 3}\n  - {id: f39, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_2_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u2}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u2}\n  - {id: f33, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_2_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u2}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u2}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u2}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u2}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, type: u2}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, type: u2}\n  - {id: f38, type: u1}\n  - {id: f39, type: u1}\n  - {id: f40, type: u2}\n  - {id: f42, type: u1}\n  - {id: f43, type: u1}\n  - {id: f44, type: u2}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: f48, type: u2}\n  - {id: f50, type: u1}\n  - {id: f51, type: u1}\n  - {id: f52, type: u2}\n  - {id: f54, type: u1}\n  - {id: f55, type: u1}\n  - {id: f56, type: u2}\n  - {id: f58, type: u1}\n  - {id: f59, type: u1}\n  - {id: f60, type: u2}\n  - {id: f62, type: u1}\n  - {id: f63, type: u1}\n  - {id: after0, type: u2}\n  - {id: after1, type: u1}\n  - {id: after2, type: u1}\n  - {id: after3, type: u2}\n  - {id: after4, type: u1}\n  - {id: after5, type: u1}\n  - {id: after6, type: u2}\n  - {id: after7, type: u1}\n  - {id: after8, type: u1}\n  - {id: after9, type: u2}\n  - {id: after10, type: u1}\n  - {id: after11, type: u1}\n  - {id: after12, type: u2}\n  - {id: after13, type: u1}\n  - {id: after14, type: u1}\n  - {id: after15, size: 3}\n  - {id: after16, type: u1}\n  - {id: after17, type: u2}\n  - {id: after18, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_2_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u2}\n  - {id: f29, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_2_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u2}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u2}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u2}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u2}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, type: u2}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, size: 3}\n  - {id: f39, type: u1}\n  - {id: f40, size: 3}\n  - {id: f43, type: u1}\n  - {id: f44, size: 3}\n  - {id: f47, type: u1}\n  - {id: f48, size: 3}\n  - {id: f51, type: u1}\n  - {id: f52, size: 3}\n  - {id: f55, type: u1}\n  - {id: f56, size: 3}\n  - {id: f59, type: u1}\n  - {id: f60, size: 3}\n  - {id: f63, type: u1}\n  - {id: after0, size: 3}\n  - {id: after1, type: u1}\n  - {id: after2, size: 3}\n  - {id: after3, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_2_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_4_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_4_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u4}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u4}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u4}\n  - {id: f29, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_4_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u4}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u4}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, size: 5}\n  - {id: f25, type: u1}\n  - {id: f26, size: 5}\n  - {id: f31, type: u1}\n  - {id: f32, size: 5}\n  - {id: f37, type: u1}\n  - {id: f38, size: 5}\n  - {id: f43, type: u1}\n  - {id: f44, size: 5}\n  - {id: f49, type: u1}\n  - {id: f50, size: 5}\n  - {id: f55, type: u1}\n  - {id: f56, size: 5}\n  - {id: f61, type: u1}\n  - {id: after0, size: 5}\n  - {id: after1, type: u1}\n  - {id: after2, size: 5}\n  - {id: after3, type: u1}\n  - {id: after4, size: 5}\n  - {id: after5, type: u1}\n  - {id: after6, size: 5}\n  - {id: after7, type: u1}\n  - {id: after8, size: 5}\n  - {id: after9, type: u1}\n  - {id: after10, size: 5}\n  - {id: after11, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_4_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u4}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u4}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u4}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u4}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, type: u4}\n  - {id: f41, type: u1}\n  - {id: f42, type: u1}\n  - {id: f43, type: u4}\n  - {id: f47, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_4_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_mrs_4_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u4}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u4}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u4}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u4}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, type: u4}\n  - {id: f41, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_2_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, size: 3}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, size: 3}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u2}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: f35, type: u2}\n  - {id: f37, type: u1}\n  - {id: f38, size: 3}\n  - {id: f41, type: u1}\n  - {id: f42, size: 3}\n  - {id: f45, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_2_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u2}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u2}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u2}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_2_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_2_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u2}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_2_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, size: 3}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u2}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u2}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: f35, type: u2}\n  - {id: f37, type: u1}\n  - {id: f38, type: u1}\n  - {id: f39, type: u2}\n  - {id: f41, type: u1}\n  - {id: f42, type: u1}\n  - {id: f43, type: u2}\n  - {id: f45, type: u1}\n  - {id: f46, size: 3}\n  - {id: f49, type: u1}\n  - {id: f50, size: 3}\n  - {id: f53, type: u1}\n  - {id: f54, size: 3}\n  - {id: f57, type: u1}\n  - {id: f58, size: 3}\n  - {id: f61, type: u1}\n  - {id: after0, size: 3}\n  - {id: after1, type: u1}\n  - {id: after2, size: 3}\n  - {id: after3, type: u1}\n  - {id: after4, size: 3}\n  - {id: after5, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_2_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u2}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u2}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u2}\n  - {id: f32, type: u1}\n  - {id: f33, type: u1}\n  - {id: f34, type: u2}\n  - {id: f36, type: u1}\n  - {id: f37, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_4_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_4_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u4}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u4}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u4}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_4_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_4_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u4}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u4}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_4_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, size: 5}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u4}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u4}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u4}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, type: u4}\n  - {id: f41, type: u1}\n  - {id: f42, type: u1}\n  - {id: f43, type: u4}\n  - {id: f47, type: u1}\n  - {id: f48, type: u1}\n  - {id: f49, type: u4}\n  - {id: f53, type: u1}\n  - {id: f54, type: u1}\n  - {id: f55, type: u4}\n  - {id: f59, type: u1}\n  - {id: after0, size: 5}\n  - {id: after1, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rms_4_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u4}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u4}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u4}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u4}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, type: u4}\n  - {id: f40, type: u1}\n  - {id: f41, type: u1}\n  - {id: f42, type: u4}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_2_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, size: 3}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u2}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u2}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: f35, type: u2}\n  - {id: f37, type: u1}\n  - {id: f38, type: u1}\n  - {id: f39, size: 3}\n  - {id: f42, type: u1}\n  - {id: f43, size: 3}\n  - {id: f46, type: u1}\n  - {id: f47, size: 3}\n  - {id: f50, type: u1}\n  - {id: f51, size: 3}\n  - {id: f54, type: u1}\n  - {id: f55, size: 3}\n  - {id: f58, type: u1}\n  - {id: f59, size: 3}\n  - {id: f62, type: u1}\n  - {id: after0, size: 3}\n  - {id: after1, type: u1}\n  - {id: after2, size: 3}\n  - {id: after3, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_2_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_2_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, size: 3}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u2}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u2}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: f35, type: u2}\n  - {id: f37, type: u1}\n  - {id: f38, type: u1}\n  - {id: f39, type: u2}\n  - {id: f41, type: u1}\n  - {id: f42, type: u1}\n  - {id: f43, type: u2}\n  - {id: f45, type: u1}\n  - {id: f46, type: u1}\n  - {id: f47, type: u2}\n  - {id: f49, type: u1}\n  - {id: f50, type: u1}\n  - {id: f51, size: 3}\n  - {id: f54, type: u1}\n  - {id: f55, size: 3}\n  - {id: f58, type: u1}\n  - {id: f59, size: 3}\n  - {id: f62, type: u1}\n  - {id: after0, size: 3}\n  - {id: after1, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_2_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u2}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u2}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_2_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u2}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_2_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u2}\n  - {id: f8, type: u1}\n  - {id: f9, type: u1}\n  - {id: f10, type: u2}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u2}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u2}\n  - {id: f20, type: u1}\n  - {id: f21, type: u1}\n  - {id: f22, type: u2}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u2}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_4_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_4_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u4}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u4}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u4}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u4}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, type: u4}\n  - {id: f40, type: u1}\n  - {id: f41, type: u1}\n  - {id: f42, type: u4}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_4_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u4}\n      - {id: record_1, type: u1}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_4_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u4}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u4}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u4}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u4}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, type: u4}\n  - {id: f40, type: u1}\n  - {id: f41, type: u1}\n  - {id: f42, type: u4}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: f48, type: u4}\n  - {id: f52, type: u1}\n  - {id: f53, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_4_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, size: 5}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u4}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u4}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u4}\n  - {id: f35, type: u1}\n  - {id: f36, type: u1}\n  - {id: f37, size: 5}\n  - {id: f42, type: u1}\n  - {id: f43, size: 5}\n  - {id: f48, type: u1}\n  - {id: f49, size: 5}\n  - {id: f54, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_rsm_4_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u4}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u4}\n  - {id: f16, type: u1}\n  - {id: f17, type: u1}\n  - {id: f18, type: u4}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u4}\n  - {id: f28, type: u1}\n  - {id: f29, type: u1}\n  - {id: f30, type: u4}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, type: u4}\n  - {id: f40, type: u1}\n  - {id: f41, type: u1}\n  - {id: f42, type: u4}\n  - {id: f46, type: u1}\n  - {id: f47, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_2_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u2}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_2_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_2_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u2}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u2}\n  - {id: f22, type: u1}\n  - {id: f23, type: u1}\n  - {id: f24, type: u2}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u2}\n  - {id: f30, type: u1}\n  - {id: f31, type: u1}\n  - {id: f32, type: u2}\n  - {id: f34, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_2_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_2_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u2}\n  - {id: f10, type: u1}\n  - {id: f11, type: u1}\n  - {id: f12, type: u2}\n  - {id: f14, type: u1}\n  - {id: f15, type: u1}\n  - {id: f16, type: u2}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u2}\n  - {id: f22, type: u1}\n  - {id: f23, size: 3}\n  - {id: f26, type: u1}\n  - {id: f27, type: u1}\n  - {id: f28, type: u2}\n  - {id: f30, type: u1}\n  - {id: f31, size: 3}\n  - {id: f34, type: u1}\n  - {id: f35, type: u1}\n  - {id: f36, type: u2}\n  - {id: f38, type: u1}\n  - {id: f39, size: 3}\n  - {id: f42, type: u1}\n  - {id: f43, type: u1}\n  - {id: f44, type: u2}\n  - {id: f46, type: u1}\n  - {id: f47, size: 3}\n  - {id: f50, type: u1}\n  - {id: f51, size: 3}\n  - {id: f54, type: u1}\n  - {id: f55, size: 3}\n  - {id: f58, type: u1}\n  - {id: f59, type: u1}\n  - {id: f60, type: u2}\n  - {id: f62, type: u1}\n  - {id: after0, size: 3}\n  - {id: after1, type: u1}\n  - {id: after2, size: 3}\n  - {id: after3, type: u1}\n  - {id: after4, size: 3}\n  - {id: after5, type: u1}\n  - {id: after6, size: 3}\n  - {id: after7, type: u1}\n  - {id: after8, size: 3}\n  - {id: after9, type: u1}\n  - {id: after10, type: u1}\n  - {id: after11, type: u2}\n  - {id: after12, type: u1}\n  - {id: after13, size: 3}\n  - {id: after14, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_2_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u2}\n  - {id: f9, type: u1}\n  - {id: f10, type: u1}\n  - {id: f11, type: u2}\n  - {id: f13, type: u1}\n  - {id: f14, type: u1}\n  - {id: f15, type: u2}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u2}\n  - {id: f21, type: u1}\n  - {id: f22, type: u1}\n  - {id: f23, type: u2}\n  - {id: f25, type: u1}\n  - {id: f26, type: u1}\n  - {id: f27, type: u2}\n  - {id: f29, type: u1}\n  - {id: f30, type: u1}\n  - {id: f31, type: u2}\n  - {id: f33, type: u1}\n  - {id: f34, type: u1}\n  - {id: f35, type: u2}\n  - {id: f37, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_4_1",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_4_2",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u4}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u4}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u4}\n  - {id: f29, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_4_3",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u1}\n  - {id: f8, type: u4}\n  - {id: f12, type: u1}\n  - {id: f13, type: u1}\n  - {id: f14, type: u4}\n  - {id: f18, type: u1}\n  - {id: f19, type: u1}\n  - {id: f20, type: u4}\n  - {id: f24, type: u1}\n  - {id: f25, type: u1}\n  - {id: f26, type: u4}\n  - {id: f30, type: u1}\n  - {id: f31, size: 5}\n  - {id: f36, type: u1}\n  - {id: f37, size: 5}\n  - {id: f42, type: u1}\n  - {id: f43, size: 5}\n  - {id: f48, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_4_4",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: f6, type: u1}\n  - {id: f7, type: u4}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u4}\n  - {id: f23, type: u1}\n  - {id: f24, type: u1}\n  - {id: f25, type: u4}\n  - {id: f29, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_4_5",
+     "ksy": "meta:\n  id: differ\n  endian: le\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2le}\n  - {id: measure, type: u1}\n  - {id: records, type: record, repeat: expr, repeat-expr: measure}\ntypes:\n  record:\n    seq:\n      - {id: record_0, type: u1}\n      - {id: record_1, type: u4}\n      - {id: record_2, type: u1}\n",
+     "error": null
+    },
+    {
+     "arm": "script_generic",
+     "set": "factorial",
+     "format": "cell_srm_4_6",
+     "ksy": "meta:\n  id: differ\n  endian: be\nseq:\n  - {id: f0, type: u4}\n  - {id: size4, type: u2be}\n  - {id: f6, type: u1}\n  - {id: f7, type: u4}\n  - {id: f11, type: u1}\n  - {id: f12, type: u1}\n  - {id: f13, type: u4}\n  - {id: f17, type: u1}\n  - {id: f18, type: u1}\n  - {id: f19, type: u4}\n  - {id: f23, type: u1}\n  - {id: rest, size-eos: true}\n",
+     "error": null
+    }
+   ]
+  }
+ }
+}

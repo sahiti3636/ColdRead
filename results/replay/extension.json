@@ -1,0 +1,88 @@
+{
+ "arms": {
+  "pairs": [
+   {
+    "a": "lora",
+    "b": "script",
+    "set": "varied",
+    "measure": "corrected",
+    "difference": -0.37361544173004674,
+    "low": -0.6034092430630456,
+    "high": -0.13467857540320768,
+    "formats": 20,
+    "layouts": 14,
+    "reading": "lower"
+   },
+   {
+    "a": "lora",
+    "b": "script_generic",
+    "set": "varied",
+    "measure": "corrected",
+    "difference": -0.3135636398841185,
+    "low": -0.5454561502360957,
+    "high": -0.0887072232977621,
+    "formats": 20,
+    "layouts": 14,
+    "reading": "lower"
+   }
+  ],
+  "copying": {}
+ },
+ "order_and_width": {
+  "script": {
+   "trained layout": 1.0,
+   "new width": 1.0,
+   "new order": 0.9531330546847788,
+   "new order and width": 1.0,
+   "reserved combination": 1.0
+  },
+  "script_generic": {
+   "trained layout": 0.8083459362936827,
+   "new width": 0.8971743725322124,
+   "new order": 0.8633625713828419,
+   "new order and width": 0.933371081344669,
+   "reserved combination": 0.8861975945547481
+  }
+ },
+ "sweep": {
+  "runs": {},
+  "seeds": {},
+  "not_run": [
+   "base_s1",
+   "order_s1",
+   "width_s1",
+   "both_s1",
+   "granite_base_s1",
+   "payload_s1",
+   "qwen_untrained",
+   "granite_untrained",
+   "base_s2",
+   "order_s2",
+   "width_s2",
+   "both_s2",
+   "base_s3",
+   "order_s3",
+   "width_s3",
+   "both_s3",
+   "rank4_s1",
+   "rank64_s1",
+   "data150_s1",
+   "data300_s1",
+   "steps600_s1",
+   "steps2400_s1"
+  ],
+  "readings": {
+   "varying order": {
+    "gaps": [],
+    "reading": "not readable: fewer than 3 seeds"
+   },
+   "varying width": {
+    "gaps": [],
+    "reading": "not readable: fewer than 3 seeds"
+   },
+   "combining": "not readable: fewer than 3 seeds"
+  }
+ },
+ "payload": {},
+ "byte_order": null
+}

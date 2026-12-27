@@ -9,13 +9,18 @@ And does it do any better than a short script that just compares the files?
 **No. A script with no machine learning beats the fine-tuned model, and the model's best scores come from memorized layouts.** On unseen layouts the
 script scores 0.949. With every part that relied on knowing how the test formats are built deleted, it scores 0.889. The model scores 0.575.
 
+**The script is not a general solution either.** On eight real file formats it scores 0.186, and on three format families it was not written for, 0.17 to 0.56.
+
 ![Bar chart. On layouts seen in training the fine-tuned model scores 0.935, the generic-only script 0.736 and the full script 0.970. On unseen layouts the model scores 0.575, below the 0.618 memorization ceiling, the generic-only script 0.889 and the full script 0.949.](docs/headline.svg)
 
 This is a benchmark and ablation study of one 7B model (Qwen2.5-Coder-7B-Instruct) on generated file formats. Scores run from 0 to 1 and
 measure how many of the real field boundaries were found, leaving out the ones anybody could guess.
 
-| | Trained layouts (20 formats) | Unseen layouts (20 formats) |
+| | Familiar layouts (20 formats) | Unseen layouts (20 formats) |
 |---|---|---|
+| Distinct layouts | 11 | 15 |
+| Layouts also in the training data | 18 of 20 | 0 of 20 |
+| The same, ignoring field names | 19 of 20 | 6 of 20 |
 | Model, prompt only | 0.025 (no training) | not run |
 | Model, fine-tuned (LoRA) | 0.935 | **0.575** |
 | Best recited training layout per format type | 0.874 | **0.618** |
@@ -24,6 +29,8 @@ measure how many of the real field boundaries were found, leaving out the ones a
 
 The two script scores answer different questions. 0.949: can the structure be recovered from the bytes at all? 0.889: would an engineer who knew nothing about these
 formats have beaten the model?
+
+**"Unseen" has a limit:** 6 of those 20 formats match a training layout once field names are ignored. The newer [wide set](#wider-tests) has 68 layouts and no such match.
 
 What failed, and what is still open:
 
@@ -49,6 +56,36 @@ What failed, and what is still open:
   12/20, where 15 was needed to show it uses the file size and 10 is what a constant answer scores. How it does it is unknown.
 
 Gate 2 only asked whether the prompts fit in the context window. They do.
+
+## Wider tests
+
+Added later, with [rules committed first](results/extension_rules.md). Both scripts were frozen before these sets existed and ran once.
+**The language model has not answered these sets yet:** those runs, and a training sweep on smaller models, are in progress.
+
+| Boundary score | Script, full | Script, generic only | Best recited training layout per family |
+|---|---|---|---|
+| **Wide set:** 68 formats, 68 layouts, none in training | 0.812 | 0.608 | 0.436 |
+| &nbsp;&nbsp;five original families (50) | 0.977 | 0.724 | |
+| &nbsp;&nbsp;three new families (18) | 0.353 | 0.287 | |
+| **Real formats:** AU, BMP, BSON, cpio, DBF, gzip, SSH keys, TGA | 0.186 | 0.138 | |
+
+- **The script's lead belongs to the families its author knew.** On the original five it holds up on new layouts. On new families and real files it does not.
+- **Real formats are judged strictly.** The [files and the answer key](benchmarks/README.md) come from other people's software. Neighbouring constants cannot be told apart from
+  eight files, so 1.0 is out of reach there.
+- **Unseen files change little.** Every saved grammar was also run on eight new files of its format. The largest drop is 0.044.
+
+## Planned and exploratory findings
+
+| Finding | Status |
+|---|---|
+| Prompting and fine-tuning both failed their gates | Planned: thresholds fixed first |
+| Exact structure on unseen layouts: "no evidence" of reading structure | Planned: bands fixed first |
+| Full script 0.949, generic script 0.889 against the model's 0.575 | Planned: bands fixed first |
+| Byte order: unresolved | Planned |
+| Scripts on the wide set and on real formats | Planned: sets and measures fixed first |
+| Model adapts widths (7/7) but not field order (0/9) or chunk changes (0/16) | **Exploratory:** grouped after seeing the answers |
+| Memorization ceiling of 0.708, picking the best layout per format | **Exploratory** |
+| Results by family, failure modes of the script, layout overlap without names | **Exploratory** |
 
 ## One example
 
@@ -120,7 +157,7 @@ The outer structure is right, and so is the record size. But every record in tra
 first here too, although that byte varies from record to record and the constant `78` is two places later. The model even labelled its answer
 `train_0304`, the name of a training format with the same record layout. Both versions of the script find every boundary in this format.
 
-(Line breaks added and the `meta` header left out. The full answer is in
+**[See more examples byte by byte](docs/demo.html)**: download the page and open it in a browser. (Line breaks added and the `meta` header left out. The full answer is in
 [the raw output](results/kaggle_recombination_v1/recombination_part1_runs.jsonl).)
 
 ## Limitations
@@ -128,10 +165,10 @@ first here too, although that byte varies from record to record and the constant
 - **Train and test come from one generator** with five building blocks: a fixed header, a length-prefixed string, a counted array, tagged chunks and
   a fixed array. Each format uses one.
 - **"Unseen layouts" are new combinations of those same building blocks,** not real formats and not new kinds of structure.
-- **No real file format was ever tested.** Nothing here shows how the model or the script would do on one.
+- **Only eight real formats, and so far only the scripts have answered them.** The scripts do badly.
 - **One model, one training budget:** 600 formats, 2 epochs, one run, one seed. No ablations of the training itself: no other data sizes, model
   sizes or settings. "Ablation" here means controlled changes to the prompt, the test layouts and the test files.
-- **18 of the 20 frozen test layouts appear in training.** That is why 0.935 is not evidence of generalization.
+- **18 of the 20 familiar test layouts appear in training** (19 without field names). That is why 0.935 is not evidence of generalization.
 - **The script's author also wrote the generator.** That affects the size of the script's lead, not the finding: with the generator-informed parts deleted it still scores 0.889. The parts were
   [classified](results/differ_generic_rules.md) and the reading fixed before that run, but by the same author, who had already seen the full script's scores.
   Two engineers who [classified the heuristics blind](results/differ_generic_results.md#blind-check-of-the-classification) would both have deleted less, so 0.889 is a conservative figure.
@@ -140,12 +177,14 @@ first here too, although that byte varies from record to record and the constant
 - **The full script has real failure modes.** In `var_0005` it loses a string boundary because the byte after the text is printable in 6 of 8 samples, about a 3.4% chance per format. It misreads two of the
   five two-byte `flags` fields (`fmt_0003`, `var_0003`) and gets two others right by luck, though that luck adds nothing to its score. Twice it mistakes a status byte for a record count (`rep_0026`, `rep_0031`).
 - **The answer key has a known error, recorded but not fixed.** It wrongly treats 7 boundaries in the follow-up set as impossible to determine. A [full scan](results/determinability_check.md) found no more of that kind.
-  The key was pre-registered, so it is not edited after results exist. **The finding does not depend on it:** the model is below the memorization ceiling as registered (0.575 against 0.618) and
+  The key was pre-registered, so it is not edited after results exist. A corrected version is [scored beside it](results/replay/tables.md): the model moves from 0.415 to 0.421. **The finding does not depend on it:** the model is below the memorization ceiling as registered (0.575 against 0.618) and
   with every disputed boundary scored (0.573 against 0.593).
 - **0.618 assumes a memorizer that recites one layout per format type.** One that could pick the best training layout for each file would reach 0.708.
-  The model is below both.
-- **Small samples:** 4 formats per type in each 20-format set.
-- **The metric counts boundaries, not meaning.** A right boundary with a wrong name scores full marks.
+  The model is below both. The first rule assumes only that the format's family is recognized. The second assumes the best layout is always chosen, which needs the answer key.
+- **Small samples:** 4 formats per type in each 20-format set. Resampling distinct layouts, the model trails the full script on unseen layouts by 0.374 (95% interval 0.135 to 0.603) and the
+  generic one by 0.314 (0.089 to 0.545).
+- **The main metric counts boundaries, not meaning.** Names, length and count references, array structure and exact structure without names are
+  [scored separately](results/replay/tables.md). On unseen layouts the model gets 8 of 20 structures right if names are ignored, 2 of 20 if they count.
 - **The 16-of-64 count in the follow-up test is not load-bearing.** Its reading depends on which of two baselines is used. See
   [the details](results/recombination_results.md).
 
@@ -183,6 +222,12 @@ docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/differ_generic_ru
 docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/headline_chart.py
 ```
 
+To rescore every saved answer and rebuild all comparison tables, without a GPU (about 2 minutes; it stops if any published score is not reproduced exactly):
+
+```bash
+docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/replay.py
+```
+
 To redo the analysis of the 104 saved follow-up answers:
 
 ```bash
@@ -192,7 +237,7 @@ docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/recombination_rep
 
 The model runs need Kaggle with two T4 GPUs. Put your own username in `kernel/kernel-metadata.json`, then run
 `KERNEL_MODE=pilot bash scripts/build_kernel.sh` (prompt only) or `KERNEL_MODE=lora KERNEL_TIMEOUT_S=<seconds>` (training took 7.8 hours, then scoring).
-The trained adapter is not in this repo. Its SHA-256 is in [`src/coldread/__init__.py`](src/coldread/__init__.py).
+The trained adapter is a [release download](https://github.com/sahiti3636/ColdRead/releases/tag/lora-v10), described in its [model card](docs/MODEL_CARD.md).
 
 | Pinned | Version |
 |---|---|
@@ -211,6 +256,9 @@ The trained adapter is not in this repo. Its SHA-256 is in [`src/coldread/__init
 | [pilot_report.md](results/pilot_report.md) | The main report, all arms and gates |
 | [differ_rules.md](results/differ_rules.md), [differ_results.md](results/differ_results.md) | The full script: rules first, then results |
 | [differ_generic_rules.md](results/differ_generic_rules.md), [differ_generic_results.md](results/differ_generic_results.md) | The generic-only version: what was deleted and why, then results |
+| [replay/tables.md](results/replay/tables.md) | Every arm on every set, all measures, corrected key, intervals |
+| [extension_rules.md](results/extension_rules.md) | Rules for the wider tests, committed before any answer |
+| [MODEL_CARD.md](docs/MODEL_CARD.md), [demo.html](docs/demo.html) | The adapter, and answers shown byte by byte |
 | [determinability_check.md](results/determinability_check.md) | The check of the answer key, and its known error |
 | [lora_notes.md](results/lora_notes.md) | Fine-tuning: rules, bands and full results |
 | [recombination_rules.md](results/recombination_rules.md), [recombination_results.md](results/recombination_results.md) | The follow-up test: what the model memorized, and byte order |

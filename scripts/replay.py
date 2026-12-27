@@ -13,6 +13,7 @@ For each answer it measures, all from the saved text:
 import argparse
 import hashlib
 import json
+import os
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
@@ -33,6 +34,7 @@ from coldread.wide import fill_wide, layout_key, order_structures, structures
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
+os.environ.setdefault("JAVA_OPTS", "-XX:TieredStopAtLevel=1 -XX:+UseSerialGC")  # the compiler's startup is most of the run time
 BOOTSTRAP = 10_000
 MEASURES = ("original", "corrected", "hidden", "schema", "references", "arrays")
 
@@ -184,7 +186,12 @@ def measure(job: tuple[dict, dict, dict | None]) -> dict:
 
 # --- what a memoriser could earn, under both selection rules -------------------------------------
 
-def ceilings(formats: dict[str, dict]) -> dict[str, dict]:
+def _best(job: tuple[list[str], list[bytes], str, list]) -> list[float]:
+    layouts, samples, endian, key = job
+    return [layout_f1(text, samples, endian, key) for text in layouts]
+
+
+def ceilings(formats: dict[str, dict], pool) -> dict[str, dict]:
     root = Path(tempfile.mkdtemp())
     generate_all(root, coldread.TRAIN_SEED, coldread.TRAIN_PER_IDIOM, coldread.TRAIN_PREFIX)
     layouts, out = training_layouts(root), {}
@@ -193,8 +200,11 @@ def ceilings(formats: dict[str, dict]) -> dict[str, dict]:
         if not mine or name == "order":
             continue
         for which in ("key", "corrected"):
-            table = {f: [layout_f1(t, list(s["shown"].values()), s["endian"], list(s[which].values())) for t in layouts]
-                     for f, s in mine.items()}
+            if which == "corrected" and not any(s["key_changes"] for s in mine.values()):
+                out[name]["corrected key"] = out[name]["original key"]
+                continue
+            jobs = [(layouts, list(s["shown"].values()), s["endian"], list(s[which].values())) for s in mine.values()]
+            table = dict(zip(mine, pool.map(_best, jobs)))
             families: dict = {}
             for f, s in mine.items():
                 families.setdefault(s["family"], []).append(f)
@@ -289,7 +299,12 @@ def main() -> None:
              for f, s in formats.items() if s["truth"]]
     with ProcessPoolExecutor(max_workers=options.jobs) as pool:
         parsed = dict(zip(formats, pool.map(parse_truth, formats.values(), chunksize=4)))
-        rows = list(pool.map(measure, [(a, formats[a["format"]], parsed[a["format"]]) for a in truth + answers], chunksize=4))
+        # Identical answers to the same format are measured once; many trained models repeat each other.
+        same = lambda a: (a["format"], a["ksy"], a["truncated"])
+        unique = {same(a): a for a in truth + answers}
+        measured = dict(zip(unique, pool.map(measure, [(a, formats[a["format"]], parsed[a["format"]]) for a in unique.values()], chunksize=4)))
+        rows = [{**measured[same(a)], "arm": a["arm"], "recorded": a["recorded"]} for a in truth + answers]
+        limits = ceilings(formats, pool)
     checks, rows = rows[:len(truth)], rows[len(truth):]
     for r in checks:  # the true grammar must be perfect on every measure, on shown and hidden files alike
         bad = [m for m in MEASURES if r[m] is not None and abs(r[m] - 1) > 1e-9]
@@ -300,7 +315,7 @@ def main() -> None:
         r["examples"] = a["examples"]
     report = {"python": sys.version, "ksc": ksc_version(), "answers": len(rows), "recorded_scores_reproduced": sum(a["recorded"] is not None for a in answers),
               "answers_sha256": hashlib.sha256(json.dumps([a["ksy"] for a in answers]).encode()).hexdigest(),
-              "table": table(rows), "ceilings": ceilings(formats),
+              "table": table(rows), "ceilings": limits,
               "paired": [p for name in names for a, b in PAIRS if (p := paired(rows, a, b, name))],
               "key_changes": {f: s["key_changes"] for f, s in formats.items() if s.get("key_changes")}, "rows": rows}
     out = Path(options.out)

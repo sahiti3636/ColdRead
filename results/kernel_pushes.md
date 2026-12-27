@@ -78,3 +78,17 @@ timeout: 7200 s
 Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.0), please consider upgrading to the latest version (2.2.6)
 Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sahitipotini/coldread-recombination
 
+## 2026-12-27T14:34:22Z
+bundle sha256: 3039ba2243129c3ae89e1f5007a82751a7a24da3799b36f75413c8c121eec91b (mode: arms)
+kernel/run_pilot.py: 99139 bytes
+timeout: 41400 s
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.0), please consider upgrading to the latest version (2.2.6)
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sahitipotini/coldread-arms
+
+## 2026-12-27T14:34:24Z
+bundle sha256: 3039ba2243129c3ae89e1f5007a82751a7a24da3799b36f75413c8c121eec91b (mode: sweep)
+kernel/run_pilot.py: 99140 bytes
+timeout: 41400 s
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.0), please consider upgrading to the latest version (2.2.6)
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sahitipotini/coldread-sweep
+

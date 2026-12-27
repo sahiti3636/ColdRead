@@ -1,2 +1,2 @@
-bundle sha256: c368f441ffd13f4293a2b06f4eb89c1cc288230e4fd186d6592dceb279c0c043 (mode: lora_recombination)
-kernel/run_pilot.py: 55085 bytes
+bundle sha256: 3039ba2243129c3ae89e1f5007a82751a7a24da3799b36f75413c8c121eec91b (mode: sweep)
+kernel/run_pilot.py: 99140 bytes

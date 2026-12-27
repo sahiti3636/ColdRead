@@ -20,6 +20,7 @@ REPAIR_DEADLINE_S = 225 * 60  # leaves room to finish inside the 240-minute poll
 # The LoRA run gets 11.5 of Kaggle's 12 hours. Training stops itself, adapter saved, in time to score.
 TRAIN_DEADLINE_S, LORA_REPAIR_DEADLINE_S = 9.5 * 3600, 10.75 * 3600
 LORA_EPOCHS = 2
+EXTENSION_DEADLINE_S = 11 * 3600
 ADAPTER = OUT.parent / "lora"
 report: dict = {"steps": {}}
 
@@ -61,7 +62,7 @@ def install():
     if subprocess.run(["dpkg", "-i", str(deb)], capture_output=True).returncode != 0:
         sh("apt-get", "install", "-y", "-qq", "-f")
     sh(sys.executable, "-m", "pip", "install", "-q", f"kaitaistruct=={coldread.KAITAI_RUNTIME_VERSION}")
-    if report["mode"].startswith("lora"):  # without its dependencies, so the pinned torch and transformers stay put
+    if report["mode"].startswith(("lora", "arms", "sweep")):  # without its dependencies, so the pinned torch and transformers stay put
         sh(sys.executable, "-m", "pip", "install", "-q", "--no-deps", f"peft=={coldread.PEFT_VERSION}")
     java = subprocess.run(["java", "-version"], capture_output=True, text=True)
     return {"java": java.stderr.strip()}
@@ -247,6 +248,62 @@ def part1():
     return score_first_attempts("part1")
 
 
+def extension_formats():
+    from coldread.extension import write_formats
+
+    root = Path("/tmp/extension")
+    hashes = write_formats(root)
+    shutil.copytree(Path(coldread.__file__).parents[1] / "real", root / "real")
+    return hashes
+
+
+def small_models():
+    """Pinned revisions from Hugging Face, with the checksum of every weight file recorded."""
+    from huggingface_hub import snapshot_download
+
+    from coldread.extension import SMALL
+
+    found = {}
+    for name, (repo, revision) in SMALL.items():
+        folder = Path("/tmp/models") / name
+        snapshot_download(repo, revision=revision, local_dir=folder, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"])
+        found[name] = {"repo": repo, "revision": revision, "sha256": {
+            p.name: hashlib.file_digest(p.open("rb"), "sha256").hexdigest() for p in sorted(folder.glob("*.safetensors"))}}
+    return found
+
+
+def arms():
+    """Every comparison arm on the 7B model, adapter on or off. Answers only; scored later in Docker."""
+    from coldread.extension import arms as answer
+
+    tuned = tuned_model()
+
+    def plain(messages):
+        with tuned.model.disable_adapter():
+            return tuned.generate(messages)
+
+    return answer(plain, tuned.generate, Path("/tmp/extension"), OUT.parent / "arms_answers.jsonl", STARTED + EXTENSION_DEADLINE_S)
+
+
+def sweep():
+    """Two workers, one per GPU, each taking the next training run that still fits."""
+    from coldread.extension import RUNS, worker
+
+    out, deadline = OUT.parent / "sweep", time.time() + EXTENSION_DEADLINE_S - (time.monotonic() - STARTED)
+    environment = str(Path(coldread.__file__).parents[1])
+    import os
+
+    os.environ["PYTHONPATH"] = environment
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(lambda gpu: worker(gpu, Path("/tmp/extension"), Path("/tmp/models"), out, deadline), "01"))
+    names = [run[0] for run in RUNS]
+    finished = [n for n in names if (out / "results" / f"{n}.json").exists()]
+    errors = {p.stem: p.read_text()[-1500:] for p in out.glob("*.error")}
+    if not finished:
+        raise RuntimeError(f"no run finished: {errors}")
+    return {"finished": finished, "errors": errors, "not_run": [n for n in names if n not in finished and n not in errors]}
+
+
 def lora_smoke():
     """20 steps on 20 training formats (brief 11.3). Touches no scored format."""
     import peft
@@ -420,6 +477,8 @@ def main(bundle_sha256: str, mode: str) -> None:
                  model_checksums, lora_train, lora_frozen, lora_varied],
         "lora_recombination": [install, adapter_arrived, linux_checks, formats, recombination_formats, acceptance, gpus,
                                model_checksums, arm_b, arm_a, part1],
+        "arms": [install, adapter_arrived, extension_formats, gpus, model_checksums, arms],
+        "sweep": [install, extension_formats, gpus, small_models, sweep],
         "probe": [install, linux_checks, formats, acceptance, gpus, model_checksums, probe],
     }[mode]
     for func in plan:
@@ -430,5 +489,5 @@ def main(bundle_sha256: str, mode: str) -> None:
     report["passed"] = set(report["steps"]) == expected and all(s["ok"] for s in report["steps"].values())
     save()
     print("ALL STEPS PASSED" if report["passed"] else "SOME STEPS FAILED", flush=True)
-    if not report["passed"] and mode not in ("lora", "lora_recombination"):  # a failed kernel might not keep its output
+    if not report["passed"] and mode not in ("lora", "lora_recombination", "arms", "sweep"):  # a failed kernel might not keep its output
         sys.exit(1)

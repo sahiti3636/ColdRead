@@ -22,12 +22,13 @@ CONFIG = {
     "schedule": "linear warmup, then cosine to 0", "batch_size": 1, "optimizer": "AdamW",
     "initial_loss_scale": 1024.0, "seed": SEED,
 }
+END = "<|im_end|>"  # Qwen's end-of-turn token; the sweep sets it for other model families
 
 
 def encode(tokenizer, example: dict) -> tuple[list[int], list[int]]:
     """Prompt and answer tokens. The prompt is tokenised alone, exactly as it is when generating."""
     prompt = tokenizer.apply_chat_template(example["messages"], tokenize=False, add_generation_prompt=True)
-    return tokenizer(prompt)["input_ids"], tokenizer(example["answer"] + "<|im_end|>")["input_ids"]
+    return tokenizer(prompt)["input_ids"], tokenizer(example["answer"] + END)["input_ids"]
 
 
 def answer_loss(model, prompt: list[int], answer: list[int]) -> torch.Tensor:

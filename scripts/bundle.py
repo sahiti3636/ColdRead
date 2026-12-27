@@ -36,6 +36,8 @@ entry.main(bundle_sha256=BLOB_SHA256, mode="{mode}")
 def collect() -> list[tuple[Path, str]]:
     pairs = [(p, p.relative_to(ROOT / "src").as_posix()) for p in (ROOT / "src/coldread").rglob("*.py")]
     pairs.append((ROOT / "kernel/entry.py", "entry.py"))
+    real = ROOT / "benchmarks/real"  # small files the extension's arms answer; they cannot be regenerated on Kaggle
+    pairs += [(p, f"real/{p.relative_to(real).as_posix()}") for p in real.rglob("*.bin")]
     return sorted(pairs, key=lambda pair: pair[1])
 
 

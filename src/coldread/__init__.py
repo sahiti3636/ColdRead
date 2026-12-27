@@ -74,3 +74,19 @@ RECOMBINATION_SHA256 = {
     "arm_b": "ff3e85589b27e9bdd99be5770288d4fddf5bbfa6abae4bcf9cf8a037950d4a6d",
 }
 ADAPTER_SHA256 = "1e0abf858c2423fd1a51ea327ef49f96fa5c28265813a1c7ffe35fc52d5afb58"
+
+# Extension sets (results/extension_rules.md). Written by `python -m coldread.wide`; none of the sets above changes.
+WIDE_SEED, FACTORIAL_SEED, ORDER_SEED = 930001, 940001, 950001
+EXTENSION_SHA256 = {
+    "factorial": "4ca4b4a3fb8904a14b62dcf0dfe9e1489627d033b75ab2ff82bf896a6281e741",
+    "frozen": "3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f",
+    "order": "81f49c40bbcc2f02f1d519b8a8cc1789472304704c4b19648ba6f28511c813a1",
+    "train_base": "0f90a087f811c14acc0a2ae45781c0db578453e62f793d61b759cfd12db55526",
+    "train_both": "6e51e83dfc5452de6bef27636fdbe37b9c41d931f86b2bb6df95f96c8840db22",
+    "train_order": "947a9c7ecbcec51aa3f22daa3e7b2d08fea4dd8fa99a26efae9fe4d08c2e10f4",
+    "train_payload": "a4df597845aa9a47212dd411dc9759454c9dbdfdedbb441cb5be76f942f3922d",
+    "train_width": "d0c5c3ccacc647b6bc5cd33b2d34bc88f99c0d7603cc96edf5c5fe319d5fc495",
+    "varied": "3f27a9ac0906910994b339e5933c18b989caed94312d440f5a542b43d0324bcb",
+    "wide": "33fe8d39b4b6c2e3c930bfd4471afac134a7e13c244f50e7b699d9609ab4e6a5",
+}
+SWEEP_DONE = ()  # runs an earlier sweep kernel already finished

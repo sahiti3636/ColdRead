@@ -3,7 +3,7 @@
 Read by the [rules committed before any answer](extension_rules.md). All scores are boundary F1 with the corrected key, byte listings 0; the original key gives the
 same numbers on every set here. Full tables: [replay/tables.md](replay/tables.md), readings: [replay/extension.json](replay/extension.json).
 
-**Parts A, B and D are complete: 588 of 588 answers, no failures. Part C has 9 of its 22 runs.** The remaining runs are in the last Kaggle push.
+**Parts A, B and D are complete: 588 of 588 answers, no failures. Part C has 17 of its 22 runs,** including every run its planned readings need. All 15 Kaggle pushes are used.
 Gate 3 stays failed.
 
 ## Part A: five arms of the 7B model
@@ -60,26 +60,44 @@ than "new order". The planned comparison does not contain it. Split up:
 | reading, marker, status | 0.342 | 0.341 |
 | reading, status, marker | 0.284 | 0.290 |
 
-## Part C: training sweep on small models (interim)
+## Part C: training sweep on small models
 
-These are results about Qwen2.5-Coder-1.5B and Granite 3.3 2B, not the 7B model. **None of the planned readings can be made yet:** they need three seeds per arm.
+These are results about Qwen2.5-Coder-1.5B and Granite 3.3 2B, not the 7B model. 17 of 22 runs are complete, including all three seeds of the four planned arms.
+Mean of three seeds, lowest and highest in brackets:
 
-| Run | Trained layout | New width | New order | New order and width | Reserved combination | Wide |
+| Trained on | Trained layout | New width | New order | New order and width | Reserved combination | Wide |
 |---|---|---|---|---|---|---|
-| base, seed 1 | 0.919 | 0.545 | 0.157 | 0.282 | 0.453 | 0.273 |
-| base, seed 2 | 0.986 | 0.545 | 0.372 | 0.419 | 0.539 | 0.281 |
-| order, seed 1 | 0.781 | 0.437 | **0.877** | 0.320 | 0.461 | 0.251 |
-| width, seed 1 | 0.955 | **0.970** | 0.245 | 0.585 | 0.581 | 0.239 |
-| both, seed 1 | 0.877 | 1.000 | 0.865 | 0.820 | 0.628 | 0.209 |
-| payload targets, seed 1 | 0.983 | 0.535 | 0.178 | 0.168 | 0.164 | 0.224 |
-| Granite base, seed 1 | 0.811 | 0.604 | 0.422 | 0.174 | 0.277 | 0.249 |
+| base | 0.949 (0.919–0.986) | 0.542 (0.535–0.545) | 0.272 (0.157–0.372) | 0.321 (0.261–0.419) | 0.502 (0.453–0.539) | 0.267 (0.245–0.281) |
+| order varied | 0.651 (0.537–0.781) | 0.429 (0.416–0.437) | **0.888** (0.848–0.938) | 0.353 (0.320–0.393) | 0.451 (0.384–0.509) | 0.291 (0.251–0.334) |
+| width varied | 0.975 (0.955–1.000) | **0.980** (0.970–1.000) | 0.229 (0.220–0.245) | 0.592 (0.585–0.606) | 0.542 (0.481–0.581) | 0.254 (0.235–0.289) |
+| both varied | 0.959 (0.877–1.000) | 0.992 (0.976–1.000) | 0.835 (0.705–0.935) | 0.888 (0.820–0.985) | 0.674 (0.450–0.945) | 0.272 (0.209–0.315) |
 
-- One seed so far: varying the order in training goes with a much better score on new orders, and varying the width with a better score on new widths. None of this carries over to `wide`.
+| Planned question | Seeds 1, 2, 3 | Reading |
+|---|---|---|
+| Does varying order help on new orders? (order − base, needs 0.20 and all positive) | +0.720, +0.567, +0.560 | **Helps** |
+| Does varying width help on new widths? (width − base, same rule) | +0.425, +0.425, +0.465 | **Helps** |
+| Do the two combine? (`both` on reserved combinations, needs a mean of 0.80) | 0.628, 0.450, 0.945 | **Not shown to combine** |
+
+- **Reciting the field order is largely a product of the training data, at least at 1.5B.** The order the base arm gets wrong is learned once training varies it. "New order" here means new to the base arm;
+  the `order` arm trained on those two orders, in other formats.
+- **It learns what it is shown and little more.** Varying one thing does not help with the other, and no arm does better on `wide`: all four are between 0.25 and 0.29, against 0.608 for the generic script.
+- **Varying order alone costs accuracy on the trained layout,** 0.651 against 0.949. Varying both does not.
+- **Combining depends heavily on the seed.** Half of the reserved group is `status, reading, marker`, which reciting gets right (Part B). The half that tests combining (`reading, status, marker` at width 4,
+  exploratory) gives 0.727, 0.284 and 1.000, mean 0.670. The reading would be the same.
+
+One seed each, so descriptive only:
+
+| Run | Trained layout | New width | New order | Wide |
+|---|---|---|---|---|
+| base, seed 1, for comparison | 0.919 | 0.545 | 0.157 | 0.273 |
+| Adapter rank 4 instead of 16 | 0.938 | 0.574 | 0.433 | 0.294 |
+| Targets that use `payload_size` | 0.983 | 0.535 | 0.178 | 0.224 |
+| Granite 3.3 2B | 0.811 | 0.604 | 0.422 | 0.249 |
+
 - Both small models score 0 untrained.
 - With targets that size the last region from `payload_size`, the model did so in 7 of 15 formats that have the field. No other run ever did.
-- `order`, seed 2, ran out of time at step 1,047 of 1,200. It gave no answers and is being rerun.
-- The planned "combine" reading averages the reserved combinations, and half of those are the free-pass order above. The rule stays as written. The half that tests it (`reading, status,
-  marker` at width 4) will be reported beside it.
+- **Not run, because GPU time ended:** rank 64, 150 and 300 training formats, 600 and 2,400 steps. Nothing is claimed about data size or training length.
+- `order`, seed 2, was cut off at step 1,047 in the first kernel, gave no answers there, and was rerun in full in the second.
 
 ## Part D: byte order
 
@@ -94,4 +112,4 @@ probe left open: 100% correct byte order on ordinary files does not mean the mod
 ## Checks
 - The replay reproduced all 332 previously published scores exactly, and every true grammar scored 1.0.
 - Kaggle rebuilt every set and training arm with the committed hashes. The 7B adapter's hash matched the released file.
-- Raw answers: [kaggle_arms_v1/](kaggle_arms_v1/), [kaggle_sweep_v1/](kaggle_sweep_v1/). The sweep's adapters are not in the repository; their hashes are in `kaggle_sweep_v1/sweep/results/`.
+- Raw answers: [kaggle_arms_v1/](kaggle_arms_v1/), [kaggle_sweep_v1/](kaggle_sweep_v1/), [kaggle_sweep_v2/](kaggle_sweep_v2/). The sweep's adapters are not in the repository; their hashes are in each `sweep/results/` folder.

@@ -21,6 +21,14 @@ Mean per format, byte listings set to 0. *Original* is the published key, *corre
 | sweep:granite_untrained | 20 / 9 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |
 | sweep:granite_base_s1 | 20 / 9 | 0.897 | 0.897 | 0.897 | 0.700 | 1.000 | 0.905 | 0.980 |
 | sweep:base_s2 | 20 / 9 | 0.918 | 0.918 | 0.918 | 0.800 | 1.000 | 0.994 | 1.000 |
+| sweep:width_s2 | 20 / 9 | 0.929 | 0.929 | 0.929 | 0.800 | 1.000 | 0.994 | 0.999 |
+| sweep:order_s2 | 20 / 9 | 0.828 | 0.828 | 0.827 | 0.650 | 0.917 | 0.899 | 0.324 |
+| sweep:both_s2 | 20 / 9 | 0.941 | 0.941 | 0.941 | 0.800 | 1.000 | 0.994 | 0.294 |
+| sweep:base_s3 | 20 / 9 | 0.967 | 0.967 | 0.967 | 0.900 | 1.000 | 1.000 | 0.998 |
+| sweep:order_s3 | 20 / 9 | 0.896 | 0.896 | 0.896 | 0.850 | 0.917 | 0.917 | 0.350 |
+| sweep:width_s3 | 20 / 9 | 0.983 | 0.983 | 0.983 | 0.900 | 1.000 | 1.000 | 0.999 |
+| sweep:both_s3 | 20 / 9 | 0.948 | 0.948 | 0.948 | 0.900 | 1.000 | 1.000 | 0.299 |
+| sweep:rank4_s1 | 20 / 9 | 0.837 | 0.837 | 0.837 | 0.650 | 1.000 | 0.965 | 1.000 |
 
 Memorization ceiling, original key: 0.874 reciting one layout per family, 0.988 picking the best layout for each format.
 
@@ -46,6 +54,14 @@ Memorization ceiling, corrected key: 0.874 reciting one layout per family, 0.988
 | sweep:granite_untrained | 20 / 14 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |
 | sweep:granite_base_s1 | 20 / 14 | 0.260 | 0.260 | 0.260 | 0.050 | 0.167 | 0.083 | 0.297 |
 | sweep:base_s2 | 20 / 14 | 0.446 | 0.446 | 0.437 | 0.150 | 0.417 | 0.167 | 0.311 |
+| sweep:width_s2 | 20 / 14 | 0.538 | 0.538 | 0.539 | 0.250 | 0.500 | 0.583 | 0.357 |
+| sweep:order_s2 | 20 / 14 | 0.466 | 0.466 | 0.454 | 0.200 | 0.500 | 0.167 | 0.065 |
+| sweep:both_s2 | 20 / 14 | 0.532 | 0.532 | 0.533 | 0.400 | 0.417 | 0.667 | 0.206 |
+| sweep:base_s3 | 20 / 14 | 0.381 | 0.381 | 0.381 | 0.150 | 0.333 | 0.167 | 0.352 |
+| sweep:order_s3 | 20 / 14 | 0.402 | 0.402 | 0.404 | 0.150 | 0.333 | 0.250 | 0.129 |
+| sweep:width_s3 | 20 / 14 | 0.484 | 0.484 | 0.485 | 0.300 | 0.500 | 0.500 | 0.375 |
+| sweep:both_s3 | 20 / 14 | 0.634 | 0.634 | 0.634 | 0.500 | 0.500 | 0.667 | 0.338 |
+| sweep:rank4_s1 | 20 / 14 | 0.461 | 0.461 | 0.465 | 0.200 | 0.500 | 0.167 | 0.327 |
 
 Memorization ceiling, original key: 0.618 reciting one layout per family, 0.708 picking the best layout for each format.
 
@@ -93,6 +109,14 @@ Memorization ceiling, corrected key: 0.522 reciting one layout per family, 0.554
 | sweep:payload_s1 | 68 / 68 | 0.224 | 0.224 | 0.225 | 0.000 | 0.056 | 0.000 | 0.295 |
 | sweep:granite_base_s1 | 68 / 68 | 0.249 | 0.249 | 0.253 | 0.000 | 0.048 | 0.000 | 0.258 |
 | sweep:base_s2 | 68 / 68 | 0.281 | 0.281 | 0.286 | 0.000 | 0.048 | 0.000 | 0.315 |
+| sweep:width_s2 | 68 / 68 | 0.235 | 0.235 | 0.239 | 0.000 | 0.048 | 0.033 | 0.298 |
+| sweep:order_s2 | 68 / 68 | 0.334 | 0.334 | 0.337 | 0.000 | 0.071 | 0.019 | 0.258 |
+| sweep:both_s2 | 68 / 68 | 0.293 | 0.293 | 0.296 | 0.015 | 0.048 | 0.035 | 0.320 |
+| sweep:base_s3 | 68 / 68 | 0.245 | 0.245 | 0.249 | 0.000 | 0.048 | 0.000 | 0.273 |
+| sweep:order_s3 | 68 / 68 | 0.288 | 0.288 | 0.291 | 0.000 | 0.048 | 0.000 | 0.242 |
+| sweep:width_s3 | 68 / 68 | 0.289 | 0.289 | 0.293 | 0.000 | 0.071 | 0.035 | 0.261 |
+| sweep:both_s3 | 68 / 68 | 0.315 | 0.315 | 0.318 | 0.015 | 0.048 | 0.053 | 0.313 |
+| sweep:rank4_s1 | 68 / 68 | 0.294 | 0.294 | 0.296 | 0.000 | 0.071 | 0.000 | 0.274 |
 
 Memorization ceiling, original key: 0.436 reciting one layout per family, 0.611 picking the best layout for each format.
 
@@ -112,6 +136,14 @@ Memorization ceiling, corrected key: 0.436 reciting one layout per family, 0.611
 | sweep:payload_s1 | 48 / 12 | 0.317 | 0.317 | 0.319 | 0.083 | 0.625 | 0.183 | 0.677 |
 | sweep:granite_base_s1 | 48 / 12 | 0.395 | 0.395 | 0.395 | 0.000 | 0.750 | 0.000 | 0.392 |
 | sweep:base_s2 | 48 / 12 | 0.524 | 0.524 | 0.525 | 0.146 | 1.000 | 0.304 | 0.542 |
+| sweep:width_s2 | 48 / 12 | 0.573 | 0.573 | 0.573 | 0.292 | 0.958 | 0.789 | 0.650 |
+| sweep:order_s2 | 48 / 12 | 0.562 | 0.562 | 0.563 | 0.188 | 1.000 | 0.352 | 0.545 |
+| sweep:both_s2 | 48 / 12 | 0.751 | 0.751 | 0.751 | 0.604 | 1.000 | 0.901 | 0.866 |
+| sweep:base_s3 | 48 / 12 | 0.451 | 0.451 | 0.452 | 0.146 | 0.958 | 0.229 | 0.526 |
+| sweep:order_s3 | 48 / 12 | 0.545 | 0.545 | 0.546 | 0.167 | 1.000 | 0.375 | 0.633 |
+| sweep:width_s3 | 48 / 12 | 0.589 | 0.589 | 0.589 | 0.396 | 1.000 | 0.794 | 0.630 |
+| sweep:both_s3 | 48 / 12 | 0.966 | 0.966 | 0.966 | 0.917 | 1.000 | 0.995 | 0.891 |
+| sweep:rank4_s1 | 48 / 12 | 0.529 | 0.529 | 0.530 | 0.146 | 1.000 | 0.289 | 0.526 |
 
 Memorization ceiling, original key: 0.786 reciting one layout per family, 0.850 picking the best layout for each format.
 

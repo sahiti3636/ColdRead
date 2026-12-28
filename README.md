@@ -75,7 +75,8 @@ Added later, with [rules committed first](results/extension_rules.md) and [full 
 - **Retrieval helps a little.** Retrieved examples beat random ones by 0.057 (95% interval 0.019 to 0.098), but 0.086 is still close to nothing. About a third of the answers copied a shown example's structure.
   Adding retrieval to the fine-tuned model showed no gain.
 - **The model does not follow a new field order: now a planned result.** On 48 new array formats it scored 0.833 on new widths and 0.313 on new orders. It answered in the training order 46 times out of 48.
-- **Training data may be the reason.** In a sweep on a 1.5B model, training on mixed field orders raised new-order scores from 0.16 to 0.88. That is one seed; the runs that decide it are in progress.
+- **The training data is a large part of the reason, at least in a smaller model.** With a 1.5B model and three seeds, training on mixed field orders raised scores on those orders from 0.27 to 0.89, and mixed widths
+  raised wide fields from 0.54 to 0.98. It did not generalize further: combining the two was not shown to work (0.67, needed 0.80), and no training mix helped on the wide set (0.25 to 0.29).
 - **The full script on the wide set:** 0.977 on the five original families, 0.353 on the three new ones (generic: 0.724 and 0.287).
 - **The script's lead belongs to the families its author knew.** On the original five it holds up on new layouts. On new families and real files it does not.
 - **Real formats are judged strictly.** The [files and the answer key](benchmarks/README.md) come from other people's software. Neighbouring constants cannot be told apart from
@@ -93,6 +94,7 @@ Added later, with [rules committed first](results/extension_rules.md) and [full 
 | Scripts and all model arms on the wide set and on real formats | Planned: sets and measures fixed first |
 | Retrieved examples beat random ones, slightly | Planned |
 | Model adapts widths but not field order, on 48 new formats | Planned, after an exploratory first look (7/7 and 0/9) |
+| Varying order or width in training helps a 1.5B model on that same thing; combining not shown | Planned |
 | Chunk changes (0/16) | **Exploratory:** grouped after seeing the answers |
 | Training order recited in 46 of 48 answers | **Exploratory** |
 | Memorization ceiling of 0.708, picking the best layout per format | **Exploratory** |
@@ -178,7 +180,7 @@ first here too, although that byte varies from record to record and the constant
 - **"Unseen layouts" are new combinations of those same building blocks,** not real formats and not new kinds of structure.
 - **Only eight real formats.** Everything does badly on them, the scripts included.
 - **One model, one training budget:** 600 formats, 2 epochs, one run, one seed. Changes to the training itself were only tried on
-  smaller models (1.5B and 2B), and that sweep is not finished.
+  smaller models (1.5B and 2B). Data size and training length were planned but not run.
 - **18 of the 20 familiar test layouts appear in training** (19 without field names). That is why 0.935 is not evidence of generalization.
 - **The script's author also wrote the generator.** That affects the size of the script's lead, not the finding: with the generator-informed parts deleted it still scores 0.889. The parts were
   [classified](results/differ_generic_rules.md) and the reading fixed before that run, but by the same author, who had already seen the full script's scores.

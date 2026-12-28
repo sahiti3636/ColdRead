@@ -34,6 +34,8 @@ A short script without machine learning scores 0.949, 0.812 and 0.186 on the sec
 ## Known behaviour
 - **It recites field order.** In all 16 follow-up arrays with a new order, it still answered `marker, reading, status`, the order used in training.
 - **It takes byte order from a shortcut.** 39 of 40 right on ordinary files, 24 of 40 when only the file size could settle it.
+- **Its field-order habit probably comes from its training data.** Every training record started with the marker. A 1.5B model trained on mixed orders did not have this problem
+  ([results](../results/extension_results.md)). This adapter was not retrained.
 - **It names fields by position.** It calls the first byte of a record `marker` even when another byte is the constant one.
 - **It fails on changed chunk formats** (0 of 16).
 - **Its answers always look right.** Nearly every one compiles and parses, including the wrong ones, so check them against the bytes.

@@ -1,0 +1,39 @@
+{
+ "run": "both_s3",
+ "model": "qwen1.5b",
+ "training": "both",
+ "seed": 3,
+ "changes": {},
+ "config": {
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ],
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "warmup_fraction": 0.05,
+  "schedule": "linear warmup, then cosine to 0",
+  "batch_size": 1,
+  "optimizer": "AdamW",
+  "initial_loss_scale": 1024.0,
+  "seed": 20261223
+ },
+ "steps": 1200,
+ "planned_steps": 1200,
+ "skipped_steps": 0,
+ "loss_last_100": 0.0484967278689146,
+ "train_seconds": 7960,
+ "adapter_sha256": "b8aa0370e280fa19f019b4efabd0c5fa801cd60f6935ff499fdc77e786dd63c7",
+ "answered": true,
+ "seconds": 9767,
+ "peak_memory_gb": 5.75
+}

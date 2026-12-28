@@ -52,23 +52,31 @@ What failed, and what is still open:
 
   In those first 7, it also swapped the meanings: it called the constant byte `status` and the varying byte `marker`, because of where they
   sat in training.
-- **Byte order: unresolved.** The model gets it right on ordinary files (20/20 on both sets). On files built to mislead every shortcut tested it got
-  12/20, where 15 was needed to show it uses the file size and 10 is what a constant answer scores. How it does it is unknown.
+- **Byte order comes from a shortcut.** The model gets it right on ordinary files (20/20 on both sets), and on 39 of 40 in a later test. When only comparing the length
+  field with the file size could settle it, it got 24 of 40, mostly by answering big-endian. The first probe (12/20) had left this open.
 
 Gate 2 only asked whether the prompts fit in the context window. They do.
 
 ## Wider tests
 
-Added later, with [rules committed first](results/extension_rules.md). Both scripts were frozen before these sets existed and ran once.
-**The language model has not answered these sets yet:** those runs, and a training sweep on smaller models, are in progress.
+Added later, with [rules committed first](results/extension_rules.md) and [full results here](results/extension_results.md). Both scripts were frozen before these sets existed and ran once.
 
-| Boundary score | Script, full | Script, generic only | Best recited training layout per family |
-|---|---|---|---|
-| **Wide set:** 68 formats, 68 layouts, none in training | 0.812 | 0.608 | 0.436 |
-| &nbsp;&nbsp;five original families (50) | 0.977 | 0.724 | |
-| &nbsp;&nbsp;three new families (18) | 0.353 | 0.287 | |
-| **Real formats:** AU, BMP, BSON, cpio, DBF, gzip, SSH keys, TGA | 0.186 | 0.138 | |
+| Boundary score | Wide set: 68 formats, 68 layouts, none in training | Real formats: AU, BMP, BSON, cpio, DBF, gzip, SSH keys, TGA |
+|---|---|---|
+| Model, prompt only | 0.039 | 0.000 |
+| Model, 3 random solved examples | 0.029 | 0.013 |
+| Model, 3 retrieved solved examples (RAG) | 0.086 | 0.015 |
+| Model, fine-tuned (LoRA) | **0.283** | 0.010 |
+| Model, LoRA with retrieved examples | 0.241 | 0.049 |
+| Best recited training layout per family | 0.436 | |
+| **Script, generic parts only** | **0.608** | 0.138 |
+| **Script, full** | **0.812** | 0.186 |
 
+- **Retrieval helps a little.** Retrieved examples beat random ones by 0.057 (95% interval 0.019 to 0.098), but 0.086 is still close to nothing. About a third of the answers copied a shown example's structure.
+  Adding retrieval to the fine-tuned model showed no gain.
+- **The model does not follow a new field order: now a planned result.** On 48 new array formats it scored 0.833 on new widths and 0.313 on new orders. It answered in the training order 46 times out of 48.
+- **Training data may be the reason.** In a sweep on a 1.5B model, training on mixed field orders raised new-order scores from 0.16 to 0.88. That is one seed; the runs that decide it are in progress.
+- **The full script on the wide set:** 0.977 on the five original families, 0.353 on the three new ones (generic: 0.724 and 0.287).
 - **The script's lead belongs to the families its author knew.** On the original five it holds up on new layouts. On new families and real files it does not.
 - **Real formats are judged strictly.** The [files and the answer key](benchmarks/README.md) come from other people's software. Neighbouring constants cannot be told apart from
   eight files, so 1.0 is out of reach there.
@@ -81,9 +89,12 @@ Added later, with [rules committed first](results/extension_rules.md). Both scri
 | Prompting and fine-tuning both failed their gates | Planned: thresholds fixed first |
 | Exact structure on unseen layouts: "no evidence" of reading structure | Planned: bands fixed first |
 | Full script 0.949, generic script 0.889 against the model's 0.575 | Planned: bands fixed first |
-| Byte order: unresolved | Planned |
-| Scripts on the wide set and on real formats | Planned: sets and measures fixed first |
-| Model adapts widths (7/7) but not field order (0/9) or chunk changes (0/16) | **Exploratory:** grouped after seeing the answers |
+| Byte order: unresolved in the first probe, a shortcut in the second | Planned |
+| Scripts and all model arms on the wide set and on real formats | Planned: sets and measures fixed first |
+| Retrieved examples beat random ones, slightly | Planned |
+| Model adapts widths but not field order, on 48 new formats | Planned, after an exploratory first look (7/7 and 0/9) |
+| Chunk changes (0/16) | **Exploratory:** grouped after seeing the answers |
+| Training order recited in 46 of 48 answers | **Exploratory** |
 | Memorization ceiling of 0.708, picking the best layout per format | **Exploratory** |
 | Results by family, failure modes of the script, layout overlap without names | **Exploratory** |
 
@@ -165,9 +176,9 @@ first here too, although that byte varies from record to record and the constant
 - **Train and test come from one generator** with five building blocks: a fixed header, a length-prefixed string, a counted array, tagged chunks and
   a fixed array. Each format uses one.
 - **"Unseen layouts" are new combinations of those same building blocks,** not real formats and not new kinds of structure.
-- **Only eight real formats, and so far only the scripts have answered them.** The scripts do badly.
-- **One model, one training budget:** 600 formats, 2 epochs, one run, one seed. No ablations of the training itself: no other data sizes, model
-  sizes or settings. "Ablation" here means controlled changes to the prompt, the test layouts and the test files.
+- **Only eight real formats.** Everything does badly on them, the scripts included.
+- **One model, one training budget:** 600 formats, 2 epochs, one run, one seed. Changes to the training itself were only tried on
+  smaller models (1.5B and 2B), and that sweep is not finished.
 - **18 of the 20 familiar test layouts appear in training** (19 without field names). That is why 0.935 is not evidence of generalization.
 - **The script's author also wrote the generator.** That affects the size of the script's lead, not the finding: with the generator-informed parts deleted it still scores 0.889. The parts were
   [classified](results/differ_generic_rules.md) and the reading fixed before that run, but by the same author, who had already seen the full script's scores.
@@ -222,7 +233,7 @@ docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/differ_generic_ru
 docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/headline_chart.py
 ```
 
-To rescore every saved answer and rebuild all comparison tables, without a GPU (about 2 minutes; it stops if any published score is not reproduced exactly):
+To rescore every saved answer and rebuild all comparison tables, without a GPU (a few minutes; it stops if any published score is not reproduced exactly):
 
 ```bash
 docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/replay.py
@@ -257,7 +268,7 @@ The trained adapter is a [release download](https://github.com/sahiti3636/ColdRe
 | [differ_rules.md](results/differ_rules.md), [differ_results.md](results/differ_results.md) | The full script: rules first, then results |
 | [differ_generic_rules.md](results/differ_generic_rules.md), [differ_generic_results.md](results/differ_generic_results.md) | The generic-only version: what was deleted and why, then results |
 | [replay/tables.md](results/replay/tables.md) | Every arm on every set, all measures, corrected key, intervals |
-| [extension_rules.md](results/extension_rules.md) | Rules for the wider tests, committed before any answer |
+| [extension_rules.md](results/extension_rules.md), [extension_results.md](results/extension_results.md) | The wider tests: rules first, then results |
 | [MODEL_CARD.md](docs/MODEL_CARD.md), [demo.html](docs/demo.html) | The adapter, and answers shown byte by byte |
 | [determinability_check.md](results/determinability_check.md) | The check of the answer key, and its known error |
 | [lora_notes.md](results/lora_notes.md) | Fine-tuning: rules, bands and full results |

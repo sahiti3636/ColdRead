@@ -1,0 +1,114 @@
+{
+  "steps": {
+    "install": {
+      "ok": true,
+      "result": {
+        "java": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-24.04.4-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-24.04.4-Ubuntu, mixed mode, sharing)"
+      },
+      "seconds": 21.18
+    },
+    "adapter_arrived": {
+      "ok": true,
+      "result": {
+        "path": "/kaggle/input/notebooks/sahitipotini/coldread-pilot/lora/adapter/adapter_model.safetensors",
+        "sha256": "1e0abf858c2423fd1a51ea327ef49f96fa5c28265813a1c7ffe35fc52d5afb58"
+      },
+      "seconds": 1.66
+    },
+    "extension_formats": {
+      "ok": true,
+      "result": {
+        "factorial": "4ca4b4a3fb8904a14b62dcf0dfe9e1489627d033b75ab2ff82bf896a6281e741",
+        "frozen": "3af0b3eb93c96c7565991cfa434070a1e049a6388cc13ae89e4d79220130258f",
+        "order": "81f49c40bbcc2f02f1d519b8a8cc1789472304704c4b19648ba6f28511c813a1",
+        "train_base": "0f90a087f811c14acc0a2ae45781c0db578453e62f793d61b759cfd12db55526",
+        "train_both": "6e51e83dfc5452de6bef27636fdbe37b9c41d931f86b2bb6df95f96c8840db22",
+        "train_order": "947a9c7ecbcec51aa3f22daa3e7b2d08fea4dd8fa99a26efae9fe4d08c2e10f4",
+        "train_payload": "a4df597845aa9a47212dd411dc9759454c9dbdfdedbb441cb5be76f942f3922d",
+        "train_width": "d0c5c3ccacc647b6bc5cd33b2d34bc88f99c0d7603cc96edf5c5fe319d5fc495",
+        "varied": "3f27a9ac0906910994b339e5933c18b989caed94312d440f5a542b43d0324bcb",
+        "wide": "33fe8d39b4b6c2e3c930bfd4471afac134a7e13c244f50e7b699d9609ab4e6a5"
+      },
+      "seconds": 18.79
+    },
+    "gpus": {
+      "ok": true,
+      "result": {
+        "nvidia_smi": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+        "devices": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.20.2",
+        "accelerate": "1.15.0"
+      },
+      "seconds": 26.08
+    },
+    "model_checksums": {
+      "ok": true,
+      "result": {
+        "path": "/kaggle/input/models/qwen-lm/qwen2.5-coder/transformers/7b-instruct/1",
+        "sha256": {
+          ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+          "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "README.md": "3d641f377f58cb5f8d8d69a8ba51608a4842b0760926cd845fc2eb26ff793154",
+          "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+          "generation_config.json": "82007947410c4184b5506b0118f33f890ee377c5a80e717a02c7c9cad2e498cb",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+          "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+          "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+          "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+          "model.safetensors.index.json": "998a078123ffc97763690de7f2a677eb89168af5eaf8a5e12e6bc24d18e25bdb",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "matches_hf_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "generation_config": {
+          "bos_token_id": 151643,
+          "pad_token_id": 151643,
+          "do_sample": true,
+          "eos_token_id": [
+            151645,
+            151643
+          ],
+          "repetition_penalty": 1.1,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "transformers_version": "4.37.0"
+        }
+      },
+      "seconds": 42.78
+    },
+    "arms": {
+      "ok": true,
+      "result": {
+        "right_family": {
+          "varied": {
+            "random": 0.08333333333333333,
+            "retrieved": 0.65
+          },
+          "wide": {
+            "random": 0.16666666666666666,
+            "retrieved": 0.3235294117647059
+          }
+        },
+        "planned": 588,
+        "not_reached": 0,
+        "failed": 0
+      },
+      "seconds": 20342.16
+    }
+  },
+  "mode": "arms",
+  "bundle_sha256": "3039ba2243129c3ae89e1f5007a82751a7a24da3799b36f75413c8c121eec91b",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "seed": 20261223,
+  "model": "qwen-lm/qwen2.5-coder/transformers/7b-instruct/1",
+  "dtype": "float16",
+  "passed": true
+}

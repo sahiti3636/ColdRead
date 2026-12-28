@@ -12,6 +12,15 @@ Mean per format, byte listings set to 0. *Original* is the published key, *corre
 | lora | 20 / 9 | 0.935 | 0.935 | 0.935 | 0.850 | 1.000 | 1.000 | 0.998 |
 | script | 20 / 9 | 0.970 | 0.970 | 0.970 | 0.950 | 1.000 | 1.000 | – |
 | script_generic | 20 / 9 | 0.736 | 0.736 | 0.732 | 0.600 | 0.917 | 0.583 | – |
+| sweep:order_s1 | 20 / 9 | 0.874 | 0.874 | 0.874 | 0.800 | 1.000 | 0.917 | 0.425 |
+| sweep:base_s1 | 20 / 9 | 0.929 | 0.929 | 0.929 | 0.800 | 1.000 | 0.987 | 0.997 |
+| sweep:width_s1 | 20 / 9 | 0.928 | 0.928 | 0.928 | 0.800 | 1.000 | 0.988 | 0.999 |
+| sweep:both_s1 | 20 / 9 | 0.872 | 0.872 | 0.872 | 0.750 | 1.000 | 0.987 | 0.240 |
+| sweep:payload_s1 | 20 / 9 | 0.928 | 0.928 | 0.928 | 0.800 | 1.000 | 0.994 | 0.997 |
+| sweep:qwen_untrained | 20 / 9 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |
+| sweep:granite_untrained | 20 / 9 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |
+| sweep:granite_base_s1 | 20 / 9 | 0.897 | 0.897 | 0.897 | 0.700 | 1.000 | 0.905 | 0.980 |
+| sweep:base_s2 | 20 / 9 | 0.918 | 0.918 | 0.918 | 0.800 | 1.000 | 0.994 | 1.000 |
 
 Memorization ceiling, original key: 0.874 reciting one layout per family, 0.988 picking the best layout for each format.
 
@@ -24,6 +33,19 @@ Memorization ceiling, corrected key: 0.874 reciting one layout per family, 0.988
 | lora | 20 / 14 | 0.575 | 0.575 | 0.577 | 0.400 | 0.500 | 0.583 | 0.368 |
 | script | 20 / 14 | 0.949 | 0.949 | 0.949 | 0.900 | 0.917 | 1.000 | – |
 | script_generic | 20 / 14 | 0.889 | 0.889 | 0.883 | 0.500 | 0.667 | 0.583 | – |
+| prompt | 20 / 14 | 0.020 | 0.020 | 0.020 | 0.000 | 0.000 | 0.000 | 1.000 |
+| prompt_retrieved | 20 / 14 | 0.219 | 0.219 | 0.220 | 0.000 | 0.250 | 0.167 | 0.325 |
+| prompt_random | 20 / 14 | 0.066 | 0.066 | 0.055 | 0.000 | 0.000 | 0.000 | 0.156 |
+| lora_retrieved | 20 / 14 | 0.474 | 0.474 | 0.477 | 0.150 | 0.417 | 0.417 | 0.374 |
+| sweep:order_s1 | 20 / 14 | 0.462 | 0.462 | 0.465 | 0.250 | 0.417 | 0.250 | 0.144 |
+| sweep:base_s1 | 20 / 14 | 0.396 | 0.396 | 0.389 | 0.200 | 0.417 | 0.250 | 0.369 |
+| sweep:width_s1 | 20 / 14 | 0.499 | 0.499 | 0.499 | 0.300 | 0.500 | 0.577 | 0.358 |
+| sweep:both_s1 | 20 / 14 | 0.468 | 0.468 | 0.469 | 0.300 | 0.417 | 0.583 | 0.147 |
+| sweep:payload_s1 | 20 / 14 | 0.405 | 0.405 | 0.405 | 0.200 | 0.417 | 0.167 | 0.354 |
+| sweep:qwen_untrained | 20 / 14 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |
+| sweep:granite_untrained | 20 / 14 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |
+| sweep:granite_base_s1 | 20 / 14 | 0.260 | 0.260 | 0.260 | 0.050 | 0.167 | 0.083 | 0.297 |
+| sweep:base_s2 | 20 / 14 | 0.446 | 0.446 | 0.437 | 0.150 | 0.417 | 0.167 | 0.311 |
 
 Memorization ceiling, original key: 0.618 reciting one layout per family, 0.708 picking the best layout for each format.
 
@@ -47,6 +69,11 @@ Memorization ceiling, corrected key: 0.522 reciting one layout per family, 0.554
 |---|---|---|---|---|---|---|---|---|
 | script | 8 / 8 | 0.186 | 0.186 | – | – | – | – | – |
 | script_generic | 8 / 8 | 0.138 | 0.138 | – | – | – | – | – |
+| lora | 8 / 8 | 0.010 | 0.010 | – | – | – | – | – |
+| prompt | 8 / 8 | 0.000 | 0.000 | – | – | – | – | – |
+| prompt_retrieved | 8 / 8 | 0.015 | 0.015 | – | – | – | – | – |
+| prompt_random | 8 / 8 | 0.013 | 0.013 | – | – | – | – | – |
+| lora_retrieved | 8 / 8 | 0.049 | 0.049 | – | – | – | – | – |
 
 ## wide
 
@@ -54,6 +81,18 @@ Memorization ceiling, corrected key: 0.522 reciting one layout per family, 0.554
 |---|---|---|---|---|---|---|---|---|
 | script | 68 / 68 | 0.812 | 0.812 | 0.809 | 0.544 | 0.690 | 0.724 | – |
 | script_generic | 68 / 68 | 0.608 | 0.608 | 0.589 | 0.132 | 0.357 | 0.333 | – |
+| lora | 68 / 68 | 0.283 | 0.283 | 0.282 | 0.029 | 0.071 | 0.111 | 0.346 |
+| prompt | 68 / 68 | 0.039 | 0.039 | 0.038 | 0.000 | 0.000 | 0.000 | 0.250 |
+| prompt_retrieved | 68 / 68 | 0.086 | 0.086 | 0.085 | 0.000 | 0.048 | 0.024 | 0.374 |
+| prompt_random | 68 / 68 | 0.029 | 0.029 | 0.035 | 0.000 | 0.000 | 0.000 | 0.252 |
+| lora_retrieved | 68 / 68 | 0.241 | 0.241 | 0.241 | 0.000 | 0.048 | 0.087 | 0.393 |
+| sweep:order_s1 | 68 / 68 | 0.251 | 0.251 | 0.258 | 0.000 | 0.048 | 0.000 | 0.266 |
+| sweep:base_s1 | 68 / 68 | 0.273 | 0.273 | 0.276 | 0.000 | 0.071 | 0.000 | 0.267 |
+| sweep:width_s1 | 68 / 68 | 0.239 | 0.239 | 0.243 | 0.000 | 0.048 | 0.000 | 0.319 |
+| sweep:both_s1 | 68 / 68 | 0.209 | 0.209 | 0.211 | 0.015 | 0.048 | 0.035 | 0.302 |
+| sweep:payload_s1 | 68 / 68 | 0.224 | 0.224 | 0.225 | 0.000 | 0.056 | 0.000 | 0.295 |
+| sweep:granite_base_s1 | 68 / 68 | 0.249 | 0.249 | 0.253 | 0.000 | 0.048 | 0.000 | 0.258 |
+| sweep:base_s2 | 68 / 68 | 0.281 | 0.281 | 0.286 | 0.000 | 0.048 | 0.000 | 0.315 |
 
 Memorization ceiling, original key: 0.436 reciting one layout per family, 0.611 picking the best layout for each format.
 
@@ -65,10 +104,24 @@ Memorization ceiling, corrected key: 0.436 reciting one layout per family, 0.611
 |---|---|---|---|---|---|---|---|---|
 | script | 48 / 12 | 0.988 | 0.988 | 0.989 | 0.979 | 1.000 | 0.979 | – |
 | script_generic | 48 / 12 | 0.884 | 0.884 | 0.840 | 0.229 | 0.458 | 0.229 | – |
+| lora | 48 / 12 | 0.636 | 0.636 | 0.635 | 0.479 | 0.958 | 0.896 | 0.626 |
+| sweep:order_s1 | 48 / 12 | 0.567 | 0.567 | 0.567 | 0.271 | 1.000 | 0.417 | 0.715 |
+| sweep:base_s1 | 48 / 12 | 0.406 | 0.406 | 0.408 | 0.146 | 0.750 | 0.208 | 0.555 |
+| sweep:width_s1 | 48 / 12 | 0.593 | 0.593 | 0.593 | 0.229 | 0.958 | 0.785 | 0.640 |
+| sweep:both_s1 | 48 / 12 | 0.813 | 0.813 | 0.813 | 0.625 | 1.000 | 0.941 | 0.781 |
+| sweep:payload_s1 | 48 / 12 | 0.317 | 0.317 | 0.319 | 0.083 | 0.625 | 0.183 | 0.677 |
+| sweep:granite_base_s1 | 48 / 12 | 0.395 | 0.395 | 0.395 | 0.000 | 0.750 | 0.000 | 0.392 |
+| sweep:base_s2 | 48 / 12 | 0.524 | 0.524 | 0.525 | 0.146 | 1.000 | 0.304 | 0.542 |
 
 Memorization ceiling, original key: 0.786 reciting one layout per family, 0.850 picking the best layout for each format.
 
 Memorization ceiling, corrected key: 0.786 reciting one layout per family, 0.850 picking the best layout for each format.
+
+## order
+
+| Arm | Formats / layouts | Original | Corrected | Hidden files | Exact schema | References | Arrays | Names |
+|---|---|---|---|---|---|---|---|---|
+| lora | 80 / 8 | 0.797 | 0.797 | – | 0.688 | 0.750 | 0.812 | 0.989 |
 
 ## Paired differences
 
@@ -79,7 +132,34 @@ Memorization ceiling, corrected key: 0.786 reciting one layout per family, 0.850
 | frozen | lora − prompt | +0.910 | +0.728 to +1.000 | 9 |
 | frozen | lora − script | -0.035 | -0.152 to +0.031 | 9 |
 | frozen | lora − script_generic | +0.199 | -0.089 to +0.563 | 9 |
+| varied | lora − prompt | +0.555 | +0.321 to +0.785 | 14 |
 | varied | lora − script | -0.374 | -0.603 to -0.135 | 14 |
 | varied | lora − script_generic | -0.314 | -0.545 to -0.089 | 14 |
+| varied | prompt_random − prompt | +0.046 | -0.037 to +0.126 | 14 |
+| varied | prompt_retrieved − prompt | +0.199 | +0.023 to +0.417 | 14 |
+| varied | prompt_retrieved − prompt_random | +0.153 | -0.020 to +0.360 | 14 |
+| varied | lora_retrieved − lora | -0.101 | -0.249 to +0.047 | 14 |
+| varied | lora − prompt_retrieved | +0.356 | +0.142 to +0.610 | 14 |
+| varied | prompt_retrieved − script_generic | -0.670 | -0.845 to -0.463 | 14 |
 | part1 | lora − script | -0.575 | -0.738 to -0.390 | 20 |
 | part1 | lora − script_generic | -0.497 | -0.676 to -0.300 | 20 |
+| real | lora − prompt | +0.010 | +0.000 to +0.030 | 8 |
+| real | lora − script | -0.176 | -0.335 to -0.038 | 8 |
+| real | lora − script_generic | -0.128 | -0.288 to +0.006 | 8 |
+| real | prompt_random − prompt | +0.013 | +0.000 to +0.038 | 8 |
+| real | prompt_retrieved − prompt | +0.015 | +0.000 to +0.044 | 8 |
+| real | prompt_retrieved − prompt_random | +0.002 | -0.038 to +0.044 | 8 |
+| real | lora_retrieved − lora | +0.039 | -0.011 to +0.100 | 8 |
+| real | lora − prompt_retrieved | -0.005 | -0.044 to +0.030 | 8 |
+| real | prompt_retrieved − script_generic | -0.123 | -0.284 to +0.013 | 8 |
+| wide | lora − prompt | +0.244 | +0.178 to +0.312 | 68 |
+| wide | lora − script | -0.529 | -0.617 to -0.438 | 68 |
+| wide | lora − script_generic | -0.325 | -0.431 to -0.216 | 68 |
+| wide | prompt_random − prompt | -0.010 | -0.043 to +0.021 | 68 |
+| wide | prompt_retrieved − prompt | +0.047 | +0.003 to +0.092 | 68 |
+| wide | prompt_retrieved − prompt_random | +0.057 | +0.019 to +0.098 | 68 |
+| wide | lora_retrieved − lora | -0.042 | -0.105 to +0.018 | 68 |
+| wide | lora − prompt_retrieved | +0.197 | +0.130 to +0.266 | 68 |
+| wide | prompt_retrieved − script_generic | -0.522 | -0.615 to -0.427 | 68 |
+| factorial | lora − script | -0.352 | -0.545 to -0.165 | 12 |
+| factorial | lora − script_generic | -0.248 | -0.480 to +0.002 | 12 |

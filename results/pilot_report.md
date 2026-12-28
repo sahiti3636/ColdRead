@@ -21,6 +21,8 @@ It gives the right byte order on ordinary files, but how it does so is unknown. 
 **What did it learn, then?** To fit new field widths into familiar arrangements, while reciting field order and names from
 training, even where the bytes say the opposite. See "Recombination test and byte-order probe".
 
+**Later work:** wider test sets, random and retrieved examples, and a second byte-order test are in [extension_results.md](extension_results.md). They change no gate.
+
 ## Decision
 
 | Gate | Requirement | Run 1 (original prompt) | Run 2 (repaired prompt) |

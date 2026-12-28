@@ -62,6 +62,28 @@ def helps(differences: list[float]) -> str:
     return "helps" if mean(differences) >= 0.20 - EPS and min(differences) > 0 else "not shown to help"
 
 
+def by_cell(rows: list[dict]) -> dict:
+    """Exploratory, added after the 7B answers were seen. `srm` cuts the bytes exactly where the trained order `mrs` does, so
+    reciting the trained order scores 1.0 on it. Half of "new order and width" and of "reserved combination" is `srm`."""
+    cells: dict = {}
+    for r in rows:
+        _, order, width, _ = r["format"].split("_")
+        cells.setdefault(f"{order} width {width}", []).append(r[M])
+    return {c: mean(v) for c, v in sorted(cells.items())}
+
+
+def recited(answers: dict) -> dict:
+    """Exploratory: array answers whose record fields are named in the trained order, whatever the bytes say."""
+    out: dict = {}
+    for (arm, name, _), a in answers.items():
+        if name == "factorial" and not arm.startswith("script"):
+            c = out.setdefault(arm, {"trained_order": 0, "of": 0})
+            c["of"] += 1
+            fields = re.findall(r"id:\s*(\w+)", a["ksy"].split("types:")[-1])
+            c["trained_order"] += fields[:3] == ["marker", "reading", "status"]
+    return out
+
+
 def part_a(rows: list[dict], answers: dict) -> dict:
     root = Path(tempfile.mkdtemp())
     write_training(root / "t", "base")
@@ -87,6 +109,7 @@ def part_b(rows: list[dict]) -> dict:
         mine = [r for r in rows if r["set"] == "factorial" and r["arm"] == arm]
         if mine:
             out[arm] = {g: mean(r[M] for r in mine if cell_group(r["format"]) == g) for g in GROUPS}
+            out.setdefault("by_cell", {})[arm] = by_cell(mine)
     if "lora" in out:
         mine = [r for r in rows if r["set"] == "factorial" and r["arm"] == "lora"]
         gap = difference(*([r for r in mine if cell_group(r["format"]) == g] for g in ("new width", "new order")))
@@ -106,6 +129,7 @@ def part_c(rows: list[dict]) -> dict:
                       "sets": {s: {k: mean(r[k] for r in mine if r["set"] == s and r[k] is not None) for k in ("original", M, "hidden", "schema")}
                                for s in dict.fromkeys(r["set"] for r in mine)},
                       "groups": {g: mean(r[M] for r in cells if cell_group(r["format"]) == g) for g in GROUPS} if cells else None,
+                      "by_cell": by_cell(cells) if cells else None,
                       "names": {g: (lambda x: sum(r["roles_right"] for r in x) / max(1, sum(r["roles_of"] for r in x)))(
                           [r for r in cells if cell_group(r["format"]) == g]) for g in GROUPS} if cells else None}
     seeds = {}
@@ -161,7 +185,7 @@ def main() -> None:
     TRUTH["wide"] = {f: to_ksy(s, f) for f, (s, *_) in structures("wide").items()}
     answers = {(a["arm"], a["set"], a["format"]): a for a in saved_answers()}
     report = {"arms": part_a(rows, answers), "order_and_width": part_b(rows), "sweep": part_c(rows), "payload": payload_use(answers),
-              "byte_order": part_d(answers)}
+              "byte_order": part_d(answers), "recited_order": recited(answers)}
     (folder / "extension.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report, indent=1))
 

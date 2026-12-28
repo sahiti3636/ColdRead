@@ -1,0 +1,39 @@
+{
+ "run": "granite_base_s1",
+ "model": "granite2b",
+ "training": "base",
+ "seed": 1,
+ "changes": {},
+ "config": {
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ],
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "warmup_fraction": 0.05,
+  "schedule": "linear warmup, then cosine to 0",
+  "batch_size": 1,
+  "optimizer": "AdamW",
+  "initial_loss_scale": 1024.0,
+  "seed": 20261223
+ },
+ "steps": 1200,
+ "planned_steps": 1200,
+ "skipped_steps": 0,
+ "loss_last_100": 0.05889413919299841,
+ "train_seconds": 13077,
+ "adapter_sha256": "f2e7fa0475a9fde65f9c8e03b0365a1d0c18f244a78e005958ddb21ebd85706c",
+ "answered": true,
+ "seconds": 15502,
+ "peak_memory_gb": 8.88
+}

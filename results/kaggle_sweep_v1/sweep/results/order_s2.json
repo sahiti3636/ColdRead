@@ -1,0 +1,38 @@
+{
+ "run": "order_s2",
+ "model": "qwen1.5b",
+ "training": "order",
+ "seed": 2,
+ "changes": {},
+ "config": {
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ],
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "warmup_fraction": 0.05,
+  "schedule": "linear warmup, then cosine to 0",
+  "batch_size": 1,
+  "optimizer": "AdamW",
+  "initial_loss_scale": 1024.0,
+  "seed": 20261223
+ },
+ "steps": 1047,
+ "planned_steps": 1200,
+ "skipped_steps": 0,
+ "loss_last_100": 0.06674133621156216,
+ "train_seconds": 6257,
+ "adapter_sha256": "3a22289a8a5e1b37619894bb5cf0061d11108ee330e8f7fa4e3f61d5bb3a1066",
+ "seconds": 6257,
+ "peak_memory_gb": 5.85
+}

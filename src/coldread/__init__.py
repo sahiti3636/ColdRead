@@ -89,4 +89,5 @@ EXTENSION_SHA256 = {
     "varied": "3f27a9ac0906910994b339e5933c18b989caed94312d440f5a542b43d0324bcb",
     "wide": "33fe8d39b4b6c2e3c930bfd4471afac134a7e13c244f50e7b699d9609ab4e6a5",
 }
-SWEEP_DONE = ()  # runs an earlier sweep kernel already finished
+# Runs the first sweep kernel answered in full. order_s2 is not here: it ran out of time at step 1,047 and answered nothing.
+SWEEP_DONE = ("base_s1", "order_s1", "width_s1", "both_s1", "granite_base_s1", "payload_s1", "qwen_untrained", "granite_untrained", "base_s2")

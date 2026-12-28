@@ -1,0 +1,6 @@
+{
+ "run": "granite_untrained",
+ "model": "granite2b",
+ "training": null,
+ "answered": true
+}

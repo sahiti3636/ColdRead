@@ -20,3 +20,4 @@ adapters/
 kernel_recombination/run_pilot.py
 kernel_arms/run_pilot.py
 kernel_sweep/run_pilot.py
+results/kaggle_sweep*/sweep/*/adapter/

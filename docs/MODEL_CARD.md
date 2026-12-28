@@ -26,11 +26,14 @@ Earned boundary F1, greedy decoding, one attempt.
 | 20 formats, 18 with layouts from training | 0.935 | 0.874 |
 | 20 formats with unseen layouts | 0.575 | 0.618 |
 | 64 follow-up formats | 0.415 (0.421 with the corrected key) | 0.518 (0.522) |
+| 68 formats, 68 layouts, three new families | 0.283 | 0.436 |
+| 8 real formats | 0.010 | |
 
-A short script without machine learning scores 0.949 on the second set.
+A short script without machine learning scores 0.949, 0.812 and 0.186 on the second, fourth and fifth sets.
 
 ## Known behaviour
 - **It recites field order.** In all 16 follow-up arrays with a new order, it still answered `marker, reading, status`, the order used in training.
+- **It takes byte order from a shortcut.** 39 of 40 right on ordinary files, 24 of 40 when only the file size could settle it.
 - **It names fields by position.** It calls the first byte of a record `marker` even when another byte is the constant one.
 - **It fails on changed chunk formats** (0 of 16).
 - **Its answers always look right.** Nearly every one compiles and parses, including the wrong ones, so check them against the bytes.

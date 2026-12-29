@@ -36,6 +36,19 @@ Gate 3 stays failed.
 - **No model arm gets above 0.05 on real formats.** With 8 formats, differences between the model arms there mean little.
 - LoRA was trained without examples in its prompt, so LoRA with retrieval is outside its training distribution.
 
+### Prompt lengths
+Added after a review. Prompt tokens, mean and range. Random and retrieved prompts both hold 3 solved examples with 3 files each, and every arm may write 1,024 tokens.
+
+| Prompt | Wide | Unseen layouts | Real formats |
+|---|---|---|---|
+| One example (frozen prompt, LoRA) | 6,824 (5,928–7,753) | 6,732 (5,948–7,479) | 7,204 (2,977–15,915) |
+| 3 random examples | 10,995 (9,534–12,291) | 10,847 (9,853–11,936) | 11,568 (7,506–19,775) |
+| 3 retrieved examples (also LoRA with retrieval) | 10,930 (9,451–12,659) | 10,850 (9,981–11,946) | 11,206 (6,865–20,262) |
+
+- **Random and retrieved were matched by example count, not by tokens.** On `wide` the averages differ by 65 tokens (0.6%). Single formats differ more, by 475 on average and up to 2,065 either way.
+  The retrieved prompt was the longer one in 27 of 68, so extra length does not explain its higher score.
+- Prompts with 3 examples are about 60% longer than the one-example prompt, so comparisons between those two change length as well as content.
+
 ## Part B: order and width
 
 | Group (7B LoRA) | Formats | Mean |

@@ -6,31 +6,77 @@ And does it do any better than a short script that just compares the files?
 
 ## Result
 
-**No. A script with no machine learning beats the fine-tuned model, and the model's best scores come from memorized layouts.** On unseen layouts the
-script scores 0.949. With every part that relied on knowing how the test formats are built deleted, it scores 0.889. The model scores 0.575.
+**No. On 68 formats with layouts it never saw in training, a fine-tuned 7B model (Qwen2.5-Coder) scores 0.283. A script with no machine learning scores 0.812, or 0.608 with
+every part that relied on knowing how the test formats are built deleted.** Always reciting the best training layout for each format family would score 0.436.
 
-**The script is not a general solution either.** On eight real file formats it scores 0.186, and on three format families it was not written for, 0.17 to 0.56.
+**The script is not a general solution either.** On eight real file formats it scores 0.186.
+
+Scores run from 0 to 1 and measure how many of the real field boundaries were found, leaving out the ones anybody could guess.
+
+| Boundary score | Wide set: 68 formats, 68 layouts, none in training | Real formats: AU, BMP, BSON, cpio, DBF, gzip, SSH keys, TGA |
+|---|---|---|
+| 7B model, prompt only | 0.039 | 0.000 |
+| 7B model, 3 random solved examples | 0.029 | 0.013 |
+| 7B model, 3 retrieved solved examples (RAG) | 0.086 | 0.015 |
+| 7B model, fine-tuned (LoRA) | **0.283** | 0.010 |
+| 7B model, LoRA with retrieved examples | 0.241 | 0.049 |
+| Best recited training layout per family | 0.436 | |
+| **Script, generic parts only** | **0.608** | 0.138 |
+| **Script, full** (author knew the generator) | **0.812** | 0.186 |
+
+**Can better training data fix it? Only for what the data shows.** A 1.5B model was trained on four versions of the data, three seeds each. Mean, with the lowest and highest seed:
+
+| Training data | Other field orders | Wide fields | Reserved combinations, in no version | Wide set |
+|---|---|---|---|---|
+| Original | 0.27 (0.16–0.37) | 0.54 (0.54–0.55) | 0.50 (0.45–0.54) | 0.27 |
+| Mixed field orders | **0.89** (0.85–0.94) | 0.43 (0.42–0.44) | 0.45 (0.38–0.51) | 0.29 |
+| Mixed field widths | 0.23 (0.22–0.24) | **0.98** (0.97–1.00) | 0.54 (0.48–0.58) | 0.25 |
+| Both | **0.84** (0.71–0.93) | **0.99** (0.98–1.00) | 0.67 (0.45–0.95) | 0.27 |
+
+The scores in bold are on orders or widths that were in that version's training data, though the formats were new. They are not evidence of generalizing to new structure: on the reserved combinations, training on both
+averaged 0.674, below the 0.80 fixed in advance, and no version helped on the wide set.
+
+This project has two parts:
+
+- **[The original pilot](#the-original-7b-pilot):** the 7B model and both scripts on two sets of 20 formats, with pass or fail gates.
+- **The extension** (this section and [the next](#more-from-the-extension)): wider and real test sets, retrieval, and the 1.5B training sweep. [Rules](results/extension_rules.md) were committed first;
+  the [full results](results/extension_results.md) are separate. Both scripts were frozen before these sets existed and ran once.
+
+## More from the extension
+
+- **Retrieval helps a little.** Retrieved examples beat random ones by 0.057 (95% interval 0.019 to 0.098), but 0.086 is still close to nothing. About a third of the answers copied a shown example's structure.
+  Adding retrieval to the fine-tuned model showed no gain. The two kinds of prompt were about [equally long](results/extension_results.md#prompt-lengths).
+- **The model does not follow a new field order: now a planned result.** On 48 new array formats it scored 0.833 on new widths and 0.313 on new orders. It answered in the training order 46 times out of 48.
+- **The full script on the wide set:** 0.977 on the five original families, 0.353 on the three new ones (generic: 0.724 and 0.287).
+- **The script's lead belongs to the families its author knew.** On the original five it holds up on new layouts. On new families and real files it does not.
+- **Real formats are judged strictly.** The [files and the answer key](benchmarks/README.md) come from other people's software. Neighbouring constants cannot be told apart from
+  eight files, so 1.0 is out of reach there.
+- **Unseen files change little.** Saved grammars were also run on eight new files of their format. The largest drop in any average is 0.044. This covers 3,452 of the 3,588 saved outputs: the 56
+  for real formats and the 80 from the byte-order test have no hidden files.
+
+## The original 7B pilot
+
+**The model's best scores come from memorized layouts.** Qwen2.5-Coder-7B-Instruct scores 0.935 on familiar layouts and 0.575 on unseen ones, where the full script scores 0.949 and the generic one 0.889.
 
 ![Bar chart. On layouts seen in training the fine-tuned model scores 0.935, the generic-only script 0.736 and the full script 0.970. On unseen layouts the model scores 0.575, below the 0.618 memorization ceiling, the generic-only script 0.889 and the full script 0.949.](docs/headline.svg)
 
-This is a benchmark and ablation study of one 7B model (Qwen2.5-Coder-7B-Instruct) on generated file formats. Scores run from 0 to 1 and
-measure how many of the real field boundaries were found, leaving out the ones anybody could guess.
-
 | | Familiar layouts (20 formats) | Unseen layouts (20 formats) |
 |---|---|---|
-| Distinct layouts | 11 | 15 |
+| Distinct layouts, by exact structure | 11 | 15 |
 | Layouts also in the training data | 18 of 20 | 0 of 20 |
 | The same, ignoring field names | 19 of 20 | 6 of 20 |
-| Model, prompt only | 0.025 (no training) | not run |
+| Model, prompt only | 0.025 | 0.020, measured in the extension |
 | Model, fine-tuned (LoRA) | 0.935 | **0.575** |
 | Best recited training layout per format type | 0.874 | **0.618** |
 | **Script, full** (author knew the generator) | 0.970 | **0.949** |
 | **Script, generic parts only** | 0.736 | **0.889** |
 
+The [replay tables](results/replay/tables.md) count 9 and 14 layouts here, not 11 and 15, because they treat arrays that differ only in their fixed number of records as one layout.
+
 The two script scores answer different questions. 0.949: can the structure be recovered from the bytes at all? 0.889: would an engineer who knew nothing about these
 formats have beaten the model?
 
-**"Unseen" has a limit:** 6 of those 20 formats match a training layout once field names are ignored. The newer [wide set](#wider-tests) has 68 layouts and no such match.
+**"Unseen" has a limit:** 6 of those 20 formats match a training layout once field names are ignored. The newer [wide set](#result) has 68 layouts and no such match.
 
 What failed, and what is still open:
 
@@ -57,32 +103,6 @@ What failed, and what is still open:
 
 Gate 2 only asked whether the prompts fit in the context window. They do.
 
-## Wider tests
-
-Added later, with [rules committed first](results/extension_rules.md) and [full results here](results/extension_results.md). Both scripts were frozen before these sets existed and ran once.
-
-| Boundary score | Wide set: 68 formats, 68 layouts, none in training | Real formats: AU, BMP, BSON, cpio, DBF, gzip, SSH keys, TGA |
-|---|---|---|
-| Model, prompt only | 0.039 | 0.000 |
-| Model, 3 random solved examples | 0.029 | 0.013 |
-| Model, 3 retrieved solved examples (RAG) | 0.086 | 0.015 |
-| Model, fine-tuned (LoRA) | **0.283** | 0.010 |
-| Model, LoRA with retrieved examples | 0.241 | 0.049 |
-| Best recited training layout per family | 0.436 | |
-| **Script, generic parts only** | **0.608** | 0.138 |
-| **Script, full** | **0.812** | 0.186 |
-
-- **Retrieval helps a little.** Retrieved examples beat random ones by 0.057 (95% interval 0.019 to 0.098), but 0.086 is still close to nothing. About a third of the answers copied a shown example's structure.
-  Adding retrieval to the fine-tuned model showed no gain.
-- **The model does not follow a new field order: now a planned result.** On 48 new array formats it scored 0.833 on new widths and 0.313 on new orders. It answered in the training order 46 times out of 48.
-- **The training data is a large part of the reason, at least in a smaller model.** With a 1.5B model and three seeds, training on mixed field orders raised scores on those orders from 0.27 to 0.89, and mixed widths
-  raised wide fields from 0.54 to 0.98. It did not generalize further: combining the two was not shown to work (0.67, needed 0.80), and no training mix helped on the wide set (0.25 to 0.29).
-- **The full script on the wide set:** 0.977 on the five original families, 0.353 on the three new ones (generic: 0.724 and 0.287).
-- **The script's lead belongs to the families its author knew.** On the original five it holds up on new layouts. On new families and real files it does not.
-- **Real formats are judged strictly.** The [files and the answer key](benchmarks/README.md) come from other people's software. Neighbouring constants cannot be told apart from
-  eight files, so 1.0 is out of reach there.
-- **Unseen files change little.** Every saved grammar was also run on eight new files of its format. The largest drop is 0.044.
-
 ## Planned and exploratory findings
 
 | Finding | Status |
@@ -94,7 +114,7 @@ Added later, with [rules committed first](results/extension_rules.md) and [full 
 | Scripts and all model arms on the wide set and on real formats | Planned: sets and measures fixed first |
 | Retrieved examples beat random ones, slightly | Planned |
 | Model adapts widths but not field order, on 48 new formats | Planned, after an exploratory first look (7/7 and 0/9) |
-| Varying order or width in training helps a 1.5B model on that same thing; combining not shown | Planned |
+| Training a 1.5B model on mixed orders or widths helps on those same orders or widths; combining not shown | Planned |
 | Chunk changes (0/16) | **Exploratory:** grouped after seeing the answers |
 | Training order recited in 46 of 48 answers | **Exploratory** |
 | Memorization ceiling of 0.708, picking the best layout per format | **Exploratory** |
@@ -239,6 +259,7 @@ To rescore every saved answer and rebuild all comparison tables, without a GPU (
 
 ```bash
 docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/replay.py
+docker run --rm -v "$PWD":/work coldread:py3.13 python scripts/extension_report.py   # then the planned readings, a few seconds
 ```
 
 To redo the analysis of the 104 saved follow-up answers:
